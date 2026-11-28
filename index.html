@@ -1,1493 +1,1220 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>绒颜 · 扬州绒花缠花文创品牌</title>
-    <link rel="canonical" href="https://www.yangruan.com/" />
-    <link rel="icon" href="/logo.png" type="image/png" sizes="32x32">
-    <link rel="apple-touch-icon" href="/logo.png" sizes="180x180">
-    <meta name="baidu-site-verification" content="codeva-DotF2W9orI" />
-    <meta name="description" content="绒颜 | 扬软旗下扬州绒花缠花文创品牌，以现代审美与传统技法结合制作绒花、缠花饰品，将古典东方美学融入日常穿搭。">
-    <meta name="keywords" content="绒颜,扬软,扬州绒花,扬州缠花,文创品牌,绒花饰品,缠花饰品,东方美学,宝藏手作,扬软出品">
-    <meta property="og:title" content="绒颜 | 扬州绒花缠花文创品牌">
-    <meta property="og:description" content="扬软旗下品牌，以现代审美与传统技法结合制作绒花、缠花饰品，将古典东方美学融入日常穿搭。">
-    <meta property="og:image" content="https://www.yangruan.com/fm.jpg"> 
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="zh_CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>扬软 · 智慧文创</title>
+
+<link rel="canonical" href="https://www.yangruan.com/" />
+<link rel="icon" href="/logo.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/logo.png" sizes="180x180">
+ <meta name="baidu-site-verification" content="codeva-DotF2W9orI" />
+ <meta name="description" content="扬软 | 智慧文创，扬州绒花缠花刺绣印花，传统与现代结合，将古典东方美学融入日常穿搭。">
+ <meta name="keywords" content="绒颜,扬软,扬绣，扬州绒花,扬州缠花,文创品牌,绒花饰品,缠花饰品,东方美学,宝藏手作,扬软出品">
+<meta property="og:title" content="扬软 | 智慧文创">
+<meta property="og:description" content="以现代审美与传统技法结合，将古典东方美学融入日常穿搭。">
+<meta property="og:image" content="https://www.yangruan.com/fm.jpg"> 
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+
+<style>
+  :root {
+    --primary-brown: #6b3a1f;
+    --light-bg: #f5f0e8;
+    --accent-gold: #c8a870;
+    --text-dark: #3a2a1a;
+    --card-bg: rgba(255,252,245,0.95);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100%;
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", serif;
+    background: var(--light-bg);
+    color: var(--text-dark);
+    overflow: hidden;
+  }
+  body {
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(180,140,100,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 30%, rgba(160,120,80,0.10) 0%, transparent 50%),
+      linear-gradient(180deg, #f7f2ea 0%, #ede4d4 50%, #e8dcc8 100%);
+    display: flex; flex-direction: column;
+  }
+  body.modal-open { overflow: hidden; position: fixed; width: 100%; height: 100%; }
+
+  /* ===== 顶部信息区 ===== */
+  .top-bar {
+    height: 10vh; min-height: 50px;
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between;
+    padding: 0 4vw;
+    background: linear-gradient(90deg, rgba(120,60,30,0.9), rgba(160,90,40,0.8), rgba(120,60,30,0.9));
+    color: #f5ecd7;
+    border-bottom: 2px solid rgba(200,168,112,0.3);
+    position: relative; z-index: 10;
+    backdrop-filter: blur(5px);
+  }
+  
+  .company-name { 
+    font-size: clamp(20px, 3.2vw, 36px); 
+    font-weight: bold; 
+    letter-spacing: 4px; 
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3); 
+    white-space: nowrap;
+  }
+
+  .slogan { 
+    font-size: clamp(11px, 1.4vw, 16px); 
+    letter-spacing: 1px; 
+    opacity: 0.95; 
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    line-height: 1.2;
+    text-align: right;
+    display: block;
+  }
+  
+  .slogan span {
+    display: block;
+  }
+
+  /* ===== 中部内容区 ===== */
+  .main-content { flex: 1; display: flex; gap: 0; padding: 1vh 1.5vw; overflow: hidden; position: relative; }
+  .smart-area, .brand-area {
+    display: flex; flex-direction: column; height: 100%; border-radius: 12px; overflow: hidden; position: relative; min-height: 0; transition: all 0.3s ease;
+  }
+  .smart-area { width: 65%; margin-right: 1.5vw; background: var(--card-bg); border: 1px solid rgba(200,168,112,0.3); box-shadow: 0 4px 20px rgba(120,80,40,0.08); }
+  .brand-area { width: calc(35% - 1.5vw); background: var(--card-bg); border: 1px solid rgba(200,168,112,0.3); box-shadow: 0 4px 20px rgba(120,80,40,0.08); }
+  
+  .area-title {
+    text-align: center; font-size: clamp(16px, 2vw, 24px); font-weight: bold; letter-spacing: 6px;
+    padding: 1.5vh 0; color: var(--primary-brown);
+    background: linear-gradient(180deg, rgba(200,168,112,0.15), transparent);
+    border-bottom: 1px solid rgba(200,168,112,0.2); flex-shrink: 0;
+  }
+  
+  .cards-container {
+    flex: 1; display: flex; flex-wrap: wrap; gap: 1.2vh 1vw; padding: 1.5vh 1.2vw;
+    align-content: stretch; overflow-y: auto; overflow-x: hidden; position: relative;
+  }
+  .smart-area .cards-container { justify-content: center; }
+  .brand-area .cards-container { justify-content: center; }
+
+  /* ===== 卡片通用样式 ===== */
+  .card {
+    position: relative; border-radius: 10px; overflow: hidden; cursor: pointer;
+    transition: all 0.3s cubic-bezier(.4,0,.2,1);
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+    text-align: left; border: 1px solid rgba(200,168,112,0.4);
+    box-shadow: 0 2px 10px rgba(120,80,40,0.05);
+    background-color: rgba(255, 255, 255, 0.95); 
+    background-size: cover !important; 
+    background-position: center !important; 
+    background-repeat: no-repeat;
+    flex-grow: 1; min-height: 0; min-width: 0;
+    backdrop-filter: blur(20px);
+  }
+  
+  .card::before { 
+    content: ''; position: absolute; inset: 0; 
+    background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.6) 40%, rgba(255,255,255,0.98) 100%); 
+    transition: background 0.3s; z-index: 0; 
+  }
+  
+  .card:hover::before { background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.5) 40%, rgba(255,255,255,0.95) 100%); }
+  
+  .card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(120,80,40,0.15); z-index: 2; border-color: #c8a870; }
+  
+  .card-content { position: relative; z-index: 1; padding: 12px 12px 12px 15px; width: 100%; }
+  
+  .card-icon-wrapper {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+  .card-icon { font-size: clamp(20px, 3vh, 32px); filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1)); }
+  
+  .card-label { 
+    font-size: clamp(14px, 1.5vh, 18px); 
+    font-weight: 900; 
+    letter-spacing: 2px; 
+    color: #2a1505; 
+    margin-bottom: 4px; 
+    text-shadow: 0 0 10px rgba(255,255,255,1), 0 1px 2px rgba(0,0,0,0.1); 
+  }
+  
+  .card-desc { 
+    font-size: clamp(10px, 1.1vh, 12px); 
+    color: #4a2510; 
+    line-height: 1.4; 
+    opacity: 1; 
+    font-weight: 600; 
+    text-shadow: 0 0 8px rgba(255,255,255,0.8); 
+  }
+
+  .smart-area .card { width: calc(33.333% - 0.8vw); min-height: 140px; justify-content: flex-start; }
+  .brand-area .card { width: calc(50% - 0.6vw); min-height: 120px; justify-content: center; align-items: center; text-align: center; }
+  .brand-area .card .card-content { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; }
+  .brand-area .card .card-icon-wrapper { margin-bottom: 5px; }
+  .brand-area .card .card-icon, .brand-area .card .card-label, .brand-area .card .card-desc { text-align: center; }
+
+  /* ===== 弹窗通用 ===== */
+  .popup-overlay {
+    position: absolute; inset: 0; background: rgba(255,252,245,0.98); z-index: 100;
+    display: none; flex-direction: column; border-radius: 12px; overflow: hidden;
+    animation: fadeIn 0.3s ease; box-shadow: 0 0 30px rgba(0,0,0,0.1);
+  }
+  .popup-overlay.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+  
+  .popup-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2vh 2vw; background: linear-gradient(90deg, rgba(120,60,30,0.08), rgba(200,168,112,0.1));
+    border-bottom: 1px solid rgba(200,168,112,0.3); flex-shrink: 0;
+  }
+  .popup-header h3 { font-size: clamp(15px, 1.8vh, 20px); color: var(--primary-brown); letter-spacing: 2px; }
+  .popup-close {
+    width: 32px; height: 32px; border: 1px solid rgba(120,60,30,0.2); background: rgba(255,255,255,0.5);
+    border-radius: 50%; cursor: pointer; font-size: 16px; color: #6b3a1f;
+    display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+  }
+  .popup-close:hover { background: rgba(120,60,30,0.1); transform: rotate(90deg); }
+  .popup-body { flex: 1; overflow-y: auto; padding: 2vh 2vw; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; }
+
+  /* ===== 品牌弹窗 ===== */
+  .brand-popup {
+    position: absolute; inset: 0; background: rgba(255,252,245,0.98); z-index: 100;
+    display: none; align-items: center; justify-content: center; flex-direction: column;
+    border-radius: 12px; animation: fadeIn 0.3s ease;
+  }
+  .brand-popup.active { display: flex; }
+  
+  .brand-popup img { 
+    max-width: 85%; max-height: 80%; object-fit: contain; 
+    border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,0.15); 
+    border: 4px solid #fff; background: #fff; 
+    display: none; 
+  }
+  
+  .brand-popup .popup-close { position: absolute; top: 15px; right: 15px; width: 36px; height: 36px; font-size: 20px; background: #fff; }
+
+  .loading-spinner {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 15px; color: var(--primary-brown); font-size: 14px; font-weight: bold; letter-spacing: 1px;
+  }
+  .spinner-ring {
+    width: 40px; height: 40px; border: 4px solid rgba(107, 58, 31, 0.1);
+    border-left-color: var(--primary-brown); border-radius: 50%; animation: spin 1s linear infinite;
+  }
+  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+  /* ===== 表单控件 ===== */
+  .tool-container { display: flex; flex-direction: column; height: 100%; gap: 1.5vh; }
+  .form-row { display: flex; flex-wrap: wrap; gap: 1.2vh 1.5vw; align-items: flex-end; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4vh; flex: 1; min-width: 120px; }
+  .form-group label { font-size: 13px; color: var(--primary-brown); font-weight: bold; letter-spacing: 1px; }
+  .form-group select, .form-group input[type="file"] {
+    padding: 0.8vh 1vw; border: 1px solid #c8a870; border-radius: 6px;
+    background: #fffdf8; font-family: inherit; font-size: 14px; color: #3a2a1a;
+    outline: none; transition: border 0.2s; 
+  }
+  .form-group select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236b3a1f'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat; background-position: right 10px center; background-size: 16px;
+  }
+  .form-group input[type="file"] { cursor: pointer; }
+  .form-group input[type="file"]::file-selector-button {
+    padding: 4px 12px; border: 1px solid #c8a870; border-radius: 4px;
+    background: linear-gradient(135deg, #f5ecd7, #e8dcc8); color: #6b3a1f;
+    font-weight: bold; cursor: pointer; margin-right: 10px;
+  }
+
+  .btn-primary {
+    padding: 0.8vh 2.5vw; border: none; border-radius: 6px;
+    background: linear-gradient(135deg, #8b5e3c, #a07030); color: #f5ecd7;
+    font-family: inherit; font-size: 14px; letter-spacing: 2px; cursor: pointer;
+    transition: all 0.2s; box-shadow: 0 2px 5px rgba(139,94,60,0.3); white-space: nowrap;
+  }
+  .btn-primary:hover { background: linear-gradient(135deg, #a07030, #b8863c); transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  /* ===== 结果展示区 ===== */
+  .result-area { 
+    flex: 1; overflow: hidden; display: flex; flex-direction: column; 
+    background: #f9f6f0; border-radius: 8px; border: 1px solid rgba(200,168,112,0.3);
+    position: relative; min-height: 200px;
+  }
+  .result-placeholder {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: #8a6a4a; font-size: 14px; letter-spacing: 1px;
+  }
+  .result-img-container {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    padding: 10px;
+  }
+  .result-img-container img {
+    max-width: 100%; max-height: 100%; object-fit: contain; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-radius: 4px;
+    background: #fff;
+  }
+  .download-bar {
+    padding: 10px; text-align: center; border-top: 1px solid rgba(200,168,112,0.2); background: #fff;
+    flex-shrink: 0;
+  }
+
+  /* 底部区域 */
+  .info-bar {
+    height: 8vh; min-height: 50px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4vw; background: linear-gradient(90deg, rgba(200,168,112,0.1), rgba(200,168,112,0.05));
+    border-top: 1px solid rgba(200,168,112,0.2); flex-shrink: 0;
+  }
+  .info-left, .info-right { font-size: 12px; line-height: 1.6; color: #6b4a2a; letter-spacing: 1px; }
+  .info-title { font-weight: bold; font-size: 14px; color: #5a3015; margin-bottom: 2px; }
+  .footer {
+    height: 4vh; min-height: 30px; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(90deg, rgba(120,60,30,0.9), rgba(160,90,40,0.8));
+    color: #f5ecd7; font-size: 11px; letter-spacing: 2px; flex-shrink: 0;
+  }
+
+  /* 移动端适配 */
+  @media (max-width: 768px) {
+    html, body { overflow-y: auto; height: auto; min-height: 100%; }
+    body.modal-open { overflow: hidden; position: fixed; width: 100%; height: 100%; }
+    .main-content { flex-direction: column; height: auto; padding: 1vh 2vw; overflow: visible; }
+    .smart-area, .brand-area { width: 100% !important; height: auto; min-height: 40vh; margin-right: 0; margin-bottom: 1.5vh; overflow: visible; }
+    .smart-area .card { width: calc(50% - 0.6vw); min-height: 130px; }
+    .brand-area .card { width: calc(33.333% - 0.5vw); min-height: 110px; }
+    .info-bar { flex-direction: column; justify-content: center; text-align: center; gap: 0.5vh; height: auto; min-height: 8vh; padding: 1.5vh 4vw; }
+    .popup-overlay, .brand-popup { position: fixed; width: 100%; height: 100%; border-radius: 0; top: 0; left: 0; }
     
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "扬软",
-      "url": "https://www.yangruan.com/",
-      "logo": "https://www.yangruan.com/logo.png",
-      "brand": {
-        "@type": "Brand",
-        "name": "绒颜",
-        "description": "扬州绒花缠花文创品牌，以现代审美与传统技法结合制作绒花、缠花饰品"
-      },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "email": "10210917@qq.com",
-        "contactType": "customer service",
-        "areaServed": "CN",
-        "availableLanguage": "Chinese"
-      }
+    /* 移动端顶部调整 */
+    .top-bar { padding: 0 3vw; height: auto; min-height: 60px; padding-top: 8px; padding-bottom: 8px; }
+    .company-name { font-size: 22px; }
+    .slogan { 
+        font-size: 11px; 
+        letter-spacing: 1px;
+        text-align: right;
     }
-    </script>
-
-    <style>
-        /* ===== 全局变量与基础 ===== */
-        :root {
-            --primary-dark: #2b1a15;
-            --primary-red: #8c2a2e;
-            --accent-gold: #c9a96e;
-            --accent-gold-light: #e8d5a3;
-            --bg-cream: #f9f3e8;
-            --bg-dark: #1a1210;
-            --text-dark: #3a2a22;
-            --text-light: #f5efe4;
-            --text-muted: #6b5a52;
-            --text-lighter: #999999;
-            --pink-soft: #d4878f;
-            --pink-light: #e8b8c0;
-            --green-soft: #6a8e6b;
-            --gradient-hero: linear-gradient(135deg, #2b1a15 0%, #4a2828 40%, #6b3535 70%, #8c2a2e 100%);
-            --shadow-card: 0 8px 32px rgba(43, 26, 21, 0.15);
-            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            --navbar-height: 72px;
-
-            /* [修复] 字体回退链优化：正文无衬线 + 标题衬线 */
-            --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
-            --font-serif: "Noto Serif SC", "Source Han Serif SC", "STSong", "Songti SC", "SimSun", serif;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        html {
-            scroll-behavior: auto;
-            scroll-padding-top: var(--navbar-height);
-        }
-
-        body {
-            font-family: var(--font-sans);
-            background-color: var(--bg-cream);
-            color: var(--text-dark);
-            line-height: 1.8;
-            overflow-x: hidden;
-        }
-
-        /* ===== 顶部导航 ===== */
-        .navbar {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            background: rgba(26, 18, 16, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--accent-gold);
-            transition: var(--transition-smooth);
-            height: var(--navbar-height);
-        }
-
-        .navbar.scrolled {
-            background: rgba(26, 18, 16, 0.98);
-            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
-        }
-
-        .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 40px;
-            height: 100%;
-        }
-
-        .nav-logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-        }
-
-        .nav-logo-icon { 
-            width: 40px; 
-            height: 40px; 
-            object-fit: contain;
-        }
-
-        .nav-logo-text {
-            font-family: var(--font-serif);
-            font-size: 1.3rem;
-            color: var(--accent-gold);
-            letter-spacing: 4px;
-            font-weight: 600;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 36px;
-        }
-
-        .nav-links a {
-            color: var(--text-light);
-            text-decoration: none;
-            font-size: 0.95rem;
-            letter-spacing: 2px;
-            position: relative;
-            padding: 8px 0;
-            transition: var(--transition-smooth);
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 2px;
-            background: var(--accent-gold);
-            transition: var(--transition-smooth);
-        }
-
-        .nav-links a:hover,
-        .nav-links a:focus-visible { color: var(--accent-gold); }
-
-        .nav-links a:hover::after,
-        .nav-links a:focus-visible::after { width: 100%; }
-
-        .mobile-menu-btn {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 8px;
-            z-index: 1001;
-        }
-
-        .mobile-menu-btn span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: var(--accent-gold);
-            transition: var(--transition-smooth);
-            transform-origin: center;
-        }
-
-        .mobile-menu-btn.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-        .mobile-menu-btn.active span:nth-child(2) { opacity: 0; }
-        .mobile-menu-btn.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
-
-        /* ===== 英雄区域 ===== */
-        .hero {
-            height: 100vh;
-            background: var(--gradient-hero);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(ellipse at 20% 50%, rgba(201, 169, 110, 0.08) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 30%, rgba(212, 135, 143, 0.1) 0%, transparent 40%),
-                radial-gradient(ellipse at 60% 80%, rgba(201, 169, 110, 0.05) 0%, transparent 40%);
-            will-change: transform;
-            transform: translateZ(0);
-        }
-
-        .hero-pattern {
-            position: absolute;
-            inset: 0;
-            opacity: 0.04;
-            background-image:
-                repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(201,169,110,0.3) 40px, rgba(201,169,110,0.3) 41px),
-                repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(201,169,110,0.3) 40px, rgba(201,169,110,0.3) 41px);
-        }
-
-        .hero-content {
-            text-align: center;
-            position: relative;
-            z-index: 2;
-            animation: fadeInUp 1.2s ease-out;
-        }
-
-        .hero-subtitle-top {
-            font-size: 1rem;
-            color: var(--accent-gold-light);
-            letter-spacing: 12px;
-            margin-bottom: 24px;
-            text-transform: uppercase;
-        }
-
-        .hero-title {
-            font-family: var(--font-serif);
-            font-size: clamp(3rem, 8vw, 6rem);
-            color: var(--text-light);
-            font-weight: 300;
-            letter-spacing: 16px;
-            margin-bottom: 20px;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
-        }
-
-        .hero-title span { color: var(--accent-gold); font-weight: 600; }
-
-        .hero-divider {
-            width: 120px;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
-            margin: 32px auto;
-        }
-
-        .hero-desc {
-            font-size: 1.15rem;
-            color: var(--accent-gold-light);
-            letter-spacing: 4px;
-            max-width: 600px;
-            margin: 0 auto 48px;
-            opacity: 0.9;
-        }
-
-        .hero-btn {
-            display: inline-block;
-            padding: 16px 48px;
-            border: 1px solid var(--accent-gold);
-            color: var(--accent-gold);
-            text-decoration: none;
-            font-size: 1rem;
-            letter-spacing: 4px;
-            transition: var(--transition-smooth);
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-        }
-
-        .hero-btn::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%;
-            width: 100%; height: 100%;
-            background: var(--accent-gold);
-            transition: var(--transition-smooth);
-            z-index: -1;
-        }
-
-        .hero-btn:hover, .hero-btn:focus-visible { color: var(--bg-dark); }
-        .hero-btn:hover::before, .hero-btn:focus-visible::before { left: 0; }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(40px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ===== 通用区块 ===== */
-        .section { padding: 100px 40px; max-width: 1400px; margin: 0 auto; }
-
-        .section-header { text-align: center; margin-bottom: 72px; }
-
-        .section-header h2 {
-            font-family: var(--font-serif);
-            font-size: 2.4rem; font-weight: 400;
-            letter-spacing: 8px; color: var(--primary-dark); margin-bottom: 16px;
-        }
-
-        .section-header .en-subtitle {
-            font-size: 0.85rem; color: var(--accent-gold);
-            letter-spacing: 6px; text-transform: uppercase;
-        }
-
-        .section-divider { width: 60px; height: 2px; background: var(--accent-gold); margin: 24px auto 0; }
-
-        /* ===== 关于区域 ===== */
-        .about-section { background: var(--bg-cream); }
-
-        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
-
-        .about-card {
-            background: white; border-radius: 4px; overflow: hidden;
-            box-shadow: var(--shadow-card); transition: var(--transition-smooth);
-        }
-
-        .about-card:hover { transform: translateY(-8px); box-shadow: 0 16px 48px rgba(43, 26, 21, 0.2); }
-
-        .about-card-visual { height: 280px; position: relative; overflow: hidden; }
-        .about-card-visual img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.6s ease;
-        }
-        .about-card:hover .about-card-visual img {
-            transform: scale(1.05);
-        }
-        .about-card-content { padding: 36px; }
-
-        .about-card-content h3 {
-            font-family: var(--font-serif);
-            font-size: 1.5rem; letter-spacing: 6px; margin-bottom: 16px;
-            color: var(--primary-dark); font-weight: 500;
-        }
-
-        .about-card-content p { font-size: 0.95rem; color: var(--text-muted); line-height: 2; }
-
-        .tag {
-            display: inline-block; padding: 4px 12px; background: var(--bg-cream);
-            color: var(--accent-gold); font-size: 0.8rem; letter-spacing: 2px;
-            margin-top: 16px; border: 1px solid var(--accent-gold);
-        }
-
-        .heritage-note {
-            display: block; margin-top: 12px; font-size: 0.75rem;
-            color: var(--text-lighter); letter-spacing: 1px; line-height: 1.6;
-        }
-
-        /* ===== 工艺展示区 ===== */
-        .craft-section { background: var(--bg-dark); padding: 100px 40px; }
-        .craft-section .section-header h2 { color: var(--text-light); }
-
-        .craft-timeline { max-width: 900px; margin: 0 auto; position: relative; }
-
-        .craft-timeline::before {
-            content: ''; position: absolute; left: 50%; top: 0; bottom: 0;
-            width: 1px; background: linear-gradient(to bottom, transparent, var(--accent-gold), transparent);
-        }
-
-        .craft-step { display: flex; align-items: center; margin-bottom: 60px; position: relative; }
-        .craft-step:nth-child(even) { flex-direction: row-reverse; }
-
-        .craft-step-number {
-            position: absolute; left: 50%; transform: translateX(-50%);
-            width: 48px; height: 48px; background: var(--accent-gold);
-            border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            font-size: 1.1rem; color: var(--bg-dark); font-weight: 700; z-index: 2;
-            font-family: var(--font-serif);
-        }
-
-        .craft-step-content {
-            width: 42%; background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(201, 169, 110, 0.2); padding: 32px;
-            border-radius: 4px; transition: var(--transition-smooth);
-        }
-
-        .craft-step-content:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--accent-gold); }
-
-        .craft-step-content h4 {
-            font-family: var(--font-serif);
-            color: var(--accent-gold); font-size: 1.2rem;
-            letter-spacing: 4px; margin-bottom: 12px; font-weight: 500;
-        }
-
-        .craft-step-content p { color: rgba(245, 239, 228, 0.85); font-size: 0.9rem; line-height: 1.9; }
-
-        /* ===== 作品展示区 ===== */
-        .gallery-section { background: var(--bg-cream); }
-
-        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto; gap: 24px; }
-
-        .gallery-item {
-            position: relative; border-radius: 4px; overflow: hidden;
-            cursor: pointer; transition: var(--transition-smooth);
-        }
-
-        .gallery-item:hover { transform: scale(1.02); }
-        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
-
-        .gallery-visual { width: 100%; height: 100%; min-height: 240px; position: relative; }
-        .gallery-item:nth-child(1) .gallery-visual { min-height: 504px; }
-
-        .gallery-visual img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            position: absolute;
-            top: 0;
-            left: 0;
-            transition: transform 0.6s ease;
-        }
-        .gallery-item:hover .gallery-visual img {
-            transform: scale(1.08);
-        }
-
-        .gallery-overlay {
-            position: absolute; inset: 0;
-            background: linear-gradient(to top, rgba(26, 18, 16, 0.85) 0%, transparent 60%);
-            display: flex; flex-direction: column; justify-content: flex-end;
-            padding: 28px; opacity: 0; transition: var(--transition-smooth);
-            z-index: 2;
-        }
-
-        .gallery-item:hover .gallery-overlay,
-        .gallery-item:focus-within .gallery-overlay { opacity: 1; }
-
-        .gallery-overlay h4 { 
-            font-family: var(--font-serif);
-            color: var(--accent-gold); font-size: 1.2rem; letter-spacing: 3px; margin-bottom: 8px; 
-        }
-        .gallery-overlay p { color: rgba(245, 239, 228, 0.9); font-size: 0.85rem; }
-
-        /* ===== 文创产品区 ===== */
-        .products-section { background: linear-gradient(180deg, var(--bg-cream) 0%, #f0e8d8 100%); }
-        .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
-
-        .product-card {
-            background: white; border-radius: 4px; overflow: hidden;
-            box-shadow: var(--shadow-card); transition: var(--transition-smooth); text-align: center;
-        }
-
-        .product-card:hover { transform: translateY(-12px); box-shadow: 0 20px 60px rgba(43, 26, 21, 0.2); }
-
-        .product-visual {
-            height: 240px; display: flex; align-items: center;
-            justify-content: center; position: relative;
-            overflow: hidden;
-        }
-
-        .product-visual img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.6s ease;
-        }
-        .product-card:hover .product-visual img {
-            transform: scale(1.08);
-        }
-
-        .product-info { padding: 28px 20px; }
-
-        .product-info h4 {
-            font-family: var(--font-serif);
-            font-size: 1.1rem; letter-spacing: 3px;
-            color: var(--primary-dark); margin-bottom: 8px; font-weight: 500;
-        }
-
-        .product-info .price { font-size: 1.3rem; color: var(--primary-red); font-weight: 600; margin-top: 12px; }
-
-        .product-info .product-meta { font-size: 0.8rem; color: var(--text-lighter); margin-top: 4px; }
-
-        .product-badge {
-            position: absolute; top: 16px; right: 16px;
-            background: var(--primary-red); color: white;
-            padding: 4px 12px; font-size: 0.75rem; letter-spacing: 2px; border-radius: 2px;
-            z-index: 2;
-        }
-
-        /* ===== 文化故事区 ===== */
-        .story-section {
-            background: var(--primary-dark); padding: 100px 40px;
-            position: relative; overflow: hidden;
-        }
-
-        .story-section::before {
-            content: ''; position: absolute; inset: 0;
-            background: radial-gradient(ellipse at 30% 50%, rgba(201, 169, 110, 0.06) 0%, transparent 50%);
-        }
-
-        .story-section .section-header h2 { color: var(--text-light); }
-
-        .story-content {
-            max-width: 800px; margin: 0 auto; text-align: center;
-            position: relative; z-index: 2;
-        }
-
-        .story-quote {
-            font-family: var(--font-serif);
-            font-size: 1.4rem; color: var(--accent-gold-light);
-            line-height: 2.2; letter-spacing: 2px; font-style: italic; margin-bottom: 40px;
-        }
-
-        .story-quote::before {
-            content: '\201C'; font-size: 4rem; color: var(--accent-gold);
-            display: block; margin-bottom: -20px; font-family: Georgia, serif;
-        }
-
-        .story-text {
-            color: rgba(245, 239, 228, 0.85); font-size: 1rem;
-            line-height: 2; letter-spacing: 1px;
-        }
-
-        /* ===== 底部 ===== */
-        .footer {
-            background: var(--bg-dark); padding: 60px 40px 30px;
-            border-top: 1px solid rgba(201, 169, 110, 0.3);
-        }
-
-        .footer-content {
-            max-width: 1400px; margin: 0 auto;
-            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 48px; margin-bottom: 48px;
-        }
-
-        .footer-brand h3 {
-            font-family: var(--font-serif);
-            color: var(--accent-gold); font-size: 1.3rem;
-            letter-spacing: 6px; margin-bottom: 16px; font-weight: 500;
-        }
-
-        .footer-brand p { color: rgba(245, 239, 228, 0.6); font-size: 0.9rem; line-height: 1.8; }
-
-        .footer-col h4 {
-            font-family: var(--font-serif);
-            color: var(--text-light); font-size: 0.95rem;
-            letter-spacing: 3px; margin-bottom: 20px; font-weight: 500;
-        }
-
-        .footer-col a {
-            display: block; color: rgba(245, 239, 228, 0.6);
-            text-decoration: none; font-size: 0.85rem;
-            margin-bottom: 12px; transition: var(--transition-smooth);
-        }
-
-        .footer-col a:hover, .footer-col a:focus-visible { color: var(--accent-gold); }
-
-        .footer-bottom {
-            max-width: 1400px; margin: 0 auto; padding-top: 30px;
-            border-top: 1px solid rgba(201, 169, 110, 0.15);
-            text-align: center; color: rgba(245, 239, 228, 0.4);
-            font-size: 0.8rem; letter-spacing: 1px;
-        }
-
-        .deco-flower { position: absolute; opacity: 0.15; pointer-events: none; }
-
-        /* ===== 滚动动画 ===== */
-        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
-        .fade-in.visible { opacity: 1; transform: translateY(0); }
-
-        /* ===== 减少动画偏好 ===== */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-            html { scroll-behavior: auto; }
-            .fade-in { opacity: 1; transform: none; }
-            .petal { display: none; }
-        }
-
-        /* ===== 响应式 ===== */
-        @media (max-width: 1024px) {
-            .products-grid { grid-template-columns: repeat(2, 1fr); }
-            .footer-content { grid-template-columns: 1fr 1fr; }
-        }
-
-        @media (max-width: 768px) {
-            .mobile-menu-btn { display: flex; }
-
-            /* [修复] 移动端菜单动画：废弃 display 切换，改用 transform 过渡 */
-            .nav-links {
-                display: flex;
-                flex-direction: column;
-                position: absolute; 
-                top: var(--navbar-height);
-                left: 0; right: 0;
-                background: rgba(26, 18, 16, 0.98);
-                padding: 0 40px;
-                gap: 0;
-                max-height: 0;
-                overflow: hidden;
-                opacity: 0;
-                visibility: hidden;
-                transform: translateY(-10px);
-                border-bottom: 1px solid transparent;
-                backdrop-filter: blur(12px);
-                -webkit-backdrop-filter: blur(12px);
-                transition: max-height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                            opacity 0.3s ease,
-                            transform 0.3s ease,
-                            visibility 0.3s ease,
-                            padding 0.3s ease,
-                            border-color 0.3s ease;
-            }
-
-            .nav-links.active {
-                max-height: 400px;
-                opacity: 1;
-                visibility: visible;
-                transform: translateY(0);
-                padding: 24px 40px;
-                gap: 20px;
-                border-bottom-color: var(--accent-gold);
-            }
-
-            .nav-container { padding: 0 20px; }
-            .section { padding: 60px 20px; }
-            .about-grid { grid-template-columns: 1fr; }
-            
-            .gallery-grid { grid-template-columns: 1fr; gap: 16px; }
-            .gallery-item:nth-child(1) { grid-column: span 1; grid-row: span 1; }
-            .gallery-item:nth-child(1) .gallery-visual { min-height: 300px; }
-            .products-grid { grid-template-columns: 1fr; }
-
-            .craft-timeline::before { left: 23px; }
-            .craft-step, .craft-step:nth-child(even) {
-                flex-direction: column; align-items: flex-start; padding-left: 60px;
-            }
-            .craft-step-number {
-                left: 24px; transform: translateX(-50%);
-                width: 46px; height: 46px; font-size: 1rem;
-            }
-            .craft-step-content { width: 100%; }
-
-            .footer-content { grid-template-columns: 1fr; }
-            .hero-title { letter-spacing: 8px; }
-            .craft-section, .story-section { padding: 60px 20px; }
-        }
-
-        /* ===== Lightbox 灯箱样式 ===== */
-        .lightbox {
-            position: fixed;
-            inset: 0;
-            background: rgba(26, 18, 16, 0.95);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            z-index: 2000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            visibility: hidden;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-
-        .lightbox.active {
-            visibility: visible;
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .lightbox-content {
-            position: relative;
-            max-width: 90%;
-            max-height: 90%;
-            text-align: center;
-            color: var(--text-light);
-            transform: scale(0.9);
-            transition: transform 0.4s ease-out;
-        }
-
-        .lightbox.active .lightbox-content {
-            transform: scale(1);
-        }
-
-        /* [修复] Lightbox 容器：增加 flex 居中 + 固定尺寸约束 */
-        .lightbox-visual {
-            width: 500px;
-            height: 500px;
-            max-width: 80vw;
-            max-height: 60vh;
-            margin: 0 auto 32px;
-            border-radius: 8px;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: rgba(26, 18, 16, 0.6);
-        }
-
-        /* [修复] Lightbox 图片：cover 改为 contain，确保作品完整展示 */
-        .lightbox-visual img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-        }
-
-        .lightbox-title {
-            font-family: var(--font-serif);
-            font-size: 1.8rem;
-            color: var(--accent-gold);
-            letter-spacing: 4px;
-            margin-bottom: 12px;
-            font-weight: 500;
-        }
-
-        .lightbox-desc {
-            font-size: 1rem;
-            color: rgba(245, 239, 228, 0.8);
-            letter-spacing: 2px;
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: max(20px, env(safe-area-inset-top));
-            right: 20px;
-            background: none;
-            border: 1px solid var(--accent-gold);
-            color: var(--accent-gold);
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            font-size: 1.5rem;
-            cursor: pointer;
-            transition: var(--transition-smooth);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .lightbox-close:hover,
-        .lightbox-close:focus-visible {
-            background: var(--accent-gold);
-            color: var(--bg-dark);
-        }
-
-        .lightbox-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(201, 169, 110, 0.2);
-            border: 1px solid var(--accent-gold);
-            color: var(--accent-gold);
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            font-size: 1.5rem;
-            cursor: pointer;
-            transition: var(--transition-smooth);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .lightbox-nav:hover,
-        .lightbox-nav:focus-visible {
-            background: var(--accent-gold);
-            color: var(--bg-dark);
-        }
-
-        .lightbox-prev { left: 20px; }
-        .lightbox-next { right: 20px; }
-
-        @media (max-width: 768px) {
-            .lightbox-nav { width: 44px; height: 44px; font-size: 1.2rem; }
-            .lightbox-prev { left: 10px; }
-            .lightbox-next { right: 10px; }
-            .lightbox-close { top: max(10px, env(safe-area-inset-top)); right: 10px; width: 40px; height: 40px; }
-        }
-
-        /* ===== Lightbox 加载状态 ===== */
-        .lightbox-loading {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(26, 18, 16, 0.8);
-            z-index: 10;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-
-        .lightbox-loading.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .lightbox-spinner {
-            width: 48px;
-            height: 48px;
-            border: 3px solid rgba(201, 169, 110, 0.3);
-            border-top-color: var(--accent-gold);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        /* ===== 花瓣动画 ===== */
-        .petal {
-            position: absolute;
-            width: 12px; height: 12px;
-            border-radius: 50% 0 50% 0;
-            opacity: 0.3;
-            animation: fall linear infinite;
-            pointer-events: none;
-            will-change: transform;
-        }
-
-        .petal--pink { background: var(--pink-soft); }
-        .petal--pink-light { background: var(--pink-light); }
-        .petal--gold { background: var(--accent-gold); }
-        .petal--gold-light { background: var(--accent-gold-light); }
-        .petal--green { background: var(--green-soft); }
-
-        @keyframes fall {
-            0% { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 0; }
-            10% { opacity: 0.3; }
-            90% { opacity: 0.3; }
-            100% { transform: translateY(110vh) rotate(720deg) translateX(100px); opacity: 0; }
-        }
-    </style>
+  }
+  @media (max-width: 480px) { 
+    .brand-area .card { width: calc(50% - 0.5vw); } 
+    .slogan { font-size: 10px; }
+  }
+</style>
 </head>
 <body>
 
-    <!-- 导航栏 -->
-    <nav class="navbar" role="navigation" aria-label="主导航">
-        <div class="nav-container">
-            <a href="#" class="nav-logo" aria-label="绒颜 - 返回首页">
-               <img class="nav-logo-icon" src="/logo.png" alt="绒颜Logo" width="40" height="40">
-                <span class="nav-logo-text">绒颜<sup>&reg;</sup></span>
-            </a>
-            <button class="mobile-menu-btn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="main-nav">
-                <span></span><span></span><span></span>
-            </button>
-            <ul class="nav-links" id="main-nav" role="menubar">
-                <li role="none"><a href="#about" role="menuitem">关于非遗</a></li>
-                <li role="none"><a href="#craft" role="menuitem">工艺流程</a></li>
-                <li role="none"><a href="#gallery" role="menuitem">作品赏析</a></li>
-                <li role="none"><a href="#products" role="menuitem">文创甄选</a></li>
-                <li role="none"><a href="#story" role="menuitem">文化故事</a></li>
-            </ul>
+<!-- 顶部信息区 -->
+<div class="top-bar">
+  <div class="slogan">
+    <span>扬古韵今风</span>
+    <span>琢时光入软</span>
+  </div>
+  <div class="company-name">智慧文创</div>
+</div>
+
+<!-- 中部内容区 -->
+<div class="main-content">
+  <!-- 左侧智能区 -->
+  <div class="smart-area" id="smartArea">
+    <div class="area-title">智 能 体 验</div>
+    <div class="cards-container" id="smartCards">
+      <div class="card" onclick="openSmartPopup('colorPopup')" style="background-image: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)), url('img/beijing1.webp'), linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+        <div class="card-content">
+          <div class="card-icon-wrapper"><div class="card-icon">🎨</div></div>
+          <div class="card-label">智能配色</div>
+          <div class="card-desc">七色调和<br>生成专属合成色</div>
         </div>
-    </nav>
-
-    <main id="main-content">
-        <!-- 英雄区域 -->
-        <section class="hero" id="home" aria-label="品牌主视觉">
-            <div class="hero-pattern" aria-hidden="true"></div>
-            <div id="petals-container" aria-hidden="true"></div>
-
-            <div class="hero-content">
-                <p class="hero-subtitle-top">Let Flowers Bloom at My Temples.让花开在鬓间</p>
-                <h1 class="hero-title">扬州<span>绒颜</span></h1>
-                <div class="hero-divider" aria-hidden="true"></div>
-                <p class="hero-desc">扬古韵今风，琢时光入软 | 扬软旗下文创品牌</p>
-                <a href="#about" class="hero-btn">探索非遗之美</a>
-            </div>
-
-            <svg class="deco-flower" style="top:15%; left:5%; width:200px; height:200px;" viewBox="0 0 200 200" aria-hidden="true">
-                <g fill="none" stroke="#c9a96e" stroke-width="0.8">
-                    <ellipse cx="100" cy="70" rx="20" ry="40" transform="rotate(0, 100, 100)"/>
-                    <ellipse cx="100" cy="70" rx="20" ry="40" transform="rotate(45, 100, 100)"/>
-                    <ellipse cx="100" cy="70" rx="20" ry="40" transform="rotate(90, 100, 100)"/>
-                    <ellipse cx="100" cy="70" rx="20" ry="40" transform="rotate(135, 100, 100)"/>
-                    <circle cx="100" cy="100" r="12" fill="#c9a96e" opacity="0.3"/>
-                </g>
-            </svg>
-
-            <svg class="deco-flower" style="bottom:10%; right:8%; width:160px; height:160px;" viewBox="0 0 160 160" aria-hidden="true">
-                <g fill="none" stroke="#d4878f" stroke-width="0.6">
-                    <path d="M80 30 Q100 60, 80 80 Q60 60, 80 30Z"/>
-                    <path d="M80 30 Q100 60, 80 80 Q60 60, 80 30Z" transform="rotate(60, 80, 80)"/>
-                    <path d="M80 30 Q100 60, 80 80 Q60 60, 80 30Z" transform="rotate(120, 80, 80)"/>
-                    <path d="M80 30 Q100 60, 80 80 Q60 60, 80 30Z" transform="rotate(180, 80, 80)"/>
-                    <path d="M80 30 Q100 60, 80 80 Q60 60, 80 30Z" transform="rotate(240, 80, 80)"/>
-                    <path d="M80 30 Q100 60, 80 80 Q60 60, 80 30Z" transform="rotate(300, 80, 80)"/>
-                </g>
-            </svg>
-        </section>
-
-        <!-- 关于绒花缠花 -->
-        <section class="section about-section" id="about" aria-labelledby="about-heading">
-            <div class="section-header fade-in">
-                <h2 id="about-heading">非遗双花</h2>
-                <p class="en-subtitle">Velvet & Wrapped Thread Flowers</p>
-                <div class="section-divider" aria-hidden="true"></div>
-            </div>
-
-            <div class="about-grid">
-                <article class="about-card fade-in">
-                    <div class="about-card-visual">
-                        <img src="img/ronghua.webp" alt="绒花工艺展示 — 以蚕丝染色后搓捻成绒条，经修剪造型而成的传统花卉饰品" width="600" height="400">
-                    </div>
-                    <div class="about-card-content">
-                        <h3>绒 花</h3>
-                        <p>绒花，以蚕丝染色后搓捻成绒条，再经修剪、造型而成。其质地柔软如绒，色泽温润雅致，谐音"荣华"，寓意吉祥。绒花为国家级非物质文化遗产，一朵绒花需经煮丝、染色、搓条、传花、修剪等十余道手工工序，方能绽放于指尖。</p>
-                        <span class="tag">绒花</span>
-                        <span class="heritage-note">绒花*绒颜示范图</span>
-                    </div>
-                </article>
-
-                <article class="about-card fade-in">
-                    <div class="about-card-visual">
-                        <img src="img/chanhua.webp" alt="缠花工艺展示 — 以丝线在纸板或铜丝骨架上缠绕而成的装饰花卉" width="600" height="400" loading="lazy" decoding="async">
-                    </div>
-                    <div class="about-card-content">
-                        <h3>缠 花</h3>
-                        <p>缠花，以丝线在纸板或铜丝骨架上缠绕而成的装饰花卉。工艺讲究"紧、匀、密、顺"，丝线层层缠绕，光泽随角度流转，呈现出独特的缎面质感。各地缠花各有风情，多用于婚嫁、喜庆，一朵花中蕴藏着匠人指尖的温度与祝福。</p>
-                        <span class="tag">缠花</span>
-                        <span class="heritage-note">缠花*绒颜示范图</span>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- 工艺流程 -->
-        <section class="craft-section" id="craft" aria-labelledby="craft-heading">
-            <div class="section" style="padding-top:0; padding-bottom:0;">
-                <div class="section-header fade-in">
-                    <h2 id="craft-heading">匠心工艺</h2>
-                    <p class="en-subtitle">Craftsmanship Process</p>
-                    <div class="section-divider" aria-hidden="true"></div>
-                </div>
-
-                <div class="craft-timeline" role="list" aria-label="工艺流程步骤">
-                    <div class="craft-step fade-in" role="listitem">
-                        <div class="craft-step-number" aria-hidden="true">壹</div>
-                        <div class="craft-step-content">
-                            <h4>选材备料</h4>
-                            <p>甄选上等蚕丝与天然染料，绒花需将蚕丝煮熟去胶后分丝劈绒；缠花则需裁剪纸板为花瓣骨架，备好各色丝线。</p>
-                        </div>
-                    </div>
-                    <div class="craft-step fade-in" role="listitem">
-                        <div class="craft-step-number" aria-hidden="true">贰</div>
-                        <div class="craft-step-content">
-                            <h4>染色搓条</h4>
-                            <p>绒花工艺核心步骤——将蚕丝按色卡染成渐变色彩，再以铜丝为骨，双手搓捻成均匀绒条，粗细需控制在毫米之间。</p>
-                        </div>
-                    </div>
-                    <div class="craft-step fade-in" role="listitem">
-                        <div class="craft-step-number" aria-hidden="true">叁</div>
-                        <div class="craft-step-content">
-                            <h4>缠绕造型</h4>
-                            <p>缠花匠人以"压、绕、折、捻"四法，将丝线紧密缠绕于骨架之上，每一圈丝线间距均匀，方向一致，方显光泽流丽。</p>
-                        </div>
-                    </div>
-                    <div class="craft-step fade-in" role="listitem">
-                        <div class="craft-step-number" aria-hidden="true">肆</div>
-                        <div class="craft-step-content">
-                            <h4>修剪传花</h4>
-                            <p>绒花的"传花"即组合造型，匠人以剪刀修剪绒条成花瓣、叶片形态，再以铜丝串联成完整花朵，需一气呵成。</p>
-                        </div>
-                    </div>
-                    <div class="craft-step fade-in" role="listitem">
-                        <div class="craft-step-number" aria-hidden="true">伍</div>
-                        <div class="craft-step-content">
-                            <h4>组装置景</h4>
-                            <p>将成品花朵组装于发簪、胸针、摆件等载体上，配以枝叶点缀，一件绒花或缠花文创作品方告完成。</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 作品赏析 -->
-        <section class="section gallery-section" id="gallery" aria-labelledby="gallery-heading">
-            <div class="section-header fade-in">
-                <h2 id="gallery-heading">作品赏析</h2>
-                <p class="en-subtitle">Gallery of Masterpieces</p>
-                <div class="section-divider" aria-hidden="true"></div>
-            </div>
-
-            <div class="gallery-grid fade-in">
-                <div class="gallery-item" tabindex="0" role="button" aria-label="查看绒颜《昙花》缠花饰品" data-index="0">
-                    <div class="gallery-visual">
-                        <img src="img/gallery-1.webp" alt="绒颜《昙花》缠花饰品" width="800" height="800" decoding="async">
-                    </div>
-                    <div class="gallery-overlay">
-                        <h4>《昙花》</h4>
-                        <p>缠花 · 昙花</p>
-                    </div>
-                </div>
-
-                <div class="gallery-item" tabindex="0" role="button" aria-label="查看绒颜《九尾》绒花饰品" data-index="1">
-                    <div class="gallery-visual">
-                        <img src="img/gallery-2.webp" alt="绒颜《九尾》绒花饰品" width="400" height="400" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-overlay">
-                        <h4>《九尾》</h4>
-                        <p>绒花 · 九尾</p>
-                    </div>
-                </div>
-
-                <div class="gallery-item" tabindex="0" role="button" aria-label="查看绒颜《青提》绒花饰品" data-index="2">
-                    <div class="gallery-visual">
-                        <img src="img/gallery-3.webp" alt="绒颜《青提》绒花饰品" width="400" height="400" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-overlay">
-                        <h4>《青提》</h4>
-                        <p>绒花 · 青提</p>
-                    </div>
-                </div>
-
-                <div class="gallery-item" tabindex="0" role="button" aria-label="查看绒颜《耳饰》绒花饰品" data-index="3">
-                    <div class="gallery-visual">
-                        <img src="img/gallery-4.webp" alt="绒颜《耳饰》绒花饰品" width="400" height="400" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-overlay">
-                        <h4>《耳饰》</h4>
-                        <p>绒花 · 耳饰</p>
-                    </div>
-                </div>
-
-                <div class="gallery-item" tabindex="0" role="button" aria-label="查看绒颜《青提1》绒花饰品" data-index="4">
-                    <div class="gallery-visual">
-                        <img src="img/gallery-5.webp" alt="绒颜《青提1》绒花饰品" width="400" height="400" loading="lazy" decoding="async">
-                    </div>
-                    <div class="gallery-overlay">
-                        <h4>《青提1》</h4>
-                        <p>绒花 · 青提1</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 文创产品 -->
-        <section class="section products-section" id="products" aria-labelledby="products-heading">
-            <div class="section-header fade-in">
-                <h2 id="products-heading">文创甄选</h2>
-                <p class="en-subtitle">Curated Cultural Products</p>
-                <div class="section-divider" aria-hidden="true"></div>
-            </div>
-
-            <div class="products-grid fade-in">
-                <article class="product-card">
-                    <div class="product-visual">
-                        <img src="img/product-1.webp" alt="绒花发簪 — 纯手工天然蚕丝制作" width="300" height="300" loading="lazy" decoding="async">
-                        <span class="product-badge">匠心手作</span>
-                    </div>
-                    <div class="product-info">
-                        <h4>绒花发簪</h4>
-                        <p class="product-meta">纯手工 · 天然蚕丝</p>
-                        <p class="price">¥详询客服</p>
-                    </div>
-                </article>
-
-                <article class="product-card">
-                    <div class="product-visual">
-                        <img src="img/product-2.webp" alt="绒花摆件 — 纯手工真丝线制作" width="300" height="300" loading="lazy" decoding="async">
-                    </div>
-                    <div class="product-info">
-                        <h4>绒花摆件</h4>
-                        <p class="product-meta">纯手工 · 真丝线</p>
-                        <p class="price">¥详询客服</p>
-                    </div>
-                </article>
-
-                <article class="product-card">
-                    <div class="product-visual">
-                        <img src="img/product-3.webp" alt="绒花胸针 — 礼盒装含锦盒" width="300" height="300" loading="lazy" decoding="async">
-                        <span class="product-badge">限量</span>
-                    </div>
-                    <div class="product-info">
-                        <h4>绒花胸针</h4>
-                        <p class="product-meta">礼盒装 · 含锦盒</p>
-                        <p class="price">¥详询客服</p>
-                    </div>
-                </article>
-
-                <article class="product-card">
-                    <div class="product-visual">
-                        <img src="img/product-4.webp" alt="缠花饰品 — 可改色" width="300" height="300" loading="lazy" decoding="async">
-                    </div>
-                    <div class="product-info">
-                        <h4>缠花饰品</h4>
-                        <p class="product-meta">可改色</p>
-                        <p class="price">¥详询客服</p>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- 文化故事 -->
-        <section class="story-section" id="story" aria-labelledby="story-heading">
-            <div class="section-header fade-in">
-                <h2 id="story-heading">文化故事</h2>
-                <p class="en-subtitle">Cultural Heritage Story</p>
-                <div class="section-divider" aria-hidden="true"></div>
-            </div>
-
-            <div class="story-content fade-in">
-                <blockquote class="story-quote">
-                    一朵绒花轻若羽，千丝万缕凝匠心。<br>
-                    缠花绕指柔肠处，不负韶华不负卿。
-                </blockquote>
-                <p class="story-text">
-                    绒花与缠花，一南一北，一绒一缎，以丝线为笔，以指尖为墨，书写着中华民族对美的永恒追求。从唐代宫廷的华贵装饰，到明清民间的婚嫁信物，这两朵"永不凋谢的花"穿越千年，依然在现代生活中焕发着勃勃生机。每一件绒花缠花作品，都承载着匠人数十年的功力与对传统之美的深情守望。
-                </p>
-                 <p class="story-text">
-                     绒颜希望通过文创的形式，以现代审美与传统技法结合，创作这些绒花/缠花作品，让更多人触摸到这份来自指尖的温度，让古典之美融入日常生活的每一个角落。
-                </p>
-            </div>
-        </section>
-
-        <!-- 底部 -->
-        <footer class="footer" role="contentinfo">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <h3>免责声明</h3>
-                    <p>产品为传统绒花工艺手作，"非遗"仅指代该项传统技艺的文化属性。</p>
-                    <p>绒颜为扬软<sup>&reg;</sup>旗下新锐品牌，民间手艺人主导，深耕行业15年，将现代审美与传统技法结合，来创作绒花/缠花作品，将古典之美融入日常。</p>
-                </div>
-                <nav class="footer-col" aria-label="探索链接">
-                    <h4>探索</h4>
-                    <a href="#about">关于非遗</a>
-                    <a href="#craft">工艺流程</a>
-                    <a href="#gallery">作品赏析</a>
-                    <a href="#products">文创甄选</a>
-                </nav>
-                <nav class="footer-col" aria-label="服务链接">
-                    <h4>服务</h4>
-                    <a href="https://docs.qq.com/form/page/DSkRWVm1UWnBvU1F0" target="_blank" rel="noopener noreferrer">定制服务</a>
-                    <a href="img/wx.webp" target="_blank" rel="noopener noreferrer">广告•线下合作工坊</a>
-                    <a href="https://docs.qq.com/form/page/DSm9DeVpIakVtVXlw" target="_blank" rel="noopener noreferrer">企业合作</a>
-                    <a href="https://docs.qq.com/form/page/DSnhOVW1kd3pkV0hX" target="_blank" rel="noopener noreferrer">常见问题</a>
-                </nav>
-                <nav class="footer-col" aria-label="联系方式">
-                    <h4>联系我们</h4>
-                    <a href="https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkyMzcxODU0Mw==&action=getalbum&album_id=4654397451649253379#wechat_redirect" target="_blank" rel="noopener noreferrer">微信公众号</a>
-                    <a href="mailto:10210917@qq.com">邮箱联系</a>
-                </nav>
-            </div>
-            <div class="footer-bottom">
-                <p>© 2026 扬软 | 扬古韵今风，琢时光入软 | 版权所有</p>
-            </div>
-        </footer>
-    </main>
-
-    <!-- Lightbox 灯箱组件 -->
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" tabindex="-1">
-        <button class="lightbox-close" aria-label="关闭查看器">×</button>
-        <button class="lightbox-nav lightbox-prev" aria-label="上一张作品">‹</button>
-        <button class="lightbox-nav lightbox-next" aria-label="下一张作品">›</button>
-        <div class="lightbox-content">
-            <div class="lightbox-visual" id="lightbox-visual">
-                <div class="lightbox-loading" id="lightbox-loading">
-                    <div class="lightbox-spinner"></div>
-                </div>
-            </div>
-            <h3 class="lightbox-title" id="lightbox-title"></h3>
-            <p class="lightbox-desc" id="lightbox-desc"></p>
+      </div>
+      <div class="card" onclick="openSmartPopup('sketchPopup')" style="background-image: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)), url('img/beijing2.webp'), linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+        <div class="card-content">
+          <div class="card-icon-wrapper"><div class="card-icon">✏️</div></div>
+          <div class="card-label">智能抠图</div>
+          <div class="card-desc">边缘提取<br>一键转黑白画稿</div>
         </div>
+      </div>
+      <div class="card" onclick="openSmartPopup('posterPopup')" style="background-image: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)), url('img/beijing3.webp'), linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);">
+        <div class="card-content">
+          <div class="card-icon-wrapper"><div class="card-icon">🖼️</div></div>
+          <div class="card-label">智能海报</div>
+          <div class="card-desc">专属定制<br>生成祝福海报</div>
+        </div>
+      </div>
     </div>
 
-    <script>
-        // ===== 动态注入花瓣 DOM =====
-        (function injectPetals() {
-            const container = document.getElementById('petals-container');
-            if (!container) return;
-            
-            const petalsConfig = [
-                { cls: 'petal--pink', left: '10%', dur: '8s', delay: '0s' },
-                { cls: 'petal--pink-light', left: '20%', dur: '10s', delay: '1s' },
-                { cls: 'petal--gold', left: '35%', dur: '9s', delay: '2s' },
-                { cls: 'petal--pink', left: '50%', dur: '11s', delay: '0.5s' },
-                { cls: 'petal--green', left: '65%', dur: '8.5s', delay: '3s' },
-                { cls: 'petal--gold-light', left: '75%', dur: '9.5s', delay: '1.5s' },
-                { cls: 'petal--pink', left: '88%', dur: '10.5s', delay: '2.5s' },
-                { cls: 'petal--gold', left: '45%', dur: '12s', delay: '4s' }
-            ];
+    <!-- 智能配色弹窗 -->
+    <div class="popup-overlay" id="colorPopup">
+      <div class="popup-header">
+        <h3>🎨 七色谱调和实验室</h3>
+        <button class="popup-close" onclick="closeSmartPopup('colorPopup')">✕</button>
+      </div>
+      <div class="popup-body">
+        <div class="tool-container">
+          <div style="background:#fff; padding:15px; border-radius:8px; border:1px solid rgba(200,168,112,0.3);">
+            <div style="font-size:13px;color:#6b3a1f;margin-bottom:10px;font-weight:bold;">调整七色基础比例：</div>
+            <div id="colorSliders"></div>
+            <div style="height:120px; border-radius:8px; margin-top:15px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:bold; font-size:18px; text-shadow:0 1px 2px rgba(0,0,0,0.3); transition:background 0.2s; box-shadow:inset 0 0 0 1px rgba(0,0,0,0.1);" id="mixedColorBox">合成颜色预览</div>
+            <div style="text-align:center;margin-top:5px;font-size:12px;color:#888;" id="mixedHex">#FFFFFF</div>
+          </div>
+          <div style="text-align:center; color:#8a6a4a; padding:5px 0; font-size:12px;">拖动或点击上方滑块，实时查看合成效果与占比</div>
+        </div>
+      </div>
+    </div>
 
-            const fragment = document.createDocumentFragment();
-            petalsConfig.forEach(p => {
-                const div = document.createElement('div');
-                div.className = `petal ${p.cls}`;
-                div.style.left = p.left;
-                div.style.animationDuration = p.dur;
-                div.style.animationDelay = p.delay;
-                fragment.appendChild(div);
-            });
-            container.appendChild(fragment);
-        })();
+    <!-- 智能抠图弹窗 -->
+    <div class="popup-overlay" id="sketchPopup">
+      <div class="popup-header">
+        <h3>✏️ 智能生成画稿</h3>
+        <button class="popup-close" onclick="closeSmartPopup('sketchPopup')">✕</button>
+      </div>
+      <div class="popup-body">
+        <div class="tool-container">
+          <div class="form-row">
+            <div class="form-group" style="flex:2;">
+              <label>上传图样</label>
+              <input type="file" id="sketchFile" accept="image/*" onchange="previewSketchImage(this)">
+            </div>
+            <button class="btn-primary" id="sketchBtn" onclick="generateSketch()" disabled>智能生成画稿</button>
+          </div>
+          <div class="result-area" id="sketchResult">
+            <div class="result-placeholder" id="sketchPlaceholder">请上传图片后点击生成</div>
+            <div class="result-img-container" id="sketchImgContainer" style="display:none;">
+              <img id="sketchImg" alt="画稿图">
+            </div>
+          </div>
+          <div class="download-bar" id="sketchDownloadBar" style="display:none;">
+            <button class="btn-primary" onclick="downloadResult('sketchImg', '扬软_智能画稿.png')">下载高清画稿</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        // ===== Gallery 数据动态读取 =====
-        const galleryData = Array.from(document.querySelectorAll('.gallery-item')).map(item => ({
-            title: item.querySelector('h4')?.textContent || '',
-            desc: item.querySelector('.gallery-overlay p')?.textContent || '',
-            imgSrc: item.querySelector('img')?.src || '',
-            imgAlt: item.querySelector('img')?.alt || ''
-        }));
+    <!-- 智能海报弹窗 -->
+    <div class="popup-overlay" id="posterPopup">
+      <div class="popup-header">
+        <h3>🖼️ 智能海报定制</h3>
+        <button class="popup-close" onclick="closeSmartPopup('posterPopup')">✕</button>
+      </div>
+      <div class="popup-body">
+        <div class="tool-container">
+          <div class="form-row">
+            <div class="form-group">
+              <label>节日</label>
+              <select id="posterFestival">
+                <option value="spring">春节</option>
+                <option value="wedding">婚庆</option>
+                <option value="midautumn">中秋</option>
+                <option value="birthday">寿辰</option>
+                <option value="daily">日常</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>场景</label>
+              <select id="posterScene">
+                <option value="gift">送礼</option>
+                <option value="love">爱情</option>
+                <option value="collection">收藏</option>
+                <option value="daily">日常</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>位置</label>
+              <select id="posterPosition">
+                <option value="top-left">左上</option>
+                <option value="top-right">右上</option>
+                <option value="bottom-left">左下</option>
+                <option value="bottom-right">右下</option>
+                <option value="center">居中</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group" style="flex:2;">
+              <label>上传图样</label>
+              <input type="file" id="posterFile" accept="image/*" onchange="previewPosterImage(this)">
+            </div>
+            <button class="btn-primary" id="posterBtn" onclick="generatePoster()" disabled>智能生成海报</button>
+          </div>
+          <div class="result-area" id="posterResult">
+            <div class="result-placeholder" id="posterPlaceholder">请选择条件并上传图片后点击生成</div>
+            <div class="result-img-container" id="posterImgContainer" style="display:none;">
+              <img id="posterImg" alt="海报图">
+            </div>
+          </div>
+          <div class="download-bar" id="posterDownloadBar" style="display:none;">
+            <button class="btn-primary" onclick="downloadResult('posterImg', '扬软_定制海报.png')">下载高清海报</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        // ===== Lightbox 灯箱逻辑 =====
-        const lightbox = document.getElementById('lightbox');
-        const lightboxVisual = document.getElementById('lightbox-visual');
-        const lightboxTitle = document.getElementById('lightbox-title');
-        const lightboxDesc = document.getElementById('lightbox-desc');
-        const lightboxClose = lightbox.querySelector('.lightbox-close');
-        const lightboxPrev = lightbox.querySelector('.lightbox-prev');
-        const lightboxNext = lightbox.querySelector('.lightbox-next');
-        const lightboxLoading = document.getElementById('lightbox-loading');
-        const galleryItems = document.querySelectorAll('.gallery-item');
-        let currentIndex = 0;
-        let lastFocusedElement = null;
-        let trapFocusHandler = null;
-        
-        // [修复] 版本号计数器，用于解决快速切换时的竞态条件
-        let lightboxVersion = 0;
+  <!-- 右侧品牌区 -->
+  <div class="brand-area" id="brandArea">
+    <div class="area-title">探 索 品 牌</div>
+    <div class="cards-container" id="brandCards">
+      <div class="card" onclick="window.open('https://rongyan.yangruan.com','_blank')">
+        <div class="card-content">
+          <div class="card-icon-wrapper"><div class="card-icon">🌸</div></div>
+          <div class="card-label">绒颜</div>
+          <div class="card-desc">绒花 / 缠花</div>
+        </div>
+      </div>
+      <div class="card" onclick="void(0)">
+        <div class="card-content">
+          <div class="card-icon-wrapper"><div class="card-icon">🧵</div></div>
+          <div class="card-label">扬绣</div>
+          <div class="card-desc">刺绣 / 印花</div>
+        </div>
+      </div>
+      <div class="card" onclick="openBrandPopup('wxPopup')">
+        <div class="card-content">
+          <div class="card-icon-wrapper"><div class="card-icon">💬</div></div>
+          <div class="card-label">微信</div>
+          <div class="card-desc">扫码添加</div>
+        </div>
+      </div>
+      <div class="card" onclick="openBrandPopup('gzhPopup')">
+        <div class="card-content">
+          <div class="card-icon-wrapper"><div class="card-icon">📱</div></div>
+          <div class="card-label">公众号</div>
+          <div class="card-desc">扫码订阅</div>
+        </div>
+      </div>
+      <div class="card" onclick="window.open('/product.html','_self')">
+        <div class="card-content">
+          <div class="card-icon-wrapper"><div class="card-icon">🏮</div></div>
+          <div class="card-label">更多</div>
+          <div class="card-desc">探索产品</div>
+        </div>
+      </div>
+    </div>
 
-        function getFocusableElements() {
-            return lightbox.querySelectorAll(
-                'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-            );
-        }
+    <!-- 品牌弹窗：微信 -->
+    <div class="brand-popup" id="wxPopup">
+      <button class="popup-close" onclick="closeBrandPopup('wxPopup')">✕</button>
+      <div class="loading-spinner" id="wxLoading">
+        <div class="spinner-ring"></div>
+        <div>正在加载二维码...</div>
+      </div>
+      <img src="img/wx.webp" alt="微信二维码" onload="imageLoaded(this, 'wxLoading')" onerror="imageError(this, 'wxLoading')">
+    </div>
 
-        function handleTrapFocus(e) {
-            if (e.key !== 'Tab') return;
-            const focusableElements = getFocusableElements();
-            if (focusableElements.length === 0) return;
-            const firstFocusable = focusableElements[0];
-            const lastFocusable = focusableElements[focusableElements.length - 1];
-            if (e.shiftKey) {
-                if (document.activeElement === firstFocusable) {
-                    e.preventDefault();
-                    lastFocusable.focus();
-                }
-            } else {
-                if (document.activeElement === lastFocusable) {
-                    e.preventDefault();
-                    firstFocusable.focus();
-                }
-            }
-        }
+    <!-- 品牌弹窗：公众号 -->
+    <div class="brand-popup" id="gzhPopup">
+      <button class="popup-close" onclick="closeBrandPopup('gzhPopup')">✕</button>
+      <div class="loading-spinner" id="gzhLoading">
+        <div class="spinner-ring"></div>
+        <div>正在加载二维码...</div>
+      </div>
+      <img src="img/gzh.webp" alt="公众号二维码" onload="imageLoaded(this, 'gzhLoading')" onerror="imageError(this, 'gzhLoading')">
+    </div>
+  </div>
+</div>
 
-        function preloadAdjacentImages(index) {
-            const len = galleryData.length;
-            const prevIndex = (index - 1 + len) % len;
-            const nextIndex = (index + 1) % len;
-            [prevIndex, nextIndex].forEach(i => {
-                const img = new Image();
-                img.src = galleryData[i].imgSrc;
-            });
-        }
+<!-- 信息区 -->
+<div class="info-bar">
+  <div class="info-left">
+    <div class="info-title">扬软 · 引领文化新风尚</div>
+    <div>融合传统非遗技艺与现代数字科技</div>
+  </div>
+  <div class="info-right">
+    <div class="info-title">品牌 · 匠心独运铸精品</div>
+    <div>已获得相关商标注册与文化产权保护</div>
+  </div>
+</div>
 
-        function openLightbox(index) {
-            lastFocusedElement = document.activeElement;
-            currentIndex = index;
-            
-            updateLightboxContent();
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden';
+<div class="footer">
+  © 2026 扬软 | 扬古韵今风，琢时光入软 | 版权所有
+</div>
 
-            trapFocusHandler = (e) => handleTrapFocus(e);
-            lightbox.addEventListener('keydown', trapFocusHandler);
-            setTimeout(() => lightbox.focus(), 100);
-        }
+<script>
+// ===== 弹窗控制 =====
+function openSmartPopup(id) {
+  document.getElementById(id).classList.add('active');
+  document.body.classList.add('modal-open');
+}
+function closeSmartPopup(id) {
+  document.getElementById(id).classList.remove('active');
+  document.body.classList.remove('modal-open');
+}
 
-        function closeLightbox() {
-            lightbox.classList.remove('active');
-            document.body.style.overflow = '';
-            // [修复] 关闭时递增版本号，使正在加载中的图片回调失效
-            lightboxVersion++;
-            if (trapFocusHandler) {
-                lightbox.removeEventListener('keydown', trapFocusHandler);
-                trapFocusHandler = null;
-            }
-            if (lastFocusedElement) {
-                lastFocusedElement.focus();
-            }
-        }
+function openBrandPopup(id) {
+  const popup = document.getElementById(id);
+  const img = popup.querySelector('img');
+  const loader = popup.querySelector('.loading-spinner');
+  popup.classList.add('active');
+  document.body.classList.add('modal-open');
+  if(img) {
+    img.style.display = 'none';
+    img.onerror = null; // 重置错误状态
+    img.src = img.src; // 重新触发加载
+  }
+  if(loader) loader.style.display = 'flex';
+  if (img && img.complete && img.naturalWidth !== 0) imageLoaded(img, id.replace('Popup', 'Loading'));
+}
+function closeBrandPopup(id) {
+  document.getElementById(id).classList.remove('active');
+  document.body.classList.remove('modal-open');
+}
+function imageLoaded(img, loaderId) {
+  const loader = document.getElementById(loaderId);
+  if (loader) loader.style.display = 'none';
+  if (img) img.style.display = 'block';
+}
+function imageError(img, loaderId) {
+  const loader = document.getElementById(loaderId);
+  if (loader) {
+    loader.innerHTML = '<div style="color:red;text-align:center;">图片加载失败<br>请检查网络或联系管理员</div>';
+  }
+  if (img) img.style.display = 'none';
+}
 
-        /**
-         * [修复] 更新 Lightbox 内容
-         * 通过 lightboxVersion 机制防止快速切换导致的图片错乱
-         */
-        function updateLightboxContent() {
-            // 每次调用生成新的版本号快照
-            const currentVersion = ++lightboxVersion;
-            const item = galleryData[currentIndex];
-            if (!item) return;
-            
-            lightboxLoading.classList.add('active');
-            
-            const img = new Image();
-            img.src = item.imgSrc;
-            img.alt = item.imgAlt;
-            
-            const onReady = () => {
-                // 核心防护：如果当前版本号与发起请求时不一致，说明用户已切换图片
-                // 直接丢弃本次回调，避免旧图片覆盖新图片
-                if (currentVersion !== lightboxVersion) return;
-                
-                const oldImg = lightboxVisual.querySelector('img');
-                if (oldImg) {
-                    oldImg.replaceWith(img);
-                } else {
-                    lightboxVisual.appendChild(img);
-                }
-                
-                lightboxTitle.textContent = item.title;
-                lightboxDesc.textContent = item.desc;
-                lightboxLoading.classList.remove('active');
-                
-                preloadAdjacentImages(currentIndex);
-            };
-            
-            if (img.complete && img.naturalWidth > 0) {
-                onReady();
-            } else {
-                img.onload = onReady;
-                img.onerror = onReady;
-            }
-        }
+// ===== 1. 智能配色 =====
+const baseColors = ['#ff0000','#ff7f00','#ffff00','#00ff00','#00ffff','#0000ff','#8b00ff'];
+const colorNames = ['红','橙','黄','绿','青','蓝','紫'];
 
-        function nextSlide() {
-            currentIndex = (currentIndex + 1) % galleryData.length;
-            updateLightboxContent();
-        }
+function initColorSliders() {
+  const container = document.getElementById('colorSliders');
+  let html = '';
+  for(let i=0; i<7; i++) {
+    html += `
+      <div style="display:flex;align-items:center;margin-bottom:6px;gap:10px;">
+        <div style="width:24px;height:24px;border-radius:50%;background:${baseColors[i]};border:1px solid #ddd;box-shadow:0 1px 3px rgba(0,0,0,0.1);"></div>
+        <input type="range" style="flex:1;height:6px;-webkit-appearance:none;background:#eee;border-radius:3px;outline:none;" id="slider${i+1}" min="0" max="100" value="14" oninput="updateMix()">
+        <div style="width:80px;font-size:12px;color:#666;display:flex;justify-content:space-between;"><span>${colorNames[i]}</span><span id="val${i+1}">14%</span></div>
+      </div>
+    `;
+  }
+  container.innerHTML = html;
+}
+initColorSliders();
 
-        function prevSlide() {
-            currentIndex = (currentIndex - 1 + galleryData.length) % galleryData.length;
-            updateLightboxContent();
-        }
+function hexToRgb(hex) {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return { r, g, b };
+}
+function rgbToHex(r, g, b) {
+  return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase();
+}
+function updateMix() {
+  let totalWeight = 0; const weights = [];
+  for(let i=1; i<=7; i++) {
+    const val = parseInt(document.getElementById('slider'+i).value);
+    weights.push(val); totalWeight += val;
+  }
+  if(totalWeight === 0) totalWeight = 1;
+  let rTotal = 0, gTotal = 0, bTotal = 0;
+  for(let i=0; i<7; i++) {
+    const rgb = hexToRgb(baseColors[i]);
+    const weight = weights[i];
+    const percent = Math.round((weight / totalWeight) * 100);
+    document.getElementById('val'+(i+1)).innerText = percent + '%';
+    rTotal += rgb.r * weight; gTotal += rgb.g * weight; bTotal += rgb.b * weight;
+  }
+  const r = Math.round(rTotal / totalWeight);
+  const g = Math.round(gTotal / totalWeight);
+  const b = Math.round(bTotal / totalWeight);
+  const finalHex = rgbToHex(r, g, b);
+  const box = document.getElementById('mixedColorBox');
+  box.style.background = finalHex;
+  box.innerText = "合成颜色";
+  box.style.color = (r * 299 + g * 587 + b * 114) / 1000 > 125 ? '#333' : '#fff';
+  document.getElementById('mixedHex').innerText = finalHex;
+}
+updateMix();
 
-        galleryItems.forEach((item, index) => {
-            item.addEventListener('click', () => openLightbox(index));
-            item.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    openLightbox(index);
-                }
-            });
-        });
+// ===== 2. 智能抠图 (黑白线性素描) =====
+let sketchOriginalImg = null;
 
-        lightboxClose.addEventListener('click', closeLightbox);
-        lightboxPrev.addEventListener('click', prevSlide);
-        lightboxNext.addEventListener('click', nextSlide);
+function previewSketchImage(input) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        sketchOriginalImg = img;
+        document.getElementById('sketchBtn').disabled = false;
+        document.getElementById('sketchPlaceholder').style.display = 'none';
+        document.getElementById('sketchImgContainer').style.display = 'flex';
+        document.getElementById('sketchImg').src = e.target.result;
+        document.getElementById('sketchDownloadBar').style.display = 'none';
+      };
+      img.onerror = function() {
+        alert('图片格式不支持或已损坏，请尝试其他图片。');
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
 
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) closeLightbox();
-        });
+function generateSketch() {
+  if (!sketchOriginalImg) return;
+  const btn = document.getElementById('sketchBtn');
+  btn.disabled = true;
+  btn.innerText = '生成中...';
+  
+  setTimeout(() => {
+    try {
+      const img = sketchOriginalImg;
+      const canvas = document.createElement('canvas');
+      
+      // P0-3: 限制最大尺寸，防止大图崩溃
+      const MAX_DIM = 2000;
+      let w = img.naturalWidth;
+      let h = img.naturalHeight;
+      if (w > MAX_DIM || h > MAX_DIM) {
+        const ratio = Math.min(MAX_DIM / w, MAX_DIM / h);
+        w = Math.floor(w * ratio);
+        h = Math.floor(h * ratio);
+      }
+      
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      
+      // P0-2: 填充白色背景，解决透明PNG变黑问题
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      
+      const imageData = ctx.getImageData(0, 0, w, h);
+      const sketchData = processSketch(imageData, w, h);
+      
+      ctx.putImageData(sketchData, 0, 0);
+      
+      const dataUrl = canvas.toDataURL('image/png');
+      document.getElementById('sketchImg').src = dataUrl;
+      document.getElementById('sketchDownloadBar').style.display = 'block';
+    } catch (e) {
+      console.error(e);
+      alert('处理图片时出错，请尝试使用较小的图片。');
+    } finally {
+      btn.disabled = false;
+      // P0-1: 修正按钮文案
+      btn.innerText = '智能生成画稿';
+    }
+  }, 50);
+}
 
-        // ===== 键盘导航 =====
-        const menuBtn = document.querySelector('.mobile-menu-btn');
-        const navLinks = document.querySelector('.nav-links');
-        const mainContent = document.getElementById('main-content');
+function processSketch(imageData, width, height) {
+  const data = imageData.data;
+  const len = width * height;
+  const gray = new Float32Array(len);
+  
+  for (let i = 0; i < len; i++) {
+    const idx = i * 4;
+    gray[i] = 0.299 * data[idx] + 0.587 * data[idx+1] + 0.114 * data[idx+2];
+  }
+  
+  const blurred = new Float32Array(len);
+  for (let y = 1; y < height - 1; y++) {
+    for (let x = 1; x < width - 1; x++) {
+      const idx = y * width + x;
+      blurred[idx] = (
+        gray[idx - width - 1] + gray[idx - width] * 2 + gray[idx - width + 1] +
+        gray[idx - 1]       + gray[idx]       * 4 + gray[idx + 1] +
+        gray[idx + width - 1] + gray[idx + width] * 2 + gray[idx + width + 1]
+      ) / 16;
+    }
+  }
+  
+  const inverted = new Float32Array(len);
+  for (let i = 0; i < len; i++) inverted[i] = 255 - blurred[i];
+  
+  const sketch = new Float32Array(len);
+  for (let i = 0; i < len; i++) {
+    if (inverted[i] >= 255) sketch[i] = 255;
+    else sketch[i] = Math.min(255, (gray[i] * 255) / (255 - inverted[i]));
+  }
+  
+  const edges = new Float32Array(len);
+  for (let y = 1; y < height - 1; y++) {
+    for (let x = 1; x < width - 1; x++) {
+      const idx = y * width + x;
+      const gx = -gray[idx-width-1] - 2*gray[idx-1] - gray[idx+width-1] 
+                 + gray[idx-width+1] + 2*gray[idx+1] + gray[idx+width+1];
+      const gy = -gray[idx-width-1] - 2*gray[idx-width] - gray[idx-width+1] 
+                 + gray[idx+width-1] + 2*gray[idx+width] + gray[idx+width+1];
+      edges[idx] = Math.sqrt(gx*gx + gy*gy);
+    }
+  }
+  
+  const result = new Uint8ClampedArray(data.length);
+  for (let i = 0; i < len; i++) {
+    let val = sketch[i];
+    if (edges[i] > 40) {
+      val = Math.max(0, val - edges[i] * 1.5);
+    }
+    
+    val = (val - 128) * 1.5 + 128;
+    val = Math.max(0, Math.min(255, val));
+    
+    const finalVal = val > 160 ? 255 : (val < 100 ? 0 : val);
+    
+    const idx = i * 4;
+    result[idx] = finalVal;
+    result[idx+1] = finalVal;
+    result[idx+2] = finalVal;
+    result[idx+3] = 255;
+  }
+  
+  return new ImageData(result, width, height);
+}
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                if (lightbox.classList.contains('active')) {
-                    closeLightbox();
-                    return;
-                }
-                if (navLinks.classList.contains('active')) {
-                    toggleMobileMenu(false);
-                    menuBtn.focus();
-                }
-            }
-            if (!lightbox.classList.contains('active')) return;
-            if (e.key === 'ArrowLeft') prevSlide();
-            if (e.key === 'ArrowRight') nextSlide();
-        });
+// ===== 3. 智能海报生成 =====
+let posterOriginalImg = null;
+let posterGreetingIndex = 0;
+let lastPosterConfig = '';
 
-        // ===== 移动端菜单切换与可访问性增强 =====
-        function toggleMobileMenu(forceState) {
-            const isActive = typeof forceState === 'boolean' ? forceState : !navLinks.classList.contains('active');
-            
-            navLinks.classList.toggle('active', isActive);
-            navLinks.setAttribute('aria-hidden', !isActive);
-            menuBtn.classList.toggle('active', isActive);
-            menuBtn.setAttribute('aria-expanded', isActive);
-            menuBtn.setAttribute('aria-label', isActive ? '关闭导航菜单' : '打开导航菜单');
-            document.body.style.overflow = isActive ? 'hidden' : '';
-            
-            if (mainContent) {
-                if (isActive) {
-                    mainContent.setAttribute('inert', '');
-                } else {
-                    mainContent.removeAttribute('inert');
-                }
-            }
-        }
+// P1-7: 优化祝福语库，减少重复，修正语境
+const greetingsData = {
+  spring: {
+    gift: [
+      ["岁岁常欢愉，年年皆胜意", "新春馈赠，愿所求皆如愿，所行化坦途"],
+      ["历添新岁月，春满旧山河", "岁朝清供，愿新春嘉庆，福暖四季"],
+      ["爆竹声中一岁除，春风送暖入屠苏", "贺岁之礼，愿万象更新，长安常安"],
+      ["千门万户曈曈日，总把新桃换旧符", "迎春纳福，愿吉吉利利，百事都如意"],
+      ["万物迎春送残腊，一年结局在今宵", "岁末赠礼，愿旧岁千般皆如愿，新年万事定称心"],
+      ["故乡今夜思千里，霜鬓明朝又一年", "新春佳礼，愿岁月温柔，故人安康"],
+      ["一年将尽夜，万里未归人", "岁晏情深，愿风雪有归人，灯火有可亲"],
+      ["入春才七日，离家已二年", "春归有期，愿归途坦荡，岁月生香"],
+      ["律回岁晚冰霜少，春到人间草木知", "立春之喜，愿春风得意，草木蔓发"],
+      ["昨夜斗回北，今朝岁起东", "岁起新程，愿星河长明，前路浩浩荡荡"]
+    ],
+    love: [
+      ["愿有岁月可回首，且以深情共白头", "新春佳节，愿琴瑟在御，岁月静好"],
+      ["金风玉露一相逢，便胜却人间无数", "佳期如梦，愿同量天地宽，共度日月长"],
+      ["死生契阔，与子成说", "执子之手，愿三餐四季，温柔有趣"],
+      ["只愿君心似我心，定不负相思意", "新岁祈愿，愿两心相悦，白首不离"],
+      ["山无陵，天地合，乃敢与君绝", "岁月情长，愿情深不及久伴，厚爱无需多言"],
+      ["结发为夫妻，恩爱两不疑", "新春连理，愿冷暖有相知，喜乐有分享"],
+      ["身无彩凤双飞翼，心有灵犀一点通", "岁暮情深，愿默契如初，灵犀相通"],
+      ["两情若是久长时，又岂在朝朝暮暮", "星河长明，愿相思不相负，岁月常相伴"],
+      ["春心莫共花争发，一寸相思一寸灰", "春日情思，愿花开堪折，莫负好时光"],
+      ["晓看天色暮看云，行也思君，坐也思君", "朝暮相伴，愿时光清浅，许你安然"]
+    ],
+    collection: [
+      ["珍藏此刻，愿前路浩浩荡荡，万事尽可期待", "岁朝清供，愿岁月常新，美好如初"],
+      ["历添新岁月，春满旧山河", "贺岁珍藏，愿时光不老，故人不散"],
+      ["桃之夭夭，灼灼其华", "春日珍藏，愿百年好合，永结同心"],
+      ["且将新火试新茶，诗酒趁年华", "珍藏佳期，愿生活明朗，万物可爱"],
+      ["江南无所有，聊赠一枝春", "岁末收藏，愿君岁岁平安，万事顺遂"],
+      ["家人闲坐，灯火可亲", "珍藏日常，愿人间值得，未来可期"],
+      ["月光所照，皆是故乡", "岁晏珍藏，愿清风明月，常伴左右"],
+      ["如月之恒，如日之升", "新春典藏，愿福如东海，寿比南山"],
+      ["鹤语寄春秋，松姿传岁月", "珍藏时光，愿春秋不老，岁月常新"],
+      ["岁月从不败美人", "岁朝雅集，愿时光温柔，平安喜乐"]
+    ],
+    daily: [
+      ["春风得意马蹄疾，一日看尽长安花", "日常相伴，愿日子如熹光，温柔又闪亮"],
+      ["生活明朗，万物可爱", "日常祈愿，愿人间值得，未来可期"],
+      ["家人闲坐，灯火可亲", "平淡日常，愿三餐四季，温柔有趣"],
+      ["时光清浅，许你安然", "日常相伴，愿岁月静好，现世安稳"],
+      ["岁月静好，现世安稳", "日常祈愿，愿时光温柔，平安喜乐"],
+      ["现世安稳，岁月静好", "日常相伴，愿琴瑟在御，岁月静好"],
+      ["琴瑟在御，岁月静好", "日常祈愿，愿冷暖有相知，喜乐有分享"],
+      ["冷暖有相知，喜乐有分享", "日常相伴，愿同量天地宽，共度日月长"],
+      ["同量天地宽，共度日月长", "日常祈愿，愿两心相悦，白首不离"],
+      ["两心相悦，白首不离", "日常相伴，愿情深不及久伴，厚爱无需多言"]
+    ]
+  },
+  wedding: {
+    gift: [
+      ["结发为夫妻，恩爱两不疑", "新婚志喜，愿冷暖有相知，喜乐有分享"],
+      ["桃之夭夭，灼灼其华", "贺新婚，愿百年好合，永结同心"],
+      ["死生契阔，与子成说", "新婚之喜，愿执子之手，与子偕老"],
+      ["金风玉露一相逢，便胜却人间无数", "佳偶天成，愿同量天地宽，共度日月长"],
+      ["只愿君心似我心，定不负相思意", "新婚馈赠，愿两心相悦，白首不离"],
+      ["山无陵，天地合，乃敢与君绝", "贺佳期，愿情深不及久伴，厚爱无需多言"],
+      ["身无彩凤双飞翼，心有灵犀一点通", "新婚志喜，愿默契如初，灵犀相通"],
+      ["两情若是久长时，又岂在朝朝暮暮", "星河长明，愿相思不相负，岁月常相伴"],
+      ["春心莫共花争发，一寸相思一寸灰", "春日佳期，愿花开堪折，莫负好时光"],
+      ["晓看天色暮看云，行也思君", "朝暮相伴，愿时光清浅，许你安然"]
+    ],
+    love: [
+      ["金风玉露一相逢，便胜却人间无数", "佳偶天成，愿同量天地宽，共度日月长"],
+      ["死生契阔，与子成说", "执子之手，愿三餐四季，温柔有趣"],
+      ["只愿君心似我心，定不负相思意", "新岁祈愿，愿两心相悦，白首不离"],
+      ["山无陵，天地合，乃敢与君绝", "岁月情长，愿情深不及久伴，厚爱无需多言"],
+      ["结发为夫妻，恩爱两不疑", "新婚连理，愿冷暖有相知，喜乐有分享"],
+      ["身无彩凤双飞翼，心有灵犀一点通", "岁暮情深，愿默契如初，灵犀相通"],
+      ["两情若是久长时，又岂在朝朝暮暮", "星河长明，愿相思不相负，岁月常相伴"],
+      ["春心莫共花争发，一寸相思一寸灰", "春日情思，愿花开堪折，莫负好时光"],
+      ["晓看天色暮看云，行也思君，坐也思君", "朝暮相伴，愿时光清浅，许你安然"],
+      ["愿有岁月可回首，且以深情共白头", "新婚佳节，愿琴瑟在御，岁月静好"]
+    ],
+    collection: [
+      ["桃之夭夭，灼灼其华", "珍藏佳期，愿百年好合，永结同心"],
+      ["死生契阔，与子成说", "珍藏时光，愿执子之手，与子偕老"],
+      ["金风玉露一相逢，便胜却人间无数", "珍藏佳偶，愿同量天地宽，共度日月长"],
+      ["只愿君心似我心，定不负相思意", "珍藏两心，愿两心相悦，白首不离"],
+      ["山无陵，天地合，乃敢与君绝", "珍藏情深，愿情深不及久伴，厚爱无需多言"],
+      ["结发为夫妻，恩爱两不疑", "珍藏连理，愿冷暖有相知，喜乐有分享"],
+      ["身无彩凤双飞翼，心有灵犀一点通", "珍藏默契，愿默契如初，灵犀相通"],
+      ["两情若是久长时，又岂在朝朝暮暮", "珍藏星河，愿相思不相负，岁月常相伴"],
+      ["春心莫共花争发，一寸相思一寸灰", "珍藏春日，愿花开堪折，莫负好时光"],
+      ["晓看天色暮看云，行也思君", "珍藏朝暮，愿时光清浅，许你安然"]
+    ],
+    daily: [
+      ["死生契阔，与子成说", "平淡日常，愿三餐四季，温柔有趣"],
+      ["只愿君心似我心，定不负相思意", "日常相伴，愿两心相悦，白首不离"],
+      ["山无陵，天地合，乃敢与君绝", "日常情深，愿情深不及久伴，厚爱无需多言"],
+      ["结发为夫妻，恩爱两不疑", "日常连理，愿冷暖有相知，喜乐有分享"],
+      ["身无彩凤双飞翼，心有灵犀一点通", "日常默契，愿默契如初，灵犀相通"],
+      ["两情若是久长时，又岂在朝朝暮暮", "日常星河，愿相思不相负，岁月常相伴"],
+      ["春心莫共花争发，一寸相思一寸灰", "日常春日，愿花开堪折，莫负好时光"],
+      ["晓看天色暮看云，行也思君", "日常朝暮，愿时光清浅，许你安然"],
+      ["愿有岁月可回首，且以深情共白头", "日常岁月，愿琴瑟在御，岁月静好"],
+      ["金风玉露一相逢，便胜却人间无数", "日常佳偶，愿同量天地宽，共度日月长"]
+    ]
+  },
+  midautumn: {
+    gift: [
+      ["海上生明月，天涯共此时", "中秋馈赠，愿月圆人圆，事事皆圆满"],
+      ["但愿人长久，千里共婵娟", "中秋佳礼，愿清辉常伴，岁月常安"],
+      ["今夜月明人尽望，不知秋思落谁家", "秋思赠礼，愿故人安康，岁月温柔"],
+      ["嫦娥应悔偷灵药，碧海青天夜夜心", "月宫折桂，愿不负韶华，岁月生香"],
+      ["西北望乡何处是，东南见月几回圆", "望月怀远，愿归途坦荡，岁月生香"],
+      ["昨风一吹无人会，今夜清光似往年", "清光如故，愿旧岁千般皆如愿，新年万事定称心"],
+      ["露从今夜白，月是故乡明", "白露秋分，愿风雪有归人，灯火有可亲"],
+      ["秋空明月悬，光彩露沾湿", "秋月朗照，愿春风得意，草木蔓发"],
+      ["明月几时有？把酒问青天", "把酒言欢，愿星河长明，前路浩浩荡荡"],
+      ["小时不识月，呼作白玉盘", "童趣中秋，愿时光温柔，平安喜乐"]
+    ],
+    love: [
+      ["两情若是久长时，又岂在朝朝暮暮", "中秋佳节，愿星河长明，相思不相负"],
+      ["海上生明月，天涯共此时", "月满西楼，愿两心相悦，白首不离"],
+      ["但愿人长久，千里共婵娟", "千里共月，愿情深不及久伴，厚爱无需多言"],
+      ["今夜月明人尽望，不知秋思落谁家", "秋思绵绵，愿冷暖有相知，喜乐有分享"],
+      ["嫦娥应悔偷灵药，碧海青天夜夜心", "月宫情深，愿同量天地宽，共度日月长"],
+      ["西北望乡何处是，东南见月几回圆", "望月思君，愿默契如初，灵犀相通"],
+      ["昨风一吹无人会，今夜清光似往年", "清光似故，愿时光清浅，许你安然"],
+      ["露从今夜白，月是故乡明", "月明故乡，愿琴瑟在御，岁月静好"],
+      ["秋空明月悬，光彩露沾湿", "秋月情深，愿三餐四季，温柔有趣"],
+      ["明月几时有？把酒问青天", "把酒问月，愿岁月静好，现世安稳"]
+    ],
+    collection: [
+      ["但愿人长久，千里共婵娟", "珍藏明月，愿清辉常伴，岁月常安"],
+      ["海上生明月，天涯共此时", "珍藏天涯，愿月圆人圆，事事皆圆满"],
+      ["今夜月明人尽望，不知秋思落谁家", "珍藏秋思，愿故人安康，岁月温柔"],
+      ["嫦娥应悔偷灵药，碧海青天夜夜心", "珍藏月宫，愿不负韶华，岁月生香"],
+      ["西北望乡何处是，东南见月几回圆", "珍藏望月，愿归途坦荡，岁月生香"],
+      ["昨风一吹无人会，今夜清光似往年", "珍藏清光，愿旧岁千般皆如愿，新年万事定称心"],
+      ["露从今夜白，月是故乡明", "珍藏白露，愿风雪有归人，灯火有可亲"],
+      ["秋空明月悬，光彩露沾湿", "珍藏秋月，愿春风得意，草木蔓发"],
+      ["明月几时有？把酒问青天", "珍藏把酒，愿星河长明，前路浩浩荡荡"],
+      ["小时不识月，呼作白玉盘", "珍藏童趣，愿时光温柔，平安喜乐"]
+    ],
+    daily: [
+      ["月光所照，皆是故乡", "日常思念，愿清风明月，常伴左右"],
+      ["海上生明月，天涯共此时", "日常共月，愿月圆人圆，事事皆圆满"],
+      ["但愿人长久，千里共婵娟", "日常长久，愿清辉常伴，岁月常安"],
+      ["今夜月明人尽望，不知秋思落谁家", "日常秋思，愿故人安康，岁月温柔"],
+      ["嫦娥应悔偷灵药，碧海青天夜夜心", "日常月宫，愿不负韶华，岁月生香"],
+      ["西北望乡何处是，东南见月几回圆", "日常望月，愿归途坦荡，岁月生香"],
+      ["昨风一吹无人会，今夜清光似往年", "日常清光，愿旧岁千般皆如愿，新年万事定称心"],
+      ["露从今夜白，月是故乡明", "日常白露，愿风雪有归人，灯火有可亲"],
+      ["秋空明月悬，光彩露沾湿", "日常秋月，愿春风得意，草木蔓发"],
+      ["明月几时有？把酒问青天", "日常把酒，愿星河长明，前路浩浩荡荡"]
+    ]
+  },
+  birthday: {
+    gift: [
+      ["如月之恒，如日之升", "寿辰之喜，愿福如东海，寿比南山"],
+      ["鹤语寄春秋，松姿传岁月", "贺寿佳礼，愿春秋不老，岁月常新"],
+      ["福如东海长流水，寿比南山不老松", "寿诞馈赠，愿岁月温柔，平安喜乐"],
+      ["天增岁月人增寿，春满乾坤福满门", "添寿之喜，愿吉吉利利，百事都如意"],
+      ["松柏长青，岁月静好", "松柏之寿，愿时光不老，故人不散"],
+      ["龟鹤延年，福寿康宁", "龟鹤之寿，愿福暖四季，顺遂安康"],
+      ["寿考维祺，以介景福", "寿考之祺，愿所求皆如愿，所行化坦途"],
+      ["如南山之寿，不骞不崩", "南山之寿，愿前路浩浩荡荡，万事尽可期待"],
+      ["如月之恒，如日之升，如南山之寿", "日月之寿，愿日子如熹光，温柔又闪亮"],
+      ["寿比南山，福如东海", "山海之寿，愿人间值得，未来可期"]
+    ],
+    love: [
+      ["执子之手，与子偕老", "相濡以沫，愿岁月静好，白首不离"],
+      ["死生契阔，与子成说", "生死契阔，愿三餐四季，温柔有趣"],
+      ["只愿君心似我心，定不负相思意", "君心似我，愿两心相悦，白首不离"],
+      ["山无陵，天地合，乃敢与君绝", "天地合鸣，愿情深不及久伴，厚爱无需多言"],
+      ["结发为夫妻，恩爱两不疑", "结发情深，愿冷暖有相知，喜乐有分享"],
+      ["身无彩凤双飞翼，心有灵犀一点通", "心有灵犀，愿默契如初，灵犀相通"],
+      ["两情若是久长时，又岂在朝朝暮暮", "久长两情，愿相思不相负，岁月常相伴"],
+      ["春心莫共花争发，一寸相思一寸灰", "春心莫负，愿花开堪折，莫负好时光"],
+      ["晓看天色暮看云，行也思君", "朝暮思君，愿时光清浅，许你安然"],
+      ["愿有岁月可回首，且以深情共白头", "岁月回首，愿琴瑟在御，岁月静好"]
+    ],
+    collection: [
+      ["鹤语寄春秋，松姿传岁月", "珍藏时光，愿春秋不老，岁月常新"],
+      ["如月之恒，如日之升", "珍藏日月，愿福如东海，寿比南山"],
+      ["福如东海长流水，寿比南山不老松", "珍藏山海，愿岁月温柔，平安喜乐"],
+      ["天增岁月人增寿，春满乾坤福满门", "珍藏添寿，愿吉吉利利，百事都如意"],
+      ["松柏长青，岁月静好", "珍藏松柏，愿时光不老，故人不散"],
+      ["龟鹤延年，福寿康宁", "珍藏龟鹤，愿福暖四季，顺遂安康"],
+      ["寿考维祺，以介景福", "珍藏寿考，愿所求皆如愿，所行化坦途"],
+      ["如南山之寿，不骞不崩", "珍藏南山，愿前路浩浩荡荡，万事尽可期待"],
+      ["如月之恒，如日之升，如南山之寿", "珍藏恒升，愿日子如熹光，温柔又闪亮"],
+      ["寿比南山，福如东海", "珍藏比南山，愿人间值得，未来可期"]
+    ],
+    daily: [
+      ["岁月从不败美人", "日常祈愿，愿时光温柔，平安喜乐"],
+      ["如月之恒，如日之升", "日常日月，愿福如东海，寿比南山"],
+      ["鹤语寄春秋，松姿传岁月", "日常春秋，愿春秋不老，岁月常新"],
+      ["福如东海长流水，寿比南山不老松", "日常山海，愿岁月温柔，平安喜乐"],
+      ["天增岁月人增寿，春满乾坤福满门", "日常添寿，愿吉吉利利，百事都如意"],
+      ["松柏长青，岁月静好", "日常松柏，愿时光不老，故人不散"],
+      ["龟鹤延年，福寿康宁", "日常龟鹤，愿福暖四季，顺遂安康"],
+      ["寿考维祺，以介景福", "日常寿考，愿所求皆如愿，所行化坦途"],
+      ["如南山之寿，不骞不崩", "日常南山，愿前路浩浩荡荡，万事尽可期待"],
+      ["如月之恒，如日之升，如南山之寿", "日常恒升，愿日子如熹光，温柔又闪亮"]
+    ]
+  },
+  daily: {
+    gift: [
+      ["江南无所有，聊赠一枝春", "微薄之礼，愿君岁岁平安，万事顺遂"],
+      ["生活明朗，万物可爱", "日常馈赠，愿人间值得，未来可期"],
+      ["家人闲坐，灯火可亲", "日常相伴，愿三餐四季，温柔有趣"],
+      ["时光清浅，许你安然", "时光之礼，愿岁月静好，现世安稳"],
+      ["岁月静好，现世安稳", "岁月之礼，愿时光温柔，平安喜乐"],
+      ["现世安稳，岁月静好", "现世之礼，愿琴瑟在御，岁月静好"],
+      ["琴瑟在御，岁月静好", "琴瑟之礼，愿冷暖有相知，喜乐有分享"],
+      ["冷暖有相知，喜乐有分享", "冷暖之礼，愿同量天地宽，共度日月长"],
+      ["同量天地宽，共度日月长", "天地之礼，愿两心相悦，白首不离"],
+      ["两心相悦，白首不离", "两心之礼，愿情深不及久伴，厚爱无需多言"]
+    ],
+    love: [
+      ["晓看天色暮看云，行也思君", "日常相伴，愿时光清浅，许你安然"],
+      ["愿有岁月可回首，且以深情共白头", "岁月回首，愿琴瑟在御，岁月静好"],
+      ["金风玉露一相逢，便胜却人间无数", "佳期如梦，愿同量天地宽，共度日月长"],
+      ["死生契阔，与子成说", "生死契阔，愿三餐四季，温柔有趣"],
+      ["只愿君心似我心，定不负相思意", "君心似我，愿两心相悦，白首不离"],
+      ["山无陵，天地合，乃敢与君绝", "天地合鸣，愿情深不及久伴，厚爱无需多言"],
+      ["结发为夫妻，恩爱两不疑", "结发情深，愿冷暖有相知，喜乐有分享"],
+      ["身无彩凤双飞翼，心有灵犀一点通", "心有灵犀，愿默契如初，灵犀相通"],
+      ["两情若是久长时，又岂在朝朝暮暮", "久长两情，愿相思不相负，岁月常相伴"],
+      ["春心莫共花争发，一寸相思一寸灰", "春心莫负，愿花开堪折，莫负好时光"]
+    ],
+    collection: [
+      ["且将新火试新茶，诗酒趁年华", "珍藏美好，愿生活明朗，万物可爱"],
+      ["江南无所有，聊赠一枝春", "珍藏一枝春，愿君岁岁平安，万事顺遂"],
+      ["生活明朗，万物可爱", "珍藏明朗，愿人间值得，未来可期"],
+      ["家人闲坐，灯火可亲", "珍藏闲坐，愿三餐四季，温柔有趣"],
+      ["时光清浅，许你安然", "珍藏时光，愿岁月静好，现世安稳"],
+      ["岁月静好，现世安稳", "珍藏岁月，愿时光温柔，平安喜乐"],
+      ["现世安稳，岁月静好", "珍藏现世，愿琴瑟在御，岁月静好"],
+      ["琴瑟在御，岁月静好", "珍藏琴瑟，愿冷暖有相知，喜乐有分享"],
+      ["冷暖有相知，喜乐有分享", "珍藏冷暖，愿同量天地宽，共度日月长"],
+      ["同量天地宽，共度日月长", "珍藏天地，愿两心相悦，白首不离"]
+    ],
+    daily: [
+      ["家人闲坐，灯火可亲", "平淡日常，愿人间值得，未来可期"],
+      ["生活明朗，万物可爱", "日常祈愿，愿三餐四季，温柔有趣"],
+      ["时光清浅，许你安然", "日常相伴，愿岁月静好，现世安稳"],
+      ["岁月静好，现世安稳", "日常祈愿，愿时光温柔，平安喜乐"],
+      ["现世安稳，岁月静好", "日常相伴，愿琴瑟在御，岁月静好"],
+      ["琴瑟在御，岁月静好", "日常祈愿，愿冷暖有相知，喜乐有分享"],
+      ["冷暖有相知，喜乐有分享", "日常相伴，愿同量天地宽，共度日月长"],
+      ["同量天地宽，共度日月长", "日常祈愿，愿两心相悦，白首不离"],
+      ["两心相悦，白首不离", "日常相伴，愿情深不及久伴，厚爱无需多言"],
+      ["情深不及久伴，厚爱无需多言", "日常情深，愿时光清浅，许你安然"]
+    ]
+  }
+};
 
-        menuBtn.addEventListener('click', () => toggleMobileMenu());
+function previewPosterImage(input) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        posterOriginalImg = img;
+        document.getElementById('posterBtn').disabled = false;
+        document.getElementById('posterPlaceholder').style.display = 'none';
+        document.getElementById('posterImgContainer').style.display = 'flex';
+        document.getElementById('posterImg').src = e.target.result;
+        document.getElementById('posterDownloadBar').style.display = 'none';
+      };
+      img.onerror = function() {
+        alert('图片格式不支持或已损坏，请尝试其他图片。');
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
 
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                toggleMobileMenu(false);
-            });
-        });
+function generatePoster() {
+  if (!posterOriginalImg) return;
+  const btn = document.getElementById('posterBtn');
+  btn.disabled = true;
+  btn.innerText = '生成中...';
+  
+  setTimeout(() => {
+    try {
+      const img = posterOriginalImg;
+      const canvas = document.createElement('canvas');
+      
+      // P0-3: 限制最大尺寸
+      const MAX_DIM = 2000;
+      let w = img.naturalWidth;
+      let h = img.naturalHeight;
+      if (w > MAX_DIM || h > MAX_DIM) {
+        const ratio = Math.min(MAX_DIM / w, MAX_DIM / h);
+        w = Math.floor(w * ratio);
+        h = Math.floor(h * ratio);
+      }
+      
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      
+      ctx.drawImage(img, 0, 0, w, h);
+      
+      const festival = document.getElementById('posterFestival').value;
+      const scene = document.getElementById('posterScene').value;
+      const position = document.getElementById('posterPosition').value;
+      
+      const currentConfig = festival + scene;
+      if (currentConfig !== lastPosterConfig) {
+        posterGreetingIndex = 0;
+        lastPosterConfig = currentConfig;
+      }
+      
+      const greetings = getGreetings(festival, scene, posterGreetingIndex);
+      posterGreetingIndex = (posterGreetingIndex + 1) % 10;
+      
+      drawPosterOverlay(ctx, w, h, greetings, position);
+      
+      const dataUrl = canvas.toDataURL('image/png');
+      document.getElementById('posterImg').src = dataUrl;
+      document.getElementById('posterDownloadBar').style.display = 'block';
+    } catch (e) {
+      console.error(e);
+      alert('处理图片时出错，请尝试使用较小的图片。');
+    } finally {
+      btn.disabled = false;
+      btn.innerText = '智能生成海报';
+    }
+  }, 50);
+}
 
-        document.addEventListener('click', (e) => {
-            if (navLinks.classList.contains('active') && 
-                !navLinks.contains(e.target) && 
-                !menuBtn.contains(e.target)) {
-                toggleMobileMenu(false);
-            }
-        });
+function getGreetings(festival, scene, index) {
+  const festivalData = greetingsData[festival] || greetingsData.daily;
+  const sceneData = festivalData[scene] || festivalData.daily;
+  return sceneData[index] || sceneData[0];
+}
 
-        // ===== 滚动显示动画 =====
-        if ('IntersectionObserver' in window) {
-            const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -50px 0px' };
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
-            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-        } else {
-            document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
-        }
+function drawPosterOverlay(ctx, w, h, greetings, position) {
+  const padding = w * 0.06;
+  
+  const mainFontSize = Math.max(24, w * 0.04);
+  const subFontSize = Math.max(16, w * 0.022);
+  
+  let x, y;
+  let textAlign = 'left';
+  let textBaseline = 'top';
+  
+  switch(position) {
+    case 'top-left':
+      x = padding; y = padding;
+      textAlign = 'left'; textBaseline = 'top';
+      break;
+    case 'top-right':
+      x = w - padding; y = padding;
+      textAlign = 'right'; textBaseline = 'top';
+      break;
+    case 'bottom-left':
+      x = padding; y = h - padding;
+      textAlign = 'left'; textBaseline = 'bottom';
+      break;
+    case 'bottom-right':
+      x = w - padding; y = h - padding;
+      textAlign = 'right'; textBaseline = 'bottom';
+      break;
+    case 'center':
+    default:
+      x = w / 2; y = h / 2;
+      textAlign = 'center'; textBaseline = 'middle';
+      break;
+  }
+  
+  ctx.textAlign = textAlign;
+  ctx.textBaseline = textBaseline;
+  
+  // P1-6: 动态调整文字颜色（根据背景亮度）
+  // 采样文字区域中心点的像素
+  let sampleX = x;
+  let sampleY = (textBaseline === 'top') ? y + mainFontSize : (textBaseline === 'bottom' ? y - mainFontSize : y);
+  if (textAlign === 'center') sampleX = x;
+  else if (textAlign === 'right') sampleX = x - mainFontSize * 5; // 粗略估算
+  
+  // 确保采样点在画布内
+  sampleX = Math.max(0, Math.min(w-1, sampleX));
+  sampleY = Math.max(0, Math.min(h-1, sampleY));
+  
+  const pixel = ctx.getImageData(sampleX, sampleY, 1, 1).data;
+  const brightness = (pixel[0] * 299 + pixel[1] * 587 + pixel[2] * 114) / 1000;
+  
+  // 如果背景亮，用深色字；背景暗，用浅色字
+  const isLightBackground = brightness > 128;
+  const textColor = isLightBackground ? '#3a2a1a' : '#FFD700'; // 深棕 或 金色
+  const shadowColor = isLightBackground ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.8)';
+  
+  ctx.shadowColor = shadowColor;
+  ctx.shadowBlur = 4;
+  ctx.shadowOffsetX = 1;
+  ctx.shadowOffsetY = 1;
+  
+  // 主标题
+  ctx.fillStyle = textColor; 
+  ctx.font = `bold ${mainFontSize}px "KaiTi", "楷体", "STKaiti", serif`;
+  ctx.fillText(greetings[0], x, y);
+  
+  // 副标题
+  ctx.fillStyle = textColor;
+  ctx.font = `${subFontSize}px "KaiTi", "楷体", "STKaiti", serif`;
+  
+  let subY = y;
+  if (textBaseline === 'top') {
+    subY = y + mainFontSize * 1.3;
+  } else if (textBaseline === 'bottom') {
+    subY = y - mainFontSize * 1.3;
+  } else {
+    subY = y + mainFontSize * 0.9;
+  }
+  
+  ctx.fillText(greetings[1], x, subY);
+  
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = 0;
+}
 
-        // ===== 导航栏滚动效果（优化为 class 切换） =====
-        const navbar = document.querySelector('.navbar');
-        let isScrolled = false;
-        window.addEventListener('scroll', () => {
-            const shouldBeScrolled = window.pageYOffset > 100;
-            if (shouldBeScrolled !== isScrolled) {
-                isScrolled = shouldBeScrolled;
-                navbar.classList.toggle('scrolled', isScrolled);
-            }
-        }, { passive: true });
+// ===== 通用下载功能 =====
+function downloadResult(imgId, filename) {
+  const img = document.getElementById(imgId);
+  if (!img.src) return;
+  
+  const a = document.createElement('a');
+  a.href = img.src;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+</script>
 
-        // ===== 平滑滚动兼容处理 =====
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                const target = document.querySelector(targetId);
-                if (!target) return;
-
-                e.preventDefault();
-                const navHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--navbar-height'));
-                const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
-                const startPosition = window.pageYOffset;
-                const distance = targetPosition - startPosition;
-                const duration = 600;
-                let startTime = null;
-
-                function step(currentTime) {
-                    if (!startTime) startTime = currentTime;
-                    const progress = Math.min((currentTime - startTime) / duration, 1);
-                    const ease = progress < 0.5 
-                        ? 2 * progress * progress 
-                        : -1 + (4 - 2 * progress) * progress;
-                    window.scrollTo(0, startPosition + distance * ease);
-                    if (progress < 1) requestAnimationFrame(step);
-                }
-                requestAnimationFrame(step);
-            });
-        });
-
-        // ===== 页面不可见时暂停花瓣动画 =====
-        document.addEventListener('visibilitychange', () => {
-            const petals = document.querySelectorAll('.petal');
-            if (document.hidden) {
-                petals.forEach(p => p.style.animationPlayState = 'paused');
-            } else {
-                petals.forEach(p => p.style.animationPlayState = 'running');
-            }
-        });
-    </script>
-
-    <!-- [优化] 百度统计移至 body 底部，不阻塞渲染 -->
+<!-- [优化] 百度统计移至 body 底部，不阻塞渲染 -->
     <script>
         var _hmt = _hmt || [];
         (function() {
@@ -1497,5 +1224,6 @@
             s.parentNode.insertBefore(hm, s);
         })();
     </script>
+
 </body>
 </html>

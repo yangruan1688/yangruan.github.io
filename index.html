@@ -1295,17 +1295,39 @@ function drawPosterOverlay(ctx, w, h, greetings, position, textColorMode) {
   ctx.shadowOffsetY = 0;
 }
 
-// ===== 通用下载功能 =====
-function downloadResult(imgId, filename) {
+// ===== 通用下载功能 (已修复移动端兼容性问题) =====
+async function downloadResult(imgId, filename) {
   const img = document.getElementById(imgId);
   if (!img.src) return;
   
-  const a = document.createElement('a');
-  a.href = img.src;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  try {
+    // 1. 获取图片数据
+    const response = await fetch(img.src);
+    const blob = await response.blob();
+    
+    // 2. 创建 Blob URL
+    const blobUrl = URL.createObjectURL(blob);
+    
+    // 3. 创建临时链接并触发点击
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    
+    // 4. 清理资源
+    document.body.removeChild(link);
+    // 延迟释放 URL，确保下载已开始
+    setTimeout(() => {
+      URL.revokeObjectURL(blobUrl);
+    }, 100);
+    
+  } catch (e) {
+    console.error('下载失败，尝试备用方案', e);
+    // 备用方案：如果 fetch 失败（例如跨域问题），则在新窗口打开图片让用户长按保存
+    window.open(img.src, '_blank');
+    alert('若未自动下载，请在新打开的图片上长按选择“保存图片”');
+  }
 }
 </script>
 

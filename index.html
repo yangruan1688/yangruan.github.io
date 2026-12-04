@@ -681,7 +681,7 @@
           <div class="card-desc" data-i18n="b4Desc">扫码订阅</div>
         </div>
       </div>
-      <div class="card" onclick="openLink('RongYan/index.html')">
+      <div class="card" onclick="openLink('rongyan/index.html')">
         <div class="card-content">
           <div class="card-icon-wrapper"><div class="card-icon">🏮</div></div>
           <div class="card-label" data-i18n="b5Label">更多</div>
@@ -1033,10 +1033,16 @@ const rootEl = document.documentElement;
 const base = { nameW: 0, nameH: 0, sloganW: 0, sloganH: 0 };
 
 // 中文基准宽度 × 语言系数：英文按 1.6 / 1.45 放宽，避免字号被压到 10px
+// 注意：--name-w 是「公司名允许的最大宽度」，最终实际宽度由 fitName 按字墨宽度收口，
+// 保证语言选项与公司名两端严格对齐
+let nameMaxW = 0;
 function applyWidths() {
   const kName = currentLang === 'en' ? 1.6 : 1;
   const kSlogan = currentLang === 'en' ? 1.6 : 1;
-  if (base.nameW) rootEl.style.setProperty('--name-w', (base.nameW * kName).toFixed(1) + 'px');
+  if (base.nameW) {
+    nameMaxW = base.nameW * kName;
+    rootEl.style.setProperty('--name-w', nameMaxW.toFixed(1) + 'px');
+  }
   if (base.sloganW) rootEl.style.setProperty('--slogan-w', (base.sloganW * kSlogan).toFixed(1) + 'px');
 }
 
@@ -1097,11 +1103,34 @@ function isMobileDevice() {
 function sketchCanvasLimit() { return isMobileDevice() ? 1100 : 1600; }
 function posterCanvasLimit() { return isMobileDevice() ? 1400 : 2000; }
 
-// 公司名：宽高锁死为中文版，英文按比例缩放字号，保证占位完全一致
+// 语言切换条自身需要的最小宽度（三个按钮文字 + 内边距），取整
+function switchNeedWidth() {
+  const sw = document.querySelector('.lang-switch');
+  if (!sw) return 0;
+  const cs = getComputedStyle(sw);
+  let need = (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0) + 8;
+  sw.querySelectorAll('button').forEach(function (b) {
+    const bs = getComputedStyle(b);
+    const m = document.createElement('span');
+    m.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;';
+    m.style.fontFamily = bs.fontFamily;
+    m.style.fontWeight = bs.fontWeight;
+    m.style.fontSize = bs.fontSize;
+    m.style.letterSpacing = bs.letterSpacing;
+    m.textContent = b.textContent;
+    document.body.appendChild(m);
+    need += m.getBoundingClientRect().width + 14;  // 每个按钮左右各留 7px
+    document.body.removeChild(m);
+  });
+  return Math.ceil(need);
+}
+
+// 公司名：最大宽度锁死为中文版 × 语言系数，英文按比例缩放字号，保证占位完全一致
+// 最终再把语言选项宽度收到公司名的实际字墨宽度，避免英文短名时胶囊比名字长出一截
 function fitName() {
   const el = document.getElementById('companyName');
   if (!el) return;
-  const targetW = readTarget('--name-w');
+  const targetW = nameMaxW || readTarget('--name-w');
   if (!targetW) return;
   const baseLS = currentLang === 'en' ? 0.8 : 4;
   el.style.fontSize = '';
@@ -1132,6 +1161,16 @@ function fitName() {
     el.style.letterSpacing = (ls + Math.max(0, Math.min(extra, 5))).toFixed(2) + 'px';
   }
   el.style.width = targetW + 'px';
+
+  // 收口：按公司名实际字墨宽度回写 --name-w，语言选项（100% 宽）随之等长
+  // 下限取语言切换条的最小可读宽度，避免名字很短时把三个按钮挤在一起
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const inkW = range.getBoundingClientRect().width;
+  const needW = switchNeedWidth();
+  const finalW = Math.round(Math.max(Math.min(inkW > 0 ? inkW : targetW, targetW), needW) * 10) / 10;
+  el.style.width = finalW.toFixed(1) + 'px';
+  rootEl.style.setProperty('--name-w', finalW.toFixed(1) + 'px');
 }
 
 // Slogan：宽高锁死为中文版，字号按最宽一行缩放

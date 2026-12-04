@@ -2,23 +2,25 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a1210">
 <title>扬州扬软 · 智慧文创</title>
 
 <link rel="canonical" href="https://www.yangruan.com/" />
-<link rel="icon" href="/logo.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/logo.png" sizes="180x180">
- <meta name="baidu-site-verification" content="codeva-DotF2W9orI" />
- <meta name="description" content="扬州扬软 | 智慧文创，扬州绒花缠花刺绣印花，传统与现代结合，将古典东方美学融入日常穿搭。">
- <meta name="keywords" content="绒颜,扬软,扬绣，扬州绒花,扬州缠花,文创品牌,绒花饰品,缠花饰品,东方美学,宝藏手作,扬软出品">
-<meta property="og:title" content="扬州扬软 | 智慧文创">
-<meta property="og:description" content="以现代审美与传统技法结合，将古典东方美学融入日常穿搭。">
+<link rel="icon" href="logo.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="logo.png" sizes="180x180">
+<meta name="baidu-site-verification" content="codeva-DotF2W9orI" />
+<meta name="description" content="扬州扬软 · 智慧文创 — 绒花、缠花、刺绣与印花，传统工艺融合现代数字设计，让东方美学融入日常穿搭。">
+<meta name="keywords" content="扬州扬软, 智慧文创, 绒颜, 扬州绒花, 扬州缠花, 刺绣, 印花, 文创品牌, 东方美学">
+<meta property="og:title" content="扬州扬软 · 智慧文创">
+<meta property="og:description" content="传统工艺融合现代设计，让古典东方之美走进日常穿搭。">
 <meta property="og:image" content="https://www.yangruan.com/fm.jpg"> 
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
 
 <style>
   :root {
@@ -26,11 +28,15 @@
     --light-bg: #f5f0e8;
     --accent-gold: #c8a870;
     --text-dark: #3a2a1a;
-    
-    /* [修改] 定义两个不同的区域背景色 */
-    --smart-bg: #fffdf8;      /* 智能区：极浅的米白色，像宣纸 */
-    --brand-bg: #f0e6d2;      /* 品牌区：稍深的暖杏色/茶色，像旧书页 */
+    --smart-bg: #fffdf8;
+    --brand-bg: #f0e6d2;
     --card-bg: rgba(255,252,245,0.95);
+
+    /* 中文基准尺寸，由脚本实测后覆盖 */
+    --name-w: 168px;
+    --name-h: 42px;
+    --slogan-w: 90px;
+    --slogan-h: 40px;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -51,41 +57,93 @@
 
   /* ===== 顶部信息区 ===== */
   .top-bar {
-    height: 10vh; min-height: 50px;
-    display: flex; 
-    align-items: center; 
+    height: 10vh; min-height: 76px;
+    display: flex;
+    align-items: center;
     justify-content: space-between;
-    padding: 0 4vw;
-    /* [修改] 背景色改为深黑棕 */
+    padding: 8px 4vw;
     background: #1a1210;
     color: #f5ecd7;
-    /* [修改] 底部加上 1px 金色描边分隔线 */
     border-bottom: 1px solid #c9a96e;
     position: relative; z-index: 10;
     backdrop-filter: blur(5px);
-  }
-  
-  .company-name { 
-    font-size: clamp(20px, 3.2vw, 36px); 
-    font-weight: bold; 
-    letter-spacing: 4px; 
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.3); 
-    white-space: nowrap;
+    flex-shrink: 0;
   }
 
-  .slogan { 
-    font-size: clamp(11px, 1.4vw, 16px); 
-    letter-spacing: 1px; 
-    opacity: 0.95; 
+  /* 语言切换：宽度与公司名完全一致 */
+  .company-block {
+    display: flex; flex-direction: column; align-items: stretch;
+    width: var(--name-w); flex-shrink: 0;
+  }
+  .lang-switch {
+    display: flex; width: 100%; height: 30px;
+    border: 1px solid rgba(200,168,112,0.55);
+    border-radius: 15px; overflow: hidden;
+    background: rgba(255,255,255,0.04);
+    margin-bottom: 7px; flex-shrink: 0;
+  }
+  .lang-switch button {
+    flex: 1 1 0; min-width: 0; height: 100%;
+    border: none; background: transparent; padding: 0;
+    color: #bfae8e; font-family: inherit;
+    font-size: clamp(9px, 0.85vw, 11px);
+    letter-spacing: 0.5px; line-height: 1;
+    cursor: pointer; white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+  }
+  .lang-switch button:hover { color: #f0e2c4; background: rgba(200,168,112,0.18); }
+  .lang-switch button.active {
+    background: linear-gradient(135deg, #d8bb85, #c8a870);
+    color: #1a1210; font-weight: bold;
+  }
+
+  .company-name {
+    width: var(--name-w);
+    height: var(--name-h);
+    display: flex; align-items: center; justify-content: flex-end;
+    font-size: clamp(20px, 3.2vw, 36px);
+    font-weight: bold;
+    letter-spacing: 4px;
+    line-height: 1.15;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    white-space: nowrap;
+    text-align: right;
+    overflow: hidden;
+  }
+
+  .slogan {
+    width: var(--slogan-w);
+    height: var(--slogan-h);
+    display: flex; flex-direction: column; justify-content: space-between;
+    font-size: clamp(11px, 1.4vw, 16px);
+    letter-spacing: 1px;
+    opacity: 0.95;
     text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
     line-height: 1.2;
-    text-align: right;
-    display: block;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    flex-shrink: 0;
   }
-  
-  .slogan span {
-    display: block;
+  .slogan span { display: block; }
+
+  /* 隐藏的中文基准量尺 */
+  .probe {
+    position: absolute; left: 0; top: 0;
+    visibility: hidden; pointer-events: none;
+    white-space: nowrap;
   }
+  .probe-name {
+    display: inline-block;
+    font-size: clamp(20px, 3.2vw, 36px);
+    font-weight: bold; letter-spacing: 4px; line-height: 1.15;
+  }
+  .probe-slogan {
+    display: block;
+    font-size: clamp(11px, 1.4vw, 16px);
+    letter-spacing: 1px; line-height: 1.2;
+  }
+  .probe-slogan span { display: block; }
 
   /* ===== 中部内容区 ===== */
   .main-content { flex: 1; display: flex; gap: 0; padding: 1vh 1.5vw; overflow: hidden; position: relative; }
@@ -93,7 +151,6 @@
     display: flex; flex-direction: column; height: 100%; border-radius: 12px; overflow: hidden; position: relative; min-height: 0; transition: all 0.3s ease;
   }
   
-  /* [修改] 智能区样式：浅色背景，金色细边框 */
   .smart-area { 
     width: 65%; margin-right: 1.5vw; 
     background: var(--smart-bg); 
@@ -101,7 +158,6 @@
     box-shadow: 0 4px 20px rgba(120,80,40,0.08); 
   }
   
-  /* [修改] 品牌区样式：深色背景，深棕粗边框，增强区分度 */
   .brand-area { 
     width: calc(35% - 1.5vw); 
     background: var(--brand-bg); 
@@ -147,6 +203,14 @@
   .card:hover::before { background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.5) 40%, rgba(255,255,255,0.95) 100%); }
   
   .card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(120,80,40,0.15); z-index: 2; border-color: #c8a870; }
+
+  /* 卡片改为可聚焦的按钮语义后，补一个键盘焦点态 */
+  .card[role="button"]:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 2px;
+    box-shadow: 0 8px 24px rgba(120,80,40,0.18);
+    transform: translateY(-2px);
+  }
   
   .card-content { position: relative; z-index: 1; padding: 12px 12px 12px 15px; width: 100%; }
   
@@ -186,7 +250,7 @@
 
   /* ===== 弹窗通用 ===== */
   .popup-overlay {
-    position: absolute; inset: 0; background: rgba(255,252,245,0.98); z-index: 100;
+    position: absolute; inset: 0; background: #fffdf7; z-index: 100;
     display: none; flex-direction: column; border-radius: 12px; overflow: hidden;
     animation: fadeIn 0.3s ease; box-shadow: 0 0 30px rgba(0,0,0,0.1);
   }
@@ -209,7 +273,7 @@
 
   /* ===== 品牌弹窗 ===== */
   .brand-popup {
-    position: absolute; inset: 0; background: rgba(255,252,245,0.98); z-index: 100;
+    position: absolute; inset: 0; background: #fffdf7; z-index: 100;
     display: none; align-items: center; justify-content: center; flex-direction: column;
     border-radius: 12px; animation: fadeIn 0.3s ease;
   }
@@ -259,7 +323,6 @@
   .form-group textarea {
     resize: vertical;
     min-height: 60px;
-    font-family: "KaiTi", "STKaiti", serif;
   }
 
   .btn-primary {
@@ -279,7 +342,7 @@
   }
   .result-placeholder {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    color: #8a6a4a; font-size: 14px; letter-spacing: 1px;
+    color: #8a6a4a; font-size: 14px; letter-spacing: 1px; text-align: center; padding: 0 1vw;
   }
   .result-img-container {
     width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
@@ -290,6 +353,9 @@
     box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-radius: 4px;
     background: #fff;
   }
+  .file-group { flex: 2 1 260px; }
+  .file-group input[type="file"] { width: 100%; max-width: 100%; }
+
   .download-bar {
     padding: 10px; text-align: center; border-top: 1px solid rgba(200,168,112,0.2); background: #fff;
     flex-shrink: 0;
@@ -299,9 +365,7 @@
   .info-bar {
     height: 8vh; min-height: 50px; display: flex; align-items: center; justify-content: space-between;
     padding: 0 4vw; 
-    /* [修改] 底部信息区背景色改成深棕色 */
     background: #5a3015; 
-    /* [修改] 顶部加上 1px 金色描边分隔线 */
     border-top: 1px solid #c9a96e;
     flex-shrink: 0;
   }
@@ -309,12 +373,60 @@
   .info-title { font-weight: bold; font-size: 14px; color: #ffd700; margin-bottom: 2px; }
   
   .footer {
-    height: 4vh; min-height: 30px; display: flex; align-items: center; justify-content: center;
-    /* [修改] 底部备案区背景色改成 #1a1210 */
+    height: auto; min-height: 30px; padding: 6px 2vw; display: flex; align-items: center; justify-content: center;
     background: #1a1210;
-    /* [修改] 顶部加上 1px 金色描边分隔线 */
     border-top: 1px solid #c9a96e;
-    color: #f5ecd7; font-size: 11px; letter-spacing: 2px; flex-shrink: 0;
+    color: #f5ecd7; font-size: 11px; letter-spacing: 2px; flex-shrink: 0; text-align: center;
+  }
+
+  /* 页内提示条（替代 alert，不阻塞操作） */
+  .toast {
+    position: fixed; left: 50%; bottom: 8vh; z-index: 300;
+    max-width: 82vw; padding: 10px 18px; border-radius: 8px;
+    background: rgba(26,18,16,0.94); color: #f5ecd7;
+    font-size: 14px; line-height: 1.5; letter-spacing: 0.5px; text-align: center;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+    opacity: 0; transform: translateX(-50%) translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* 移动端控件字号 ≥16px，否则 iOS Safari 聚焦时会自动放大页面 */
+  @media (max-width: 768px) {
+    .form-group select, .form-group input[type="text"], .form-group textarea { font-size: 16px; }
+  }
+
+  /* 系统开启「减少动态效果」时，关掉装饰性动画与过渡 */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* 键盘焦点可见（表单控件原先只写 outline:none，键盘用户看不到焦点） */
+  .btn-primary:focus-visible, .popup-close:focus-visible, .lang-switch button:focus-visible,
+  .card:focus-visible, .form-group select:focus-visible, .form-group input:focus-visible, .form-group textarea:focus-visible,
+  input[type="range"]:focus-visible {
+    outline: 2px solid var(--accent-gold, #c8a870); outline-offset: 2px;
+  }
+  .popup-close:focus-visible { outline-offset: 3px; }
+
+  /* 无跳转的信息卡：不显示可点击态 */
+  .card.card-static { cursor: default; pointer-events: none; }
+
+  /* 矮视口（横屏手机 / 小窗桌面）：左右分栏会被压扁，右侧卡片被裁掉，改为纵向滚动 */
+  @media (max-height: 620px) {
+    html, body { overflow-y: auto; height: auto; min-height: 100%; }
+    body { display: block; }
+    .main-content { flex-direction: column; height: auto; overflow: visible; }
+    .smart-area, .brand-area { width: 100% !important; height: auto; min-height: 0; overflow: visible; margin-bottom: 1.5vh; }
+    .popup-overlay, .brand-popup { position: fixed; width: 100%; height: 100%; border-radius: 0; top: 0; left: 0; background: #fffdf7; }
+    .info-bar { height: auto; }
+    /* 横屏手机同样加大语言切换的点击区域 */
+    .lang-switch { height: 28px; margin-bottom: 4px; border-radius: 14px; }
+    .lang-switch button { font-size: 10px; letter-spacing: 0; }
   }
 
   /* 移动端适配 */
@@ -326,59 +438,72 @@
     .smart-area .card { width: calc(50% - 0.6vw); min-height: 130px; }
     .brand-area .card { width: calc(33.333% - 0.5vw); min-height: 110px; }
     .info-bar { flex-direction: column; justify-content: center; text-align: center; gap: 0.5vh; height: auto; min-height: 8vh; padding: 1.5vh 4vw; }
-    .popup-overlay, .brand-popup { position: fixed; width: 100%; height: 100%; border-radius: 0; top: 0; left: 0; }
+    .popup-overlay, .brand-popup { position: fixed; width: 100%; height: 100%; border-radius: 0; top: 0; left: 0; background: #fffdf7; }
+    /* 手机上原生文件控件「Choose File + No file chosen」放不下，独占一行，按钮通栏 */
+    .file-group { flex: 1 1 100% !important; }
+    .form-row > .btn-primary { flex: 1 1 100%; width: 100%; }
     
     /* 移动端顶部调整 */
-    .top-bar { padding: 0 3vw; height: auto; min-height: 60px; padding-top: 8px; padding-bottom: 8px; }
-    .company-name { font-size: 22px; }
-    .slogan { 
-        font-size: 11px; 
-        letter-spacing: 1px;
-        text-align: right;
-    }
+    .top-bar { padding: 8px 3vw; height: auto; min-height: 78px; }
+    .company-name, .probe-name { font-size: 22px; letter-spacing: 3px; }
+    .slogan, .probe-slogan { font-size: 11px; letter-spacing: 1px; }
+    .lang-switch { height: 30px; margin-bottom: 4px; border-radius: 15px; }
+    .lang-switch button { font-size: 10px; letter-spacing: 0; }
   }
   @media (max-width: 480px) { 
     .brand-area .card { width: calc(50% - 0.5vw); } 
-    .slogan { font-size: 10px; }
+    .slogan, .probe-slogan { font-size: 10px; }
   }
 </style>
 </head>
 <body>
 
 <!-- 顶部信息区 -->
-<div class="top-bar">
-  <div class="slogan">
-    <span>扬古韵今风</span>
-    <span>琢时光入软</span>
+<div class="top-bar" role="banner">
+  <div class="slogan" id="slogan">
+    <span data-i18n="slogan1">扬古韵今风</span>
+    <span data-i18n="slogan2">琢时光入软</span>
   </div>
-  <div class="company-name">智慧文创</div>
+
+  <div class="company-block">
+    <div class="lang-switch" role="group" aria-label="语言切换" data-i18n-aria="langLabel">
+      <button type="button" data-lang="zh-CN" class="active" aria-pressed="true">中文</button>
+      <button type="button" data-lang="zh-TW" aria-pressed="false">繁體</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <h1 class="company-name" id="companyName" data-i18n="company">智慧文创</h1>
+  </div>
+
+  <!-- 中文基准量尺（不可见，仅用于量取中文基准尺寸，文本由脚本注入） -->
+  <span class="probe probe-name" id="probeName" aria-hidden="true"></span>
+  <div class="probe probe-slogan" id="probeSlogan" aria-hidden="true"><span></span><span></span></div>
 </div>
 
 <!-- 中部内容区 -->
-<div class="main-content">
+<div class="main-content" role="main">
   <!-- 左侧智能区 -->
   <div class="smart-area" id="smartArea">
-    <div class="area-title">智 能 体 验</div>
+    <div class="area-title" role="heading" aria-level="2" data-i18n="smartTitle">智 能 体 验</div>
     <div class="cards-container" id="smartCards">
       <div class="card" onclick="openSmartPopup('colorPopup')" style="background-image: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)), url('img/beijing1.webp'), linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
         <div class="card-content">
           <div class="card-icon-wrapper"><div class="card-icon">🎨</div></div>
-          <div class="card-label">智能配色</div>
-          <div class="card-desc">七色调和<br>生成专属合成色</div>
+          <div class="card-label" data-i18n="card1Label">智能配色</div>
+          <div class="card-desc" data-i18n="card1Desc">七色调和<br>生成专属合成色</div>
         </div>
       </div>
       <div class="card" onclick="openSmartPopup('sketchPopup')" style="background-image: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)), url('img/beijing2.webp'), linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
         <div class="card-content">
           <div class="card-icon-wrapper"><div class="card-icon">✏️</div></div>
-          <div class="card-label">智能抠图</div>
-          <div class="card-desc">边缘提取<br>一键转黑白画稿</div>
+          <div class="card-label" data-i18n="card2Label">智能抠图</div>
+          <div class="card-desc" data-i18n="card2Desc">边缘提取<br>一键转黑白画稿</div>
         </div>
       </div>
       <div class="card" onclick="openSmartPopup('posterPopup')" style="background-image: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)), url('img/beijing3.webp'), linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);">
         <div class="card-content">
           <div class="card-icon-wrapper"><div class="card-icon">🖼️</div></div>
-          <div class="card-label">智能海报</div>
-          <div class="card-desc">专属定制<br>生成祝福海报</div>
+          <div class="card-label" data-i18n="card3Label">智能海报</div>
+          <div class="card-desc" data-i18n="card3Desc">专属定制<br>生成祝福海报</div>
         </div>
       </div>
     </div>
@@ -386,18 +511,18 @@
     <!-- 智能配色弹窗 -->
     <div class="popup-overlay" id="colorPopup">
       <div class="popup-header">
-        <h3>🎨 七色谱调和实验室</h3>
-        <button class="popup-close" onclick="closeSmartPopup('colorPopup')">✕</button>
+        <h3 data-i18n="colorTitle">🎨 七色谱调和实验室</h3>
+        <button type="button" class="popup-close" aria-label="关闭" data-i18n-aria="close" onclick="closeSmartPopup('colorPopup')">✕</button>
       </div>
       <div class="popup-body">
         <div class="tool-container">
           <div style="background:#fff; padding:15px; border-radius:8px; border:1px solid rgba(200,168,112,0.3);">
-            <div style="font-size:13px;color:#6b3a1f;margin-bottom:10px;font-weight:bold;">调整七色基础比例：</div>
+            <div style="font-size:13px;color:#6b3a1f;margin-bottom:10px;font-weight:bold;" data-i18n="colorHintLabel">调整七色基础比例：</div>
             <div id="colorSliders"></div>
             <div style="height:120px; border-radius:8px; margin-top:15px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:bold; font-size:18px; text-shadow:0 1px 2px rgba(0,0,0,0.3); transition:background 0.2s; box-shadow:inset 0 0 0 1px rgba(0,0,0,0.1);" id="mixedColorBox">合成颜色预览</div>
             <div style="text-align:center;margin-top:5px;font-size:12px;color:#888;" id="mixedHex">#FFFFFF</div>
           </div>
-          <div style="text-align:center; color:#8a6a4a; padding:5px 0; font-size:12px;">拖动或点击上方滑块，实时查看合成效果与占比</div>
+          <div style="text-align:center; color:#8a6a4a; padding:5px 0; font-size:12px;" data-i18n="colorHint">拖动或点击上方滑块，实时查看合成效果与占比</div>
         </div>
       </div>
     </div>
@@ -405,26 +530,26 @@
     <!-- 智能抠图弹窗 -->
     <div class="popup-overlay" id="sketchPopup">
       <div class="popup-header">
-        <h3>✏️ 智能生成画稿</h3>
-        <button class="popup-close" onclick="closeSmartPopup('sketchPopup')">✕</button>
+        <h3 data-i18n="sketchTitle">✏️ 智能生成画稿</h3>
+        <button type="button" class="popup-close" aria-label="关闭" data-i18n-aria="close" onclick="closeSmartPopup('sketchPopup')">✕</button>
       </div>
       <div class="popup-body">
         <div class="tool-container">
           <div class="form-row">
-            <div class="form-group" style="flex:2;">
-              <label>上传图样</label>
+            <div class="form-group file-group">
+              <label data-i18n="uploadImage" for="sketchFile">上传图样</label>
               <input type="file" id="sketchFile" accept="image/*" onchange="previewSketchImage(this)">
             </div>
-            <button class="btn-primary" id="sketchBtn" onclick="generateSketch()" disabled>智能生成画稿</button>
+            <button class="btn-primary" id="sketchBtn" onclick="generateSketch()" data-i18n="sketchBtn" disabled>智能生成画稿</button>
           </div>
           <div class="result-area" id="sketchResult">
-            <div class="result-placeholder" id="sketchPlaceholder">请上传图片（离开或刷新页面自动清除）</div>
+            <div class="result-placeholder" id="sketchPlaceholder" data-i18n="sketchPlaceholder">请上传图片（离开或刷新页面自动清除）</div>
             <div class="result-img-container" id="sketchImgContainer" style="display:none;">
-              <img id="sketchImg" alt="画稿图">
+              <img id="sketchImg" alt="画稿图" data-i18n-alt="sketchAlt">
             </div>
           </div>
           <div class="download-bar" id="sketchDownloadBar" style="display:none;">
-            <button class="btn-primary" onclick="downloadResult('sketchImg', '扬软_智能画稿.png')">下载高清画稿</button>
+            <button class="btn-primary" onclick="downloadResult('sketchImg', t('sketchFile'))" data-i18n="downloadSketch">下载高清画稿</button>
           </div>
         </div>
       </div>
@@ -433,60 +558,60 @@
     <!-- 智能海报弹窗 -->
     <div class="popup-overlay" id="posterPopup">
       <div class="popup-header">
-        <h3>🖼️ 智能海报定制</h3>
-        <button class="popup-close" onclick="closeSmartPopup('posterPopup')">✕</button>
+        <h3 data-i18n="posterTitle">🖼️ 智能海报定制</h3>
+        <button type="button" class="popup-close" aria-label="关闭" data-i18n-aria="close" onclick="closeSmartPopup('posterPopup')">✕</button>
       </div>
       <div class="popup-body">
         <div class="tool-container">
           <div class="form-row">
             <div class="form-group">
-              <label>节日</label>
+              <label data-i18n="festival" for="posterFestival">节日</label>
               <select id="posterFestival">
-                <option value="spring">春节</option>
-                <option value="wedding">婚庆</option>
-                <option value="midautumn">中秋</option>
-                <option value="birthday">寿辰</option>
-                <option value="daily">日常</option>
+                <option value="spring" data-i18n="spring">春节</option>
+                <option value="wedding" data-i18n="wedding">婚庆</option>
+                <option value="midautumn" data-i18n="midautumn">中秋</option>
+                <option value="birthday" data-i18n="birthday">寿辰</option>
+                <option value="daily" data-i18n="dailyF">日常</option>
               </select>
             </div>
             <div class="form-group">
-              <label>场景</label>
+              <label data-i18n="scene" for="posterScene">场景</label>
               <select id="posterScene">
-                <option value="gift">送礼</option>
-                <option value="love">爱情</option>
-                <option value="collection">收藏</option>
-                <option value="daily">日常</option>
+                <option value="gift" data-i18n="gift">送礼</option>
+                <option value="love" data-i18n="love">爱情</option>
+                <option value="collection" data-i18n="collection">收藏</option>
+                <option value="daily" data-i18n="dailyS">日常</option>
               </select>
             </div>
           </div>
           
           <div class="form-row">
              <div class="form-group" style="flex: 1;">
-               <label>祝福语来源</label>
+               <label data-i18n="greetingSource" for="greetingMode">祝福语来源</label>
                <select id="greetingMode" onchange="toggleGreetingInput()">
-                 <option value="auto">自动生成</option>
-                 <option value="custom">自定义输入</option>
+                 <option value="auto" data-i18n="autoGen">自动生成</option>
+                 <option value="custom" data-i18n="customInput">自定义输入</option>
                </select>
              </div>
              <div class="form-group" style="flex: 1;">
-               <label>文字位置</label>
+               <label data-i18n="textPosition" for="posterPosition">文字位置</label>
                <select id="posterPosition">
-                 <option value="top-left">左上</option>
-                 <option value="top-right">右上</option>
-                 <option value="bottom-left">左下</option>
-                 <option value="bottom-right">右下</option>
-                 <option value="center">居中</option>
+                 <option value="top-left" data-i18n="topLeft">左上</option>
+                 <option value="top-right" data-i18n="topRight">右上</option>
+                 <option value="bottom-left" data-i18n="bottomLeft">左下</option>
+                 <option value="bottom-right" data-i18n="bottomRight">右下</option>
+                 <option value="center" data-i18n="center">居中</option>
                </select>
              </div>
              <div class="form-group" style="flex: 1;">
-               <label>字体颜色</label>
+               <label data-i18n="textColor" for="textColorMode">字体颜色</label>
                <select id="textColorMode">
-                 <option value="auto">智能识别(推荐)</option>
-                 <option value="#3a2a1a">深棕色</option>
-                 <option value="#FFD700">金色</option>
-                 <option value="#ffffff">纯白色</option>
-                 <option value="#000000">纯黑色</option>
-                 <option value="#8b0000">朱红色</option>
+                 <option value="auto" data-i18n="autoColor">智能识别(推荐)</option>
+                 <option value="#3a2a1a" data-i18n="darkBrown">深棕色</option>
+                 <option value="#FFD700" data-i18n="gold">金色</option>
+                 <option value="#ffffff" data-i18n="white">纯白色</option>
+                 <option value="#000000" data-i18n="black">纯黑色</option>
+                 <option value="#8b0000" data-i18n="vermilion">朱红色</option>
                </select>
              </div>
           </div>
@@ -494,30 +619,30 @@
           <!-- 自定义输入区域 -->
           <div id="customGreetingArea" style="display:none; margin-bottom: 1vh;">
             <div class="form-group">
-              <label>主标题 (建议4-8字)</label>
-              <input type="text" id="customMainText" placeholder="例如：新春快乐" maxlength="15">
+              <label data-i18n="mainTitleLabel" for="customMainText">主标题 (建议4-8字)</label>
+              <input type="text" id="customMainText" maxlength="15" data-i18n-ph="mainTitlePh" placeholder="例如：新春快乐">
             </div>
             <div class="form-group" style="margin-top: 0.5vh;">
-              <label>副标题 (建议10-20字)</label>
-              <textarea id="customSubText" placeholder="例如：愿您岁岁常欢愉，年年皆胜意" rows="2"></textarea>
+              <label data-i18n="subTitleLabel" for="customSubText">副标题 (建议10-20字)</label>
+              <textarea id="customSubText" rows="2" data-i18n-ph="subTitlePh" placeholder="例如：愿您岁岁常欢愉，年年皆胜意"></textarea>
             </div>
           </div>
 
           <div class="form-row">
-            <div class="form-group" style="flex:2;">
-              <label>上传图样</label>
+            <div class="form-group file-group">
+              <label data-i18n="uploadImage" for="posterFile">上传图样</label>
               <input type="file" id="posterFile" accept="image/*" onchange="previewPosterImage(this)">
             </div>
-            <button class="btn-primary" id="posterBtn" onclick="generatePoster()" disabled>智能生成海报</button>
+            <button class="btn-primary" id="posterBtn" onclick="generatePoster()" data-i18n="posterBtn" disabled>智能生成海报</button>
           </div>
           <div class="result-area" id="posterResult">
-            <div class="result-placeholder" id="posterPlaceholder">图片离开或刷新页面自动清除</div>
+            <div class="result-placeholder" id="posterPlaceholder" data-i18n="posterPlaceholder">图片离开或刷新页面自动清除</div>
             <div class="result-img-container" id="posterImgContainer" style="display:none;">
-              <img id="posterImg" alt="海报图">
+              <img id="posterImg" alt="海报图" data-i18n-alt="posterAlt">
             </div>
           </div>
           <div class="download-bar" id="posterDownloadBar" style="display:none;">
-            <button class="btn-primary" onclick="downloadResult('posterImg', '扬软_定制海报.png')">下载高清海报</button>
+            <button class="btn-primary" onclick="downloadResult('posterImg', t('posterFile'))" data-i18n="downloadPoster">下载高清海报</button>
           </div>
         </div>
       </div>
@@ -526,63 +651,63 @@
 
   <!-- 右侧品牌区 -->
   <div class="brand-area" id="brandArea">
-    <div class="area-title">探 索 品 牌</div>
+    <div class="area-title" role="heading" aria-level="2" data-i18n="brandTitle">探 索 品 牌</div>
     <div class="cards-container" id="brandCards">
-      <div class="card" onclick="window.open('https://rongyan.yangruan.com','_blank')">
+      <div class="card" onclick="openLink('https://rongyan.yangruan.com')">
         <div class="card-content">
           <div class="card-icon-wrapper"><div class="card-icon">🌸</div></div>
-          <div class="card-label">绒颜·官网</div>
-          <div class="card-desc">绒花 / 缠花</div>
+          <div class="card-label" data-i18n="b1Label">绒颜·官网</div>
+          <div class="card-desc" data-i18n="b1Desc">绒花 / 缠花</div>
         </div>
       </div>
-      <div class="card" onclick="void(0)">
+      <div class="card card-static">
         <div class="card-content">
           <div class="card-icon-wrapper"><div class="card-icon">🧵</div></div>
-          <div class="card-label">扬绣·官网</div>
-          <div class="card-desc">刺绣 / 印花</div>
+          <div class="card-label" data-i18n="b2Label">扬绣·官网</div>
+          <div class="card-desc" data-i18n="b2Desc">刺绣 / 印花</div>
         </div>
       </div>
       <div class="card" onclick="openBrandPopup('wxPopup')">
         <div class="card-content">
           <div class="card-icon-wrapper"><div class="card-icon">💬</div></div>
-          <div class="card-label">微信</div>
-          <div class="card-desc">扫码添加</div>
+          <div class="card-label" data-i18n="b3Label">微信</div>
+          <div class="card-desc" data-i18n="b3Desc">扫码添加</div>
         </div>
       </div>
       <div class="card" onclick="openBrandPopup('gzhPopup')">
         <div class="card-content">
           <div class="card-icon-wrapper"><div class="card-icon">📱</div></div>
-          <div class="card-label">公众号</div>
-          <div class="card-desc">扫码订阅</div>
+          <div class="card-label" data-i18n="b4Label">公众号</div>
+          <div class="card-desc" data-i18n="b4Desc">扫码订阅</div>
         </div>
       </div>
-      <div class="card" onclick="window.open('rongyan/index.html','_self')">
+      <div class="card" onclick="openLink('rongyan/index.html')">
         <div class="card-content">
           <div class="card-icon-wrapper"><div class="card-icon">🏮</div></div>
-          <div class="card-label">更多</div>
-          <div class="card-desc">探索产品</div>
+          <div class="card-label" data-i18n="b5Label">更多</div>
+          <div class="card-desc" data-i18n="b5Desc">探索产品</div>
         </div>
       </div>
     </div>
 
     <!-- 品牌弹窗：微信 -->
     <div class="brand-popup" id="wxPopup">
-      <button class="popup-close" onclick="closeBrandPopup('wxPopup')">✕</button>
-      <div class="loading-spinner" id="wxLoading">
+      <button type="button" class="popup-close" aria-label="关闭" data-i18n-aria="close" onclick="closeBrandPopup('wxPopup')">✕</button>
+      <div class="loading-spinner" id="wxLoading" role="status" aria-live="polite">
         <div class="spinner-ring"></div>
-        <div>正在加载二维码...</div>
+        <div data-i18n="loadingQR">正在加载二维码...</div>
       </div>
-      <img src="img/wx.webp" alt="微信二维码" onload="imageLoaded(this, 'wxLoading')" onerror="imageError(this, 'wxLoading')">
+      <img src="img/wx.webp" alt="微信二维码" data-i18n-alt="wechatQR" onload="imageLoaded(this, 'wxLoading')" onerror="imageError(this, 'wxLoading')">
     </div>
 
     <!-- 品牌弹窗：公众号 -->
     <div class="brand-popup" id="gzhPopup">
-      <button class="popup-close" onclick="closeBrandPopup('gzhPopup')">✕</button>
-      <div class="loading-spinner" id="gzhLoading">
+      <button type="button" class="popup-close" aria-label="关闭" data-i18n-aria="close" onclick="closeBrandPopup('gzhPopup')">✕</button>
+      <div class="loading-spinner" id="gzhLoading" role="status" aria-live="polite">
         <div class="spinner-ring"></div>
-        <div>正在加载二维码...</div>
+        <div data-i18n="loadingQR">正在加载二维码...</div>
       </div>
-      <img src="img/gzh.webp" alt="公众号二维码" onload="imageLoaded(this, 'gzhLoading')" onerror="imageError(this, 'gzhLoading')">
+      <img src="img/gzh.webp" alt="公众号二维码" data-i18n-alt="gzhQR" onload="imageLoaded(this, 'gzhLoading')" onerror="imageError(this, 'gzhLoading')">
     </div>
   </div>
 </div>
@@ -590,64 +715,764 @@
 <!-- 信息区 -->
 <div class="info-bar">
   <div class="info-left">
-    <div class="info-title">扬软 · 引领文化新风尚</div>
-    <div>融合传统非遗技艺与现代数字科技</div>
+    <div class="info-title" data-i18n="info1Title">扬软 · 引领文化新风尚</div>
+    <div data-i18n="info1Desc">融合传统非遗技艺与现代数字科技</div>
   </div>
   <div class="info-right">
-    <div class="info-title">品牌 · 匠心独运铸精品</div>
-    <div>已获得相关商标注册与文化产权保护</div>
+    <div class="info-title" data-i18n="info2Title">品牌 · 匠心独运铸精品</div>
+    <div data-i18n="info2Desc">已获得相关商标注册与文化产权保护</div>
   </div>
 </div>
 
-<div class="footer">
+<div class="footer" role="contentinfo" data-i18n="footer">
   © 2026 扬软 | 扬古韵今风，琢时光入软 | 版权所有
 </div>
 
 <script>
-// ===== 弹窗控制 =====
-function openSmartPopup(id) {
-  document.getElementById(id).classList.add('active');
+// ===== 多语言文案 =====
+const ZH = {
+  pageTitle: '扬州扬软 · 智慧文创',
+  company: '智慧文创',
+  slogan1: '扬古韵今风',
+  slogan2: '琢时光入软',
+  smartTitle: '智 能 体 验',
+  brandTitle: '探 索 品 牌',
+  card1Label: '智能配色',
+  card1Desc: '七色调和<br>生成专属合成色',
+  card2Label: '智能抠图',
+  card2Desc: '边缘提取<br>一键转黑白画稿',
+  card3Label: '智能海报',
+  card3Desc: '专属定制<br>生成祝福海报',
+  b1Label: '绒颜·官网',
+  b1Desc: '绒花 / 缠花',
+  b2Label: '扬绣·官网',
+  b2Desc: '刺绣 / 印花',
+  b3Label: '微信',
+  b3Desc: '扫码添加',
+  b4Label: '公众号',
+  b4Desc: '扫码订阅',
+  b5Label: '更多',
+  b5Desc: '探索产品',
+  colorTitle: '🎨 七色谱调和实验室',
+  colorHintLabel: '调整七色基础比例：',
+  blendedPreview: '合成颜色预览',
+  blended: '合成颜色',
+  tooBig: '图片过大，请换一张较小的图片（建议 20MB 以内）',
+  needMain: '请先填写主标题，或切回自动生成',
+  mixZero: '请至少调整一个颜色比例',
+  close: '关闭',
+  langLabel: '语言切换',
+  colorHint: '拖动或点击上方滑块，实时查看合成效果与占比',
+  colorNames: ['红','橙','黄','绿','青','蓝','紫'],
+  sketchTitle: '✏️ 智能生成画稿',
+  uploadImage: '上传图样',
+  sketchBtn: '智能生成画稿',
+  sketchPlaceholder: '请上传图片（离开或刷新页面自动清除）',
+  downloadSketch: '下载高清画稿',
+  sketchAlt: '画稿图',
+  wechatQR: '微信二维码',
+  gzhQR: '公众号二维码',
+  posterTitle: '🖼️ 智能海报定制',
+  festival: '节日',
+  scene: '场景',
+  greetingSource: '祝福语来源',
+  textPosition: '文字位置',
+  textColor: '字体颜色',
+  spring: '春节',
+  wedding: '婚庆',
+  midautumn: '中秋',
+  birthday: '寿辰',
+  dailyF: '日常',
+  gift: '送礼',
+  love: '爱情',
+  collection: '收藏',
+  dailyS: '日常',
+  autoGen: '自动生成',
+  customInput: '自定义输入',
+  topLeft: '左上',
+  topRight: '右上',
+  bottomLeft: '左下',
+  bottomRight: '右下',
+  center: '居中',
+  autoColor: '智能识别(推荐)',
+  darkBrown: '深棕色',
+  gold: '金色',
+  white: '纯白色',
+  black: '纯黑色',
+  vermilion: '朱红色',
+  mainTitleLabel: '主标题 (建议4-8字)',
+  mainTitlePh: '例如：新春快乐',
+  subTitleLabel: '副标题 (建议10-20字)',
+  subTitlePh: '例如：愿您岁岁常欢愉，年年皆胜意',
+  posterBtn: '智能生成海报',
+  posterPlaceholder: '图片离开或刷新页面自动清除',
+  downloadPoster: '下载高清海报',
+  posterAlt: '海报图',
+  loadingQR: '正在加载二维码...',
+  imgFail: '图片加载失败<br>请检查网络或联系管理员',
+  info1Title: '扬软 · 引领文化新风尚',
+  info1Desc: '融合传统非遗技艺与现代数字科技',
+  info2Title: '品牌 · 匠心独运铸精品',
+  info2Desc: '已获得相关商标注册与文化产权保护',
+  footer: '© 2026 扬软 | 扬古韵今风，琢时光入软 | 版权所有',
+  generating: '生成中...',
+  badImage: '图片格式不支持或已损坏，请尝试其他图片。',
+  procError: '处理图片时出错，请尝试使用较小的图片。',
+  saveHint: '若未自动下载，请在新打开的图片上长按选择“保存图片”',
+  sketchFile: '扬软_智能画稿.png',
+  posterFile: '扬软_定制海报.png'
+};
+
+const TW = {
+  pageTitle: '揚州揚軟 · 智慧文創',
+  company: '智慧文創',
+  slogan1: '揚古韻今風',
+  slogan2: '琢時光入軟',
+  smartTitle: '智 能 體 驗',
+  brandTitle: '探 索 品 牌',
+  card1Label: '智能配色',
+  card1Desc: '七色調和<br>生成專屬合成色',
+  card2Label: '智能摳圖',
+  card2Desc: '邊緣提取<br>一鍵轉黑白畫稿',
+  card3Label: '智能海報',
+  card3Desc: '專屬定製<br>生成祝福海報',
+  b1Label: '絨顏·官網',
+  b1Desc: '絨花 / 纏花',
+  b2Label: '揚繡·官網',
+  b2Desc: '刺繡 / 印花',
+  b3Label: '微信',
+  b3Desc: '掃碼添加',
+  b4Label: '公眾號',
+  b4Desc: '掃碼訂閱',
+  b5Label: '更多',
+  b5Desc: '探索產品',
+  colorTitle: '🎨 七色譜調和實驗室',
+  colorHintLabel: '調整七色基礎比例：',
+  blendedPreview: '合成顏色預覽',
+  blended: '合成顏色',
+  tooBig: '圖片過大，請換一張較小的圖片（建議 20MB 以內）',
+  needMain: '請先填寫主標題，或切回自動生成',
+  mixZero: '請至少調整一個顏色比例',
+  close: '關閉',
+  langLabel: '語言切換',
+  colorHint: '拖動或點擊上方滑塊，實時查看合成效果與佔比',
+  colorNames: ['紅','橙','黃','綠','青','藍','紫'],
+  sketchTitle: '✏️ 智能生成畫稿',
+  uploadImage: '上傳圖樣',
+  sketchBtn: '智能生成畫稿',
+  sketchPlaceholder: '請上傳圖片（離開或刷新頁面自動清除）',
+  downloadSketch: '下載高清畫稿',
+  sketchAlt: '畫稿圖',
+  wechatQR: '微信二維碼',
+  gzhQR: '公眾號二維碼',
+  posterTitle: '🖼️ 智能海報定製',
+  festival: '節日',
+  scene: '場景',
+  greetingSource: '祝福語來源',
+  textPosition: '文字位置',
+  textColor: '字體顏色',
+  spring: '春節',
+  wedding: '婚慶',
+  midautumn: '中秋',
+  birthday: '壽辰',
+  dailyF: '日常',
+  gift: '送禮',
+  love: '愛情',
+  collection: '收藏',
+  dailyS: '日常',
+  autoGen: '自動生成',
+  customInput: '自定義輸入',
+  topLeft: '左上',
+  topRight: '右上',
+  bottomLeft: '左下',
+  bottomRight: '右下',
+  center: '居中',
+  autoColor: '智能識別(推薦)',
+  darkBrown: '深棕色',
+  gold: '金色',
+  white: '純白色',
+  black: '純黑色',
+  vermilion: '朱紅色',
+  mainTitleLabel: '主標題 (建議4-8字)',
+  mainTitlePh: '例如：新春快樂',
+  subTitleLabel: '副標題 (建議10-20字)',
+  subTitlePh: '例如：願您歲歲常歡愉，年年皆勝意',
+  posterBtn: '智能生成海報',
+  posterPlaceholder: '圖片離開或刷新頁面自動清除',
+  downloadPoster: '下載高清海報',
+  posterAlt: '海報圖',
+  loadingQR: '正在載入二維碼...',
+  imgFail: '圖片載入失敗<br>請檢查網絡或聯繫管理員',
+  info1Title: '揚軟 · 引領文化新風尚',
+  info1Desc: '融合傳統非遺技藝與現代數字科技',
+  info2Title: '品牌 · 匠心獨運鑄精品',
+  info2Desc: '已獲得相關商標註冊與文化產權保護',
+  footer: '© 2026 揚軟 | 揚古韻今風，琢時光入軟 | 版權所有',
+  generating: '生成中...',
+  badImage: '圖片格式不支援或已損壞，請嘗試其他圖片。',
+  procError: '處理圖片時出錯，請嘗試使用較小的圖片。',
+  saveHint: '若未自動下載，請在新打開的圖片上長按選擇「儲存圖片」',
+  sketchFile: '揚軟_智能畫稿.png',
+  posterFile: '揚軟_定製海報.png'
+};
+
+const EN = {
+  pageTitle: 'YangRuan · Intelligent culture',
+  company: 'Intelligent culture',
+  slogan1: 'Timeless Grace',
+  slogan2: 'Crafted Softness',
+  smartTitle: 'SMART EXPERIENCE',
+  brandTitle: 'EXPLORE BRAND',
+  card1Label: 'Smart Palette',
+  card1Desc: 'Blend seven hues<br>into your own shade',
+  card2Label: 'Smart Sketch',
+  card2Desc: 'Trace the edges<br>into ink line art',
+  card3Label: 'Smart Poster',
+  card3Desc: 'Custom design<br>blessing posters',
+  b1Label: 'Rongyan · Site',
+  b1Desc: 'Velvet flower / Silk twist',
+  b2Label: 'Yang Stitch',
+  b2Desc: 'Embroidery / Printing',
+  b3Label: 'WeChat',
+  b3Desc: 'Scan to add',
+  b4Label: 'Official Account',
+  b4Desc: 'Scan to follow',
+  b5Label: 'More',
+  b5Desc: 'Explore products',
+  colorTitle: '🎨 Seven-Hue Color Lab',
+  colorHintLabel: 'Adjust the seven base hues:',
+  blendedPreview: 'Blended color preview',
+  blended: 'Blended color',
+  tooBig: 'Image is too large. Please use a smaller one (under 20MB).',
+  needMain: 'Enter a main title first, or switch back to auto.',
+  mixZero: 'Move at least one slider to blend',
+  close: 'Close',
+  langLabel: 'Choose language',
+  colorHint: 'Drag or tap the sliders above to preview the blend in real time',
+  colorNames: ['Red','Orange','Yellow','Green','Cyan','Blue','Violet'],
+  sketchTitle: '✏️ AI Line-Art Studio',
+  uploadImage: 'Upload image',
+  sketchBtn: 'Generate line art',
+  sketchPlaceholder: 'Upload an image (cleared when you leave or refresh)',
+  downloadSketch: 'Download HD line art',
+  sketchAlt: 'Line art',
+  wechatQR: 'WeChat QR code',
+  gzhQR: 'Official account QR code',
+  posterTitle: '🖼️ Custom Poster Studio',
+  festival: 'Occasion',
+  scene: 'Purpose',
+  greetingSource: 'Blessing text',
+  textPosition: 'Text position',
+  textColor: 'Text color',
+  spring: 'Spring Festival',
+  wedding: 'Wedding',
+  midautumn: 'Mid-Autumn',
+  birthday: 'Birthday',
+  dailyF: 'Everyday',
+  gift: 'Gift',
+  love: 'Love',
+  collection: 'Collection',
+  dailyS: 'Daily',
+  autoGen: 'Auto-generate',
+  customInput: 'Custom text',
+  topLeft: 'Top left',
+  topRight: 'Top right',
+  bottomLeft: 'Bottom left',
+  bottomRight: 'Bottom right',
+  center: 'Center',
+  autoColor: 'Auto (recommended)',
+  darkBrown: 'Dark brown',
+  gold: 'Gold',
+  white: 'White',
+  black: 'Black',
+  vermilion: 'Vermilion',
+  mainTitleLabel: 'Main title (2–4 words)',
+  mainTitlePh: 'e.g. Happy New Year',
+  subTitleLabel: 'Subtitle (one short sentence)',
+  subTitlePh: 'e.g. May every year bring you joy',
+  posterBtn: 'Generate poster',
+  posterPlaceholder: 'Images are cleared when you leave or refresh',
+  downloadPoster: 'Download HD poster',
+  posterAlt: 'Poster',
+  loadingQR: 'Loading QR code...',
+  imgFail: 'Image failed to load<br>Please check your network or contact the administrator',
+  info1Title: 'Yangruan · Leading a new cultural trend',
+  info1Desc: 'Heritage craft meets digital innovation',
+  info2Title: 'Brand · Crafted with heart',
+  info2Desc: 'Registered trademarks and protected cultural IP',
+  footer: '© 2026 Yangruan | Timeless Grace, Crafted Softness | All rights reserved',
+  generating: 'Generating...',
+  badImage: 'Unsupported or corrupted image. Please try another one.',
+  procError: 'Something went wrong. Please try a smaller image.',
+  saveHint: 'If it does not download automatically, long-press the opened image and choose "Save Image".',
+  sketchFile: 'Yangruan_LineArt.png',
+  posterFile: 'Yangruan_Poster.png'
+};
+
+const I18N = { 'zh-CN': ZH, 'zh-TW': TW, 'en': EN };
+// 默认语言：中文；访客手动切换过则沿用上次选择（读写失败时静默回落到中文）
+// siteLangChosen 只有用户点过语言按钮才会写入，用于区分旧版自动落下的 en
+function loadLang() {
+  try {
+    const saved = localStorage.getItem('siteLang');
+    const chosen = localStorage.getItem('siteLangChosen') === '1';
+    if (saved && I18N[saved] && (chosen || saved !== 'en')) return saved;
+  } catch (e) {}
+  return 'zh-CN';
+}
+let currentLang = loadLang();
+
+function t(key) {
+  const pack = I18N[currentLang] || ZH;
+  const v = pack[key] !== undefined ? pack[key] : ZH[key];
+  return v !== undefined ? v : key;
+}
+
+// ===== 中文字号量尺 / 多语言尺寸对齐 =====
+const rootEl = document.documentElement;
+const base = { nameW: 0, nameH: 0, sloganW: 0, sloganH: 0 };
+
+// 中文基准宽度 × 语言系数：英文按 1.6 / 1.45 放宽，避免字号被压到 10px
+function applyWidths() {
+  const kName = currentLang === 'en' ? 1.6 : 1;
+  const kSlogan = currentLang === 'en' ? 1.6 : 1;
+  if (base.nameW) rootEl.style.setProperty('--name-w', (base.nameW * kName).toFixed(1) + 'px');
+  if (base.sloganW) rootEl.style.setProperty('--slogan-w', (base.sloganW * kSlogan).toFixed(1) + 'px');
+}
+
+function measureBase() {
+  const pn = document.getElementById('probeName');
+  const ps = document.getElementById('probeSlogan');
+  if (!pn || !ps) return;
+  // 量尺文本不在源码里写死中文，改由中文包注入，避免页面上出现隐藏中文文本
+  if (!pn.textContent && ZH.company) pn.textContent = ZH.company;
+  if (ps.children.length === 2 && !ps.children[0].textContent) {
+    ps.children[0].textContent = ZH.slogan1 || '';
+    ps.children[1].textContent = ZH.slogan2 || '';
+  }
+  const rn = pn.getBoundingClientRect();
+  base.nameW = rn.width;
+  base.nameH = rn.height;
+  let w = 0;
+  for (const sp of ps.children) {
+    w = Math.max(w, sp.getBoundingClientRect().width);
+  }
+  base.sloganW = w;
+  base.sloganH = ps.getBoundingClientRect().height;
+  rootEl.style.setProperty('--name-h', base.nameH.toFixed(1) + 'px');
+  rootEl.style.setProperty('--slogan-h', base.sloganH.toFixed(1) + 'px');
+  applyWidths();
+}
+
+function readTarget(name) {
+  return parseFloat(getComputedStyle(rootEl).getPropertyValue(name)) || 0;
+}
+
+// ===== 页内提示条（不阻塞、不打断操作，替代 alert）=====
+let toastTimer = null;
+function showToast(msg) {
+  if (!msg) return;
+  let tip = document.getElementById('appToast');
+  if (!tip) {
+    tip = document.createElement('div');
+    tip.id = 'appToast';
+    tip.className = 'toast';
+    tip.setAttribute('role', 'status');
+    tip.setAttribute('aria-live', 'polite');
+    document.body.appendChild(tip);
+  }
+  tip.textContent = msg;
+  tip.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { tip.classList.remove('show'); }, 2800);
+}
+
+// ===== 画布上限：画稿算法内存占用大，按设备收紧 =====
+function isMobileDevice() {
+  const ua = navigator.userAgent;
+  if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua)) return true;
+  // iPadOS 13 起 Safari 默认把 UA 伪装成 Macintosh，用触点数补判
+  return /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
+}
+function sketchCanvasLimit() { return isMobileDevice() ? 1100 : 1600; }
+function posterCanvasLimit() { return isMobileDevice() ? 1400 : 2000; }
+
+// 公司名：宽高锁死为中文版，英文按比例缩放字号，保证占位完全一致
+function fitName() {
+  const el = document.getElementById('companyName');
+  if (!el) return;
+  const targetW = readTarget('--name-w');
+  if (!targetW) return;
+  const baseLS = currentLang === 'en' ? 0.8 : 4;
+  el.style.fontSize = '';
+  el.style.letterSpacing = baseLS + 'px';
+  const cs = getComputedStyle(el);
+  const fs = parseFloat(cs.fontSize);
+  const ls = parseFloat(cs.letterSpacing) || 0;
+
+  // 用隐藏量尺测文字自然宽度，避免 flex 拉伸干扰
+  const probe = document.createElement('span');
+  probe.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;';
+  probe.style.fontFamily = cs.fontFamily;
+  probe.style.fontWeight = cs.fontWeight;
+  probe.style.fontSize = fs + 'px';
+  probe.style.letterSpacing = ls + 'px';
+  probe.textContent = el.textContent;
+  document.body.appendChild(probe);
+  const natural = probe.getBoundingClientRect().width;
+  document.body.removeChild(probe);
+  if (!natural) return;
+  if (natural > targetW + 0.5) {
+    const s = targetW / natural;
+    el.style.fontSize = (fs * s).toFixed(2) + 'px';
+    el.style.letterSpacing = (ls * s).toFixed(2) + 'px';
+  } else {
+    const chars = Array.from(el.textContent.trim()).length;
+    const extra = (targetW - natural) / Math.max(1, chars - 1);
+    el.style.letterSpacing = (ls + Math.max(0, Math.min(extra, 5))).toFixed(2) + 'px';
+  }
+  el.style.width = targetW + 'px';
+}
+
+// Slogan：宽高锁死为中文版，字号按最宽一行缩放
+function fitSlogan() {
+  const el = document.getElementById('slogan');
+  if (!el) return;
+  const targetW = readTarget('--slogan-w');
+  if (!targetW) return;
+  const spans = Array.from(el.children);
+  const baseLS = currentLang === 'en' ? 0.4 : 1;
+
+  // 每轮先清掉行内字距，避免反复切换时累积放大
+  spans.forEach(function (sp) { sp.style.letterSpacing = ''; });
+  el.style.width = 'auto';
+  el.style.fontSize = '';
+  el.style.letterSpacing = baseLS + 'px';
+
+  const fs = parseFloat(getComputedStyle(el).fontSize);
+  const ls = parseFloat(getComputedStyle(el).letterSpacing) || 0;
+  const inkWidth = function (sp) {
+    const r = document.createRange();
+    r.selectNodeContents(sp);
+    return r.getBoundingClientRect().width;
+  };
+  const natural = Math.max.apply(null, spans.map(inkWidth));
+  if (!natural) return;
+  if (natural > targetW) {
+    const s = targetW / natural;
+    el.style.fontSize = (fs * s).toFixed(2) + 'px';
+    el.style.letterSpacing = (Math.max(ls * s, 0.2)).toFixed(2) + 'px';
+  }
+  el.style.width = targetW + 'px';
+
+  // 逐行按文字净宽补齐到同一长度，留 1px 安全余量
+  const curLS = parseFloat(getComputedStyle(el).letterSpacing) || 0;
+  spans.forEach(function (sp) {
+    const w = inkWidth(sp);
+    const chars = Array.from(sp.textContent.trim()).length;
+    if (!chars) return;
+    const extra = (targetW - 1 - w) / Math.max(1, chars - 1);
+    if (extra > 0.05) {
+      sp.style.letterSpacing = (curLS + Math.min(extra, 4)).toFixed(2) + 'px';
+    }
+  });
+}
+
+function applyFit() {
+  fitName();
+  fitSlogan();
+}
+
+function setLang(lang) {
+  if (!I18N[lang]) lang = 'zh-CN';
+  currentLang = lang;
+  document.documentElement.lang = (lang === 'en') ? 'en' : lang;
+  document.title = t('pageTitle');
+  try { localStorage.setItem('siteLang', lang); } catch (e) {}
+
+  // 先按语言更新基准宽度，再按新宽度适配字号
+  applyWidths();
+
+  document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    if (el.dataset.busy === '1') { el.innerHTML = t('generating'); return; }   // 生成中按钮保持「生成中…」并跟随语言
+    const v = t(el.dataset.i18n);
+    if (v !== undefined && typeof v === 'string') el.innerHTML = v;
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
+    const v = t(el.dataset.i18nPh);
+    if (v !== undefined) el.placeholder = v;
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+    const v = t(el.dataset.i18nAlt);
+    if (v !== undefined) el.alt = v;
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+    const v = t(el.dataset.i18nAria);
+    if (v !== undefined) el.setAttribute('aria-label', v);
+  });
+  document.querySelectorAll('.lang-switch button').forEach(function (b) {
+    const on = b.dataset.lang === lang;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('.cname').forEach(function (el, i) {
+    const names = t('colorNames');
+    if (!names || names[i] === undefined) return;
+    el.textContent = names[i];
+    const slider = document.getElementById('slider' + (i + 1));
+    if (slider) slider.setAttribute('aria-label', names[i]);
+  });
+
+  // 英文标题按单词计长度，放宽字符上限
+  const mainInput = document.getElementById('customMainText');
+  if (mainInput) mainInput.maxLength = (lang === 'en') ? 48 : 15;
+  const subInput = document.getElementById('customSubText');
+  if (subInput) subInput.maxLength = (lang === 'en') ? 120 : 30;
+  // 输入框字体跟随语言，不写死楷体
+  if (subInput) {
+    subInput.style.fontFamily = (lang === 'en')
+      ? '"Georgia", "Times New Roman", serif'
+      : '"KaiTi", "STKaiti", "楷体", serif';
+  }
+  if (mainInput) {
+    mainInput.style.fontFamily = (lang === 'en')
+      ? '"Georgia", "Times New Roman", serif'
+      : '"KaiTi", "STKaiti", "楷体", serif';
+  }
+
+  applyFit();
+  // 配色预览框文案只在拖动滑块时刷新，切换语言后要补一次
+  if (typeof updateMix === 'function') updateMix();
+  labelCards();
+  refreshOpenDialogLabel();
+  refreshImageErrors();
+}
+
+// ===== 卡片可访问性：div 绑 onclick，补 role / tabindex / 键盘触发 / 读屏名称 =====
+// 纯信息卡（.card-static，无跳转动作）不参与，避免出现「可聚焦但点了没反应」的按钮
+// 统一外链跳转：用临时 <a> 触发，比 window.open 更不易被浏览器拦截（尤其 iOS）
+function openLink(url) {
+  if (!url) return;
+  const a = document.createElement('a');
+  a.href = url;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function isActionCard(c) {
+  return c && !c.classList.contains('card-static') && c.hasAttribute('onclick');
+}
+function labelCards() {
+  document.querySelectorAll('.card').forEach(function (c) {
+    if (!isActionCard(c)) return;
+    const label = c.querySelector('.card-label');
+    if (label) c.setAttribute('aria-label', label.textContent.trim());
+  });
+}
+function enhanceCards() {
+  document.querySelectorAll('.card').forEach(function (c) {
+    if (!isActionCard(c)) return;
+    if (!c.hasAttribute('role')) {
+      // 跳外链的卡片语义是链接，开弹窗/功能卡才是按钮
+      c.setAttribute('role', /^openLink\(/.test(c.getAttribute('onclick') || '') ? 'link' : 'button');
+    }
+    if (!c.hasAttribute('tabindex')) c.tabIndex = 0;
+    if (/Popup\(/.test(c.getAttribute('onclick') || '')) c.setAttribute('aria-haspopup', 'dialog');
+    c.addEventListener('keydown', function (e) {
+      // 链接语义只认 Enter；空格保留给页面滚动，避免和外链卡片语义打架
+      if ((e.key === ' ' || e.key === 'Spacebar') && c.getAttribute('role') === 'link') return;
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        c.click();
+      }
+    });
+  });
+  labelCards();
+}
+
+document.querySelectorAll('.lang-switch button').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    try { localStorage.setItem('siteLangChosen', '1'); } catch (e) {}
+    setLang(btn.dataset.lang);
+  });
+});
+
+measureBase();
+setLang(currentLang);   // 脚本执行即切到默认语言，避免先闪出中文再切换
+enhanceCards();
+document.fonts && document.fonts.ready ? document.fonts.ready.then(applyFit) : null;
+window.addEventListener('load', function () { measureBase(); setLang(currentLang); });
+let resizeTimer = null;
+window.addEventListener('resize', function () {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(function () { measureBase(); applyFit(); }, 120);
+});
+
+function colorNameAt(i) {
+  const names = t('colorNames');
+  return (names && names[i] !== undefined) ? names[i] : '';
+}
+
+
+
+
+// ===== 弹窗控制（焦点管理 / 滚动位置保持 / Esc 与空白处关闭）=====
+const BRAND_LABEL_KEY = { wxPopup: 'b3Label', gzhPopup: 'b4Label' };
+let popupScrollY = 0;
+let popupTrigger = null;
+
+function lockPage() {
+  if (document.body.classList.contains('modal-open')) return;
+  popupScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+  document.body.style.top = '-' + popupScrollY + 'px';
   document.body.classList.add('modal-open');
 }
-function closeSmartPopup(id) {
-  document.getElementById(id).classList.remove('active');
+function unlockPage() {
+  if (!document.body.classList.contains('modal-open')) return;
   document.body.classList.remove('modal-open');
+  document.body.style.top = '';
+  const y = popupScrollY;
+  // 解除 fixed 后布局需要一帧才恢复，立即滚动可能被 clamp 到旧高度；等两帧再回位
+  window.scrollTo(0, y);
+  requestAnimationFrame(function () {
+    window.scrollTo(0, y);
+    requestAnimationFrame(function () { window.scrollTo(0, y); });
+  });
 }
+function setDialogLabel(el) {
+  const h = el.querySelector('h3');
+  el.setAttribute('aria-label', h ? h.textContent.trim() : t(BRAND_LABEL_KEY[el.id] || 'b5Label'));
+}
+function refreshOpenDialogLabel() {
+  const d = activeDialog();
+  if (d) setDialogLabel(d);
+}
+function activeDialog() {
+  return document.querySelector('.popup-overlay.active, .brand-popup.active');
+}
+function openDialog(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  // 桌面端弹窗只覆盖各自分区，先关掉已打开的其他弹窗，避免两层叠加
+  document.querySelectorAll('.popup-overlay.active, .brand-popup.active').forEach(function (p) {
+    if (p !== el) p.classList.remove('active');
+  });
+  const a = document.activeElement;
+  const c = (a && a.closest) ? a.closest('.card') : null;
+  if (c) popupTrigger = c;
+  el.classList.add('active');
+  lockPage();
+  // 显示后再复位，否则浏览器会把上次隐藏前的滚动位置还原回来
+  const body = el.querySelector('.popup-body');
+  if (body) body.scrollTop = 0;
+  setDialogLabel(el);
+  const btn = el.querySelector('.popup-close');
+  if (btn) { try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); } }
+}
+function closeDialog(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.remove('active');
+  // 确认没有别的弹窗还开着，再解除滚动锁定
+  if (!activeDialog()) unlockPage();
+  if (popupTrigger && document.contains(popupTrigger)) {
+    try { popupTrigger.focus({ preventScroll: true }); } catch (e) {}
+  }
+  popupTrigger = null;
+}
+
+function openSmartPopup(id) { openDialog(id); }
+function closeSmartPopup(id) { closeDialog(id); }
 
 function openBrandPopup(id) {
   const popup = document.getElementById(id);
   const img = popup.querySelector('img');
   const loader = popup.querySelector('.loading-spinner');
-  popup.classList.add('active');
-  document.body.classList.add('modal-open');
+  openDialog(id);
+  const loaderId = id.replace('Popup', 'Loading');
+  if (img && img.dataset.failed === '1') {
+    // 之前已确认加载失败：不再重试，直接给提示（避免白转圈的等待）
+    imageError(img, loaderId);
+    return;
+  }
   if(img) {
     img.style.display = 'none';
-    img.onerror = null; // 重置错误状态
     img.src = img.src; // 重新触发加载
   }
   if(loader) loader.style.display = 'flex';
-  if (img && img.complete && img.naturalWidth !== 0) imageLoaded(img, id.replace('Popup', 'Loading'));
+  if (img && img.complete && img.naturalWidth !== 0) imageLoaded(img, loaderId);
 }
-function closeBrandPopup(id) {
-  document.getElementById(id).classList.remove('active');
-  document.body.classList.remove('modal-open');
-}
+function closeBrandPopup(id) { closeDialog(id); }
+
+// 弹窗语义与关闭方式
+document.querySelectorAll('.popup-overlay, .brand-popup').forEach(function (p) {
+  p.setAttribute('role', 'dialog');
+  p.setAttribute('aria-modal', 'true');
+  p.setAttribute('tabindex', '-1');
+  // 只有点在弹窗空白背景上才关闭，点内容区不关闭
+  p.addEventListener('click', function (e) {
+    if (e.target === p) closeDialog(p.id);
+  });
+});
+
+// 鼠标点击卡片时先记录触发元素（Safari 点击不会自动聚焦 DOM）
+document.addEventListener('pointerdown', function (e) {
+  const c = e.target && e.target.closest ? e.target.closest('.card') : null;
+  if (c && !c.classList.contains('card-static')) popupTrigger = c;
+}, true);
+
+// Esc 关闭 + Tab 焦点锁在弹窗内
+document.addEventListener('keydown', function (e) {
+  // 中文/日文等输入法组字时的 Esc、Tab 属于输入法操作，不能误判为关闭弹窗或切换焦点
+  if (e.isComposing || e.keyCode === 229) return;
+  const dlg = activeDialog();
+  if (!dlg) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeDialog(dlg.id); return; }
+  if (e.key !== 'Tab') return;
+  const items = Array.prototype.filter.call(
+    dlg.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'),
+    function (el) {
+      if (el.disabled) return false;
+      // offsetParent 在 position:fixed 容器里可能为 null（Safari），改用渲染盒判断可见性
+      if (!el.getClientRects().length) return false;
+      const cs = getComputedStyle(el);
+      return cs.visibility !== 'hidden' && cs.display !== 'none';
+    }
+  );
+  if (!items.length) { e.preventDefault(); return; }
+  const first = items[0], last = items[items.length - 1];
+  const inside = dlg.contains(document.activeElement);
+  if (e.shiftKey && (!inside || document.activeElement === first)) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && (!inside || document.activeElement === last)) { e.preventDefault(); first.focus(); }
+});
 function imageLoaded(img, loaderId) {
   const loader = document.getElementById(loaderId);
-  if (loader) loader.style.display = 'none';
-  if (img) img.style.display = 'block';
+  if (loader) { loader.style.display = 'none'; delete loader.dataset.state; }
+  if (img) { img.style.display = 'block'; delete img.dataset.failed; }
 }
 function imageError(img, loaderId) {
   const loader = document.getElementById(loaderId);
   if (loader) {
-    loader.innerHTML = '<div style="color:red;text-align:center;">图片加载失败<br>请检查网络或联系管理员</div>';
+    loader.dataset.state = 'error';
+    loader.innerHTML = '<div style="color:#c0392b;text-align:center;padding:0 20px;">' + t('imgFail') + '</div>';
+    loader.style.display = 'flex';
   }
-  if (img) img.style.display = 'none';
+  if (img) { img.style.display = 'none'; img.dataset.failed = '1'; }
+}
+// 二维码加载失败的提示曾在加载时写死，切语言后要跟着翻译
+function refreshImageErrors() {
+  document.querySelectorAll('.loading-spinner').forEach(function (l) {
+    if (l.dataset.state === 'error') {
+      l.innerHTML = '<div style="color:#c0392b;text-align:center;padding:0 20px;">' + t('imgFail') + '</div>';
+    }
+  });
 }
 
 // ===== 1. 智能配色 =====
 const baseColors = ['#ff0000','#ff7f00','#ffff00','#00ff00','#00ffff','#0000ff','#8b00ff'];
-const colorNames = ['红','橙','黄','绿','青','蓝','紫'];
 
 function initColorSliders() {
   const container = document.getElementById('colorSliders');
@@ -656,8 +1481,8 @@ function initColorSliders() {
     html += `
       <div style="display:flex;align-items:center;margin-bottom:6px;gap:10px;">
         <div style="width:24px;height:24px;border-radius:50%;background:${baseColors[i]};border:1px solid #ddd;box-shadow:0 1px 3px rgba(0,0,0,0.1);"></div>
-        <input type="range" style="flex:1;height:6px;-webkit-appearance:none;background:#eee;border-radius:3px;outline:none;" id="slider${i+1}" min="0" max="100" value="14" oninput="updateMix()">
-        <div style="width:80px;font-size:12px;color:#666;display:flex;justify-content:space-between;"><span>${colorNames[i]}</span><span id="val${i+1}">14%</span></div>
+        <input type="range" style="flex:1;height:6px;-webkit-appearance:none;background:#eee;border-radius:3px;" id="slider${i+1}" min="0" max="100" value="14" aria-label="${colorNameAt(i)}" aria-valuetext="14%" oninput="updateMix()">
+        <div style="width:80px;font-size:12px;color:#666;display:flex;justify-content:space-between;"><span class="cname">${colorNameAt(i)}</span><span id="val${i+1}">14%</span></div>
       </div>
     `;
   }
@@ -675,41 +1500,76 @@ function rgbToHex(r, g, b) {
   return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase();
 }
 function updateMix() {
+  // 初始化阶段滑块还没生成（setLang 会先于它执行），直接跳过
+  if (!document.getElementById('slider1') || !document.getElementById('mixedColorBox')) return;
   let totalWeight = 0; const weights = [];
   for(let i=1; i<=7; i++) {
     const val = parseInt(document.getElementById('slider'+i).value);
     weights.push(val); totalWeight += val;
   }
-  if(totalWeight === 0) totalWeight = 1;
+  const box = document.getElementById('mixedColorBox');
+  const hexOut = document.getElementById('mixedHex');
+
+  // 七色全为 0：不显示纯黑，给出提示，避免误以为生成了黑色
+  if (totalWeight === 0) {
+    for (let i = 0; i < 7; i++) {
+      document.getElementById('val'+(i+1)).innerText = '0%';
+      document.getElementById('slider'+(i+1)).setAttribute('aria-valuetext', '0%');
+    }
+    box.style.background = '#efe7d9';
+    box.style.color = '#8a6a4a';
+    box.innerText = t('mixZero');
+    hexOut.innerText = '—';
+    return;
+  }
+
+  // 百分比用最大余数法分配，保证合计恰好 100%
+  const rawPct = weights.map(function (w) { return (w / totalWeight) * 100; });
+  const pcts = rawPct.map(Math.floor);
+  let rest = 100 - pcts.reduce(function (a, b) { return a + b; }, 0);
+  const byFrac = rawPct
+    .map(function (v, i) { return { i: i, frac: v - Math.floor(v), w: weights[i] }; })
+    .filter(function (o) { return o.w > 0; })
+    .sort(function (a, b) { return b.frac - a.frac; });
+  for (let k = 0; k < rest && byFrac.length; k++) pcts[byFrac[k % byFrac.length].i]++;
+
   let rTotal = 0, gTotal = 0, bTotal = 0;
   for(let i=0; i<7; i++) {
     const rgb = hexToRgb(baseColors[i]);
     const weight = weights[i];
-    const percent = Math.round((weight / totalWeight) * 100);
-    document.getElementById('val'+(i+1)).innerText = percent + '%';
+    document.getElementById('val'+(i+1)).innerText = pcts[i] + '%';
+    document.getElementById('slider'+(i+1)).setAttribute('aria-valuetext', pcts[i] + '%');
     rTotal += rgb.r * weight; gTotal += rgb.g * weight; bTotal += rgb.b * weight;
   }
   const r = Math.round(rTotal / totalWeight);
   const g = Math.round(gTotal / totalWeight);
   const b = Math.round(bTotal / totalWeight);
   const finalHex = rgbToHex(r, g, b);
-  const box = document.getElementById('mixedColorBox');
   box.style.background = finalHex;
-  box.innerText = "合成颜色";
+  box.innerText = t('blended');
   box.style.color = (r * 299 + g * 587 + b * 114) / 1000 > 125 ? '#333' : '#fff';
-  document.getElementById('mixedHex').innerText = finalHex;
+  hexOut.innerText = finalHex;
 }
 updateMix();
 
 // ===== 2. 智能抠图 (黑白线性素描) =====
 let sketchOriginalImg = null;
+let sketchFileSeq = 0;   // 连续换图时，丢弃先选图片迟到的读取结果，避免旧图覆盖新图
 
 function previewSketchImage(input) {
   if (input.files && input.files[0]) {
+    const file = input.files[0];
+    if (!file) return;
+    if (file.size > 20 * 1024 * 1024) { sketchFileSeq++; showToast(t('tooBig')); input.value = ''; return; }
+    const seq = ++sketchFileSeq;
+    const btn = document.getElementById('sketchBtn');
+    if (btn) btn.disabled = true;   // 新图读取完成前不允许对上一张图生成
     const reader = new FileReader();
     reader.onload = function(e) {
+      if (seq !== sketchFileSeq) return;
       const img = new Image();
       img.onload = function() {
+        if (seq !== sketchFileSeq) return;
         sketchOriginalImg = img;
         document.getElementById('sketchBtn').disabled = false;
         document.getElementById('sketchPlaceholder').style.display = 'none';
@@ -718,11 +1578,20 @@ function previewSketchImage(input) {
         document.getElementById('sketchDownloadBar').style.display = 'none';
       };
       img.onerror = function() {
-        alert('图片格式不支持或已损坏，请尝试其他图片。');
+        if (seq !== sketchFileSeq) return;
+        showToast(t('badImage'));
+        // 新图坏了但上一张还在，恢复按钮，别把已有结果也锁死
+        if (sketchOriginalImg) document.getElementById('sketchBtn').disabled = false;
       };
       img.src = e.target.result;
     };
-    reader.readAsDataURL(input.files[0]);
+    reader.onerror = function () {
+      if (seq !== sketchFileSeq) return;
+      showToast(t('badImage'));
+      if (sketchOriginalImg) document.getElementById('sketchBtn').disabled = false;
+    };
+    reader.readAsDataURL(file);
+    input.value = '';   // 清空值，允许再次选择同一张图
   }
 }
 
@@ -730,7 +1599,9 @@ function generateSketch() {
   if (!sketchOriginalImg) return;
   const btn = document.getElementById('sketchBtn');
   btn.disabled = true;
-  btn.innerText = '生成中...';
+  btn.dataset.busy = '1';
+  btn.setAttribute('aria-busy', 'true');
+  btn.innerText = t('generating');
   
   setTimeout(() => {
     try {
@@ -738,7 +1609,8 @@ function generateSketch() {
       const canvas = document.createElement('canvas');
       
       // P0-3: 限制最大尺寸，防止大图崩溃
-      const MAX_DIM = 2000;
+      // 画稿算法要开 5 个 Float32Array，按设备收紧上限
+      const MAX_DIM = sketchCanvasLimit();
       let w = img.naturalWidth;
       let h = img.naturalHeight;
       if (w > MAX_DIM || h > MAX_DIM) {
@@ -766,11 +1638,13 @@ function generateSketch() {
       document.getElementById('sketchDownloadBar').style.display = 'block';
     } catch (e) {
       console.error(e);
-      alert('处理图片时出错，请尝试使用较小的图片。');
+      showToast(t('procError'));
     } finally {
       btn.disabled = false;
+      delete btn.dataset.busy;
+      btn.removeAttribute('aria-busy');
       // P0-1: 修正按钮文案
-      btn.innerText = '智能生成画稿';
+      btn.innerText = t('sketchBtn');
     }
   }, 50);
 }
@@ -842,6 +1716,7 @@ function processSketch(imageData, width, height) {
 
 // ===== 3. 智能海报生成 =====
 let posterOriginalImg = null;
+let posterFileSeq = 0;   // 连续换图时丢弃迟到的旧读取结果，避免旧图覆盖新图
 let posterGreetingIndex = 0;
 let lastPosterConfig = '';
 
@@ -1099,6 +1974,563 @@ const greetingsData = {
   }
 };
 
+const greetingsDataTW = {
+  spring: {
+    gift: [
+      ["歲歲常歡愉，年年皆勝意", "新春饋贈，願所求皆如願，所行化坦途"],
+      ["歷添新歲月，春滿舊山河", "歲朝清供，願新春嘉慶，福暖四季"],
+      ["爆竹聲中一歲除，春風送暖入屠蘇", "賀歲之禮，願萬象更新，長安常安"],
+      ["千門萬戶曈曈日，總把新桃換舊符", "迎春納福，願吉吉利利，百事都如意"],
+      ["萬物迎春送殘臘，一年結局在今宵", "歲末贈禮，願舊歲千般皆如願，新年萬事定稱心"],
+      ["故鄉今夜思千里，霜鬢明朝又一年", "新春佳禮，願歲月溫柔，故人安康"],
+      ["一年將盡夜，萬里未歸人", "歲晏情深，願風雪有歸人，燈火有可親"],
+      ["入春才七日，離家已二年", "春歸有期，願歸途坦蕩，歲月生香"],
+      ["律回歲晚冰霜少，春到人間草木知", "立春之喜，願春風得意，草木蔓發"],
+      ["昨夜鬥回北，今朝歲起東", "歲起新程，願星河長明，前路浩浩蕩蕩"]
+    ],
+    love: [
+      ["願有歲月可回首，且以深情共白頭", "新春佳節，願琴瑟在御，歲月靜好"],
+      ["金風玉露一相逢，便勝卻人間無數", "佳期如夢，願同量天地寬，共度日月長"],
+      ["死生契闊，與子成說", "執子之手，願三餐四季，溫柔有趣"],
+      ["只願君心似我心，定不負相思意", "新歲祈願，願兩心相悅，白首不離"],
+      ["山無陵，天地合，乃敢與君絕", "歲月情長，願情深不及久伴，厚愛無需多言"],
+      ["結髮爲夫妻，恩愛兩不疑", "新春連理，願冷暖有相知，喜樂有分享"],
+      ["身無綵鳳雙飛翼，心有靈犀一點通", "歲暮情深，願默契如初，靈犀相通"],
+      ["兩情若是久長時，又豈在朝朝暮暮", "星河長明，願相思不相負，歲月常相伴"],
+      ["春心莫共花爭發，一寸相思一寸灰", "春日情思，願花開堪折，莫負好時光"],
+      ["曉看天色暮看雲，行也思君，坐也思君", "朝暮相伴，願時光清淺，許你安然"]
+    ],
+    collection: [
+      ["珍藏此刻，願前路浩浩蕩蕩，萬事儘可期待", "歲朝清供，願歲月常新，美好如初"],
+      ["歷添新歲月，春滿舊山河", "賀歲珍藏，願時光不老，故人不散"],
+      ["桃之夭夭，灼灼其華", "春日珍藏，願百年好合，永結同心"],
+      ["且將新火試新茶，詩酒趁年華", "珍藏佳期，願生活明朗，萬物可愛"],
+      ["江南無所有，聊贈一枝春", "歲末收藏，願君歲歲平安，萬事順遂"],
+      ["家人閒坐，燈火可親", "珍藏日常，願人間值得，未來可期"],
+      ["月光所照，皆是故鄉", "歲晏珍藏，願清風明月，常伴左右"],
+      ["如月之恆，如日之升", "新春典藏，願福如東海，壽比南山"],
+      ["鶴語寄春秋，松姿傳歲月", "珍藏時光，願春秋不老，歲月常新"],
+      ["歲月從不敗美人", "歲朝雅集，願時光溫柔，平安喜樂"]
+    ],
+    daily: [
+      ["春風得意馬蹄疾，一日看盡長安花", "日常相伴，願日子如熹光，溫柔又閃亮"],
+      ["生活明朗，萬物可愛", "日常祈願，願人間值得，未來可期"],
+      ["家人閒坐，燈火可親", "平淡日常，願三餐四季，溫柔有趣"],
+      ["時光清淺，許你安然", "日常相伴，願歲月靜好，現世安穩"],
+      ["歲月靜好，現世安穩", "日常祈願，願時光溫柔，平安喜樂"],
+      ["現世安穩，歲月靜好", "日常相伴，願琴瑟在御，歲月靜好"],
+      ["琴瑟在御，歲月靜好", "日常祈願，願冷暖有相知，喜樂有分享"],
+      ["冷暖有相知，喜樂有分享", "日常相伴，願同量天地寬，共度日月長"],
+      ["同量天地寬，共度日月長", "日常祈願，願兩心相悅，白首不離"],
+      ["兩心相悅，白首不離", "日常相伴，願情深不及久伴，厚愛無需多言"]
+    ]
+  },
+  wedding: {
+    gift: [
+      ["結髮爲夫妻，恩愛兩不疑", "新婚誌喜，願冷暖有相知，喜樂有分享"],
+      ["桃之夭夭，灼灼其華", "賀新婚，願百年好合，永結同心"],
+      ["死生契闊，與子成說", "新婚之喜，願執子之手，與子偕老"],
+      ["金風玉露一相逢，便勝卻人間無數", "佳偶天成，願同量天地寬，共度日月長"],
+      ["只願君心似我心，定不負相思意", "新婚饋贈，願兩心相悅，白首不離"],
+      ["山無陵，天地合，乃敢與君絕", "賀佳期，願情深不及久伴，厚愛無需多言"],
+      ["身無綵鳳雙飛翼，心有靈犀一點通", "新婚誌喜，願默契如初，靈犀相通"],
+      ["兩情若是久長時，又豈在朝朝暮暮", "星河長明，願相思不相負，歲月常相伴"],
+      ["春心莫共花爭發，一寸相思一寸灰", "春日佳期，願花開堪折，莫負好時光"],
+      ["曉看天色暮看雲，行也思君", "朝暮相伴，願時光清淺，許你安然"]
+    ],
+    love: [
+      ["金風玉露一相逢，便勝卻人間無數", "佳偶天成，願同量天地寬，共度日月長"],
+      ["死生契闊，與子成說", "執子之手，願三餐四季，溫柔有趣"],
+      ["只願君心似我心，定不負相思意", "新歲祈願，願兩心相悅，白首不離"],
+      ["山無陵，天地合，乃敢與君絕", "歲月情長，願情深不及久伴，厚愛無需多言"],
+      ["結髮爲夫妻，恩愛兩不疑", "新婚連理，願冷暖有相知，喜樂有分享"],
+      ["身無綵鳳雙飛翼，心有靈犀一點通", "歲暮情深，願默契如初，靈犀相通"],
+      ["兩情若是久長時，又豈在朝朝暮暮", "星河長明，願相思不相負，歲月常相伴"],
+      ["春心莫共花爭發，一寸相思一寸灰", "春日情思，願花開堪折，莫負好時光"],
+      ["曉看天色暮看雲，行也思君，坐也思君", "朝暮相伴，願時光清淺，許你安然"],
+      ["願有歲月可回首，且以深情共白頭", "新婚佳節，願琴瑟在御，歲月靜好"]
+    ],
+    collection: [
+      ["桃之夭夭，灼灼其華", "珍藏佳期，願百年好合，永結同心"],
+      ["死生契闊，與子成說", "珍藏時光，願執子之手，與子偕老"],
+      ["金風玉露一相逢，便勝卻人間無數", "珍藏佳偶，願同量天地寬，共度日月長"],
+      ["只願君心似我心，定不負相思意", "珍藏兩心，願兩心相悅，白首不離"],
+      ["山無陵，天地合，乃敢與君絕", "珍藏情深，願情深不及久伴，厚愛無需多言"],
+      ["結髮爲夫妻，恩愛兩不疑", "珍藏連理，願冷暖有相知，喜樂有分享"],
+      ["身無綵鳳雙飛翼，心有靈犀一點通", "珍藏默契，願默契如初，靈犀相通"],
+      ["兩情若是久長時，又豈在朝朝暮暮", "珍藏星河，願相思不相負，歲月常相伴"],
+      ["春心莫共花爭發，一寸相思一寸灰", "珍藏春日，願花開堪折，莫負好時光"],
+      ["曉看天色暮看雲，行也思君", "珍藏朝暮，願時光清淺，許你安然"]
+    ],
+    daily: [
+      ["死生契闊，與子成說", "平淡日常，願三餐四季，溫柔有趣"],
+      ["只願君心似我心，定不負相思意", "日常相伴，願兩心相悅，白首不離"],
+      ["山無陵，天地合，乃敢與君絕", "日常情深，願情深不及久伴，厚愛無需多言"],
+      ["結髮爲夫妻，恩愛兩不疑", "日常連理，願冷暖有相知，喜樂有分享"],
+      ["身無綵鳳雙飛翼，心有靈犀一點通", "日常默契，願默契如初，靈犀相通"],
+      ["兩情若是久長時，又豈在朝朝暮暮", "日常星河，願相思不相負，歲月常相伴"],
+      ["春心莫共花爭發，一寸相思一寸灰", "日常春日，願花開堪折，莫負好時光"],
+      ["曉看天色暮看雲，行也思君", "日常朝暮，願時光清淺，許你安然"],
+      ["願有歲月可回首，且以深情共白頭", "日常歲月，願琴瑟在御，歲月靜好"],
+      ["金風玉露一相逢，便勝卻人間無數", "日常佳偶，願同量天地寬，共度日月長"]
+    ]
+  },
+  midautumn: {
+    gift: [
+      ["海上生明月，天涯共此時", "中秋饋贈，願月圓人圓，事事皆圓滿"],
+      ["但願人長久，千里共嬋娟", "中秋佳禮，願清輝常伴，歲月常安"],
+      ["今夜月明人盡望，不知秋思落誰家", "秋思贈禮，願故人安康，歲月溫柔"],
+      ["嫦娥應悔偷靈藥，碧海青天夜夜心", "月宮折桂，願不負韶華，歲月生香"],
+      ["西北望鄉何處是，東南見月幾回圓", "望月懷遠，願歸途坦蕩，歲月生香"],
+      ["昨風一吹無人會，今夜清光似往年", "清光如故，願舊歲千般皆如願，新年萬事定稱心"],
+      ["露從今夜白，月是故鄉明", "白露秋分，願風雪有歸人，燈火有可親"],
+      ["秋空明月懸，光彩露沾溼", "秋月朗照，願春風得意，草木蔓發"],
+      ["明月幾時有？把酒問青天", "把酒言歡，願星河長明，前路浩浩蕩蕩"],
+      ["小時不識月，呼作白玉盤", "童趣中秋，願時光溫柔，平安喜樂"]
+    ],
+    love: [
+      ["兩情若是久長時，又豈在朝朝暮暮", "中秋佳節，願星河長明，相思不相負"],
+      ["海上生明月，天涯共此時", "月滿西樓，願兩心相悅，白首不離"],
+      ["但願人長久，千里共嬋娟", "千里共月，願情深不及久伴，厚愛無需多言"],
+      ["今夜月明人盡望，不知秋思落誰家", "秋思綿綿，願冷暖有相知，喜樂有分享"],
+      ["嫦娥應悔偷靈藥，碧海青天夜夜心", "月宮情深，願同量天地寬，共度日月長"],
+      ["西北望鄉何處是，東南見月幾回圓", "望月思君，願默契如初，靈犀相通"],
+      ["昨風一吹無人會，今夜清光似往年", "清光似故，願時光清淺，許你安然"],
+      ["露從今夜白，月是故鄉明", "月明故鄉，願琴瑟在御，歲月靜好"],
+      ["秋空明月懸，光彩露沾溼", "秋月情深，願三餐四季，溫柔有趣"],
+      ["明月幾時有？把酒問青天", "把酒問月，願歲月靜好，現世安穩"]
+    ],
+    collection: [
+      ["但願人長久，千里共嬋娟", "珍藏明月，願清輝常伴，歲月常安"],
+      ["海上生明月，天涯共此時", "珍藏天涯，願月圓人圓，事事皆圓滿"],
+      ["今夜月明人盡望，不知秋思落誰家", "珍藏秋思，願故人安康，歲月溫柔"],
+      ["嫦娥應悔偷靈藥，碧海青天夜夜心", "珍藏月宮，願不負韶華，歲月生香"],
+      ["西北望鄉何處是，東南見月幾回圓", "珍藏望月，願歸途坦蕩，歲月生香"],
+      ["昨風一吹無人會，今夜清光似往年", "珍藏清光，願舊歲千般皆如願，新年萬事定稱心"],
+      ["露從今夜白，月是故鄉明", "珍藏白露，願風雪有歸人，燈火有可親"],
+      ["秋空明月懸，光彩露沾溼", "珍藏秋月，願春風得意，草木蔓發"],
+      ["明月幾時有？把酒問青天", "珍藏把酒，願星河長明，前路浩浩蕩蕩"],
+      ["小時不識月，呼作白玉盤", "珍藏童趣，願時光溫柔，平安喜樂"]
+    ],
+    daily: [
+      ["月光所照，皆是故鄉", "日常思念，願清風明月，常伴左右"],
+      ["海上生明月，天涯共此時", "日常共月，願月圓人圓，事事皆圓滿"],
+      ["但願人長久，千里共嬋娟", "日常長久，願清輝常伴，歲月常安"],
+      ["今夜月明人盡望，不知秋思落誰家", "日常秋思，願故人安康，歲月溫柔"],
+      ["嫦娥應悔偷靈藥，碧海青天夜夜心", "日常月宮，願不負韶華，歲月生香"],
+      ["西北望鄉何處是，東南見月幾回圓", "日常望月，願歸途坦蕩，歲月生香"],
+      ["昨風一吹無人會，今夜清光似往年", "日常清光，願舊歲千般皆如願，新年萬事定稱心"],
+      ["露從今夜白，月是故鄉明", "日常白露，願風雪有歸人，燈火有可親"],
+      ["秋空明月懸，光彩露沾溼", "日常秋月，願春風得意，草木蔓發"],
+      ["明月幾時有？把酒問青天", "日常把酒，願星河長明，前路浩浩蕩蕩"]
+    ]
+  },
+  birthday: {
+    gift: [
+      ["如月之恆，如日之升", "壽辰之喜，願福如東海，壽比南山"],
+      ["鶴語寄春秋，松姿傳歲月", "賀壽佳禮，願春秋不老，歲月常新"],
+      ["福如東海長流水，壽比南山不老松", "壽誕饋贈，願歲月溫柔，平安喜樂"],
+      ["天增歲月人增壽，春滿乾坤福滿門", "添壽之喜，願吉吉利利，百事都如意"],
+      ["松柏長青，歲月靜好", "松柏之壽，願時光不老，故人不散"],
+      ["龜鶴延年，福壽康寧", "龜鶴之壽，願福暖四季，順遂安康"],
+      ["壽考維祺，以介景福", "壽考之祺，願所求皆如願，所行化坦途"],
+      ["如南山之壽，不騫不崩", "南山之壽，願前路浩浩蕩蕩，萬事儘可期待"],
+      ["如月之恆，如日之升，如南山之壽", "日月之壽，願日子如熹光，溫柔又閃亮"],
+      ["壽比南山，福如東海", "山海之壽，願人間值得，未來可期"]
+    ],
+    love: [
+      ["執子之手，與子偕老", "相濡以沫，願歲月靜好，白首不離"],
+      ["死生契闊，與子成說", "生死契闊，願三餐四季，溫柔有趣"],
+      ["只願君心似我心，定不負相思意", "君心似我，願兩心相悅，白首不離"],
+      ["山無陵，天地合，乃敢與君絕", "天地合鳴，願情深不及久伴，厚愛無需多言"],
+      ["結髮爲夫妻，恩愛兩不疑", "結髮情深，願冷暖有相知，喜樂有分享"],
+      ["身無綵鳳雙飛翼，心有靈犀一點通", "心有靈犀，願默契如初，靈犀相通"],
+      ["兩情若是久長時，又豈在朝朝暮暮", "久長兩情，願相思不相負，歲月常相伴"],
+      ["春心莫共花爭發，一寸相思一寸灰", "春心莫負，願花開堪折，莫負好時光"],
+      ["曉看天色暮看雲，行也思君", "朝暮思君，願時光清淺，許你安然"],
+      ["願有歲月可回首，且以深情共白頭", "歲月回首，願琴瑟在御，歲月靜好"]
+    ],
+    collection: [
+      ["鶴語寄春秋，松姿傳歲月", "珍藏時光，願春秋不老，歲月常新"],
+      ["如月之恆，如日之升", "珍藏日月，願福如東海，壽比南山"],
+      ["福如東海長流水，壽比南山不老松", "珍藏山海，願歲月溫柔，平安喜樂"],
+      ["天增歲月人增壽，春滿乾坤福滿門", "珍藏添壽，願吉吉利利，百事都如意"],
+      ["松柏長青，歲月靜好", "珍藏松柏，願時光不老，故人不散"],
+      ["龜鶴延年，福壽康寧", "珍藏龜鶴，願福暖四季，順遂安康"],
+      ["壽考維祺，以介景福", "珍藏壽考，願所求皆如願，所行化坦途"],
+      ["如南山之壽，不騫不崩", "珍藏南山，願前路浩浩蕩蕩，萬事儘可期待"],
+      ["如月之恆，如日之升，如南山之壽", "珍藏恆升，願日子如熹光，溫柔又閃亮"],
+      ["壽比南山，福如東海", "珍藏比南山，願人間值得，未來可期"]
+    ],
+    daily: [
+      ["歲月從不敗美人", "日常祈願，願時光溫柔，平安喜樂"],
+      ["如月之恆，如日之升", "日常日月，願福如東海，壽比南山"],
+      ["鶴語寄春秋，松姿傳歲月", "日常春秋，願春秋不老，歲月常新"],
+      ["福如東海長流水，壽比南山不老松", "日常山海，願歲月溫柔，平安喜樂"],
+      ["天增歲月人增壽，春滿乾坤福滿門", "日常添壽，願吉吉利利，百事都如意"],
+      ["松柏長青，歲月靜好", "日常松柏，願時光不老，故人不散"],
+      ["龜鶴延年，福壽康寧", "日常龜鶴，願福暖四季，順遂安康"],
+      ["壽考維祺，以介景福", "日常壽考，願所求皆如願，所行化坦途"],
+      ["如南山之壽，不騫不崩", "日常南山，願前路浩浩蕩蕩，萬事儘可期待"],
+      ["如月之恆，如日之升，如南山之壽", "日常恆升，願日子如熹光，溫柔又閃亮"]
+    ]
+  },
+  daily: {
+    gift: [
+      ["江南無所有，聊贈一枝春", "微薄之禮，願君歲歲平安，萬事順遂"],
+      ["生活明朗，萬物可愛", "日常饋贈，願人間值得，未來可期"],
+      ["家人閒坐，燈火可親", "日常相伴，願三餐四季，溫柔有趣"],
+      ["時光清淺，許你安然", "時光之禮，願歲月靜好，現世安穩"],
+      ["歲月靜好，現世安穩", "歲月之禮，願時光溫柔，平安喜樂"],
+      ["現世安穩，歲月靜好", "現世之禮，願琴瑟在御，歲月靜好"],
+      ["琴瑟在御，歲月靜好", "琴瑟之禮，願冷暖有相知，喜樂有分享"],
+      ["冷暖有相知，喜樂有分享", "冷暖之禮，願同量天地寬，共度日月長"],
+      ["同量天地寬，共度日月長", "天地之禮，願兩心相悅，白首不離"],
+      ["兩心相悅，白首不離", "兩心之禮，願情深不及久伴，厚愛無需多言"]
+    ],
+    love: [
+      ["曉看天色暮看雲，行也思君", "日常相伴，願時光清淺，許你安然"],
+      ["願有歲月可回首，且以深情共白頭", "歲月回首，願琴瑟在御，歲月靜好"],
+      ["金風玉露一相逢，便勝卻人間無數", "佳期如夢，願同量天地寬，共度日月長"],
+      ["死生契闊，與子成說", "生死契闊，願三餐四季，溫柔有趣"],
+      ["只願君心似我心，定不負相思意", "君心似我，願兩心相悅，白首不離"],
+      ["山無陵，天地合，乃敢與君絕", "天地合鳴，願情深不及久伴，厚愛無需多言"],
+      ["結髮爲夫妻，恩愛兩不疑", "結髮情深，願冷暖有相知，喜樂有分享"],
+      ["身無綵鳳雙飛翼，心有靈犀一點通", "心有靈犀，願默契如初，靈犀相通"],
+      ["兩情若是久長時，又豈在朝朝暮暮", "久長兩情，願相思不相負，歲月常相伴"],
+      ["春心莫共花爭發，一寸相思一寸灰", "春心莫負，願花開堪折，莫負好時光"]
+    ],
+    collection: [
+      ["且將新火試新茶，詩酒趁年華", "珍藏美好，願生活明朗，萬物可愛"],
+      ["江南無所有，聊贈一枝春", "珍藏一枝春，願君歲歲平安，萬事順遂"],
+      ["生活明朗，萬物可愛", "珍藏明朗，願人間值得，未來可期"],
+      ["家人閒坐，燈火可親", "珍藏閒坐，願三餐四季，溫柔有趣"],
+      ["時光清淺，許你安然", "珍藏時光，願歲月靜好，現世安穩"],
+      ["歲月靜好，現世安穩", "珍藏歲月，願時光溫柔，平安喜樂"],
+      ["現世安穩，歲月靜好", "珍藏現世，願琴瑟在御，歲月靜好"],
+      ["琴瑟在御，歲月靜好", "珍藏琴瑟，願冷暖有相知，喜樂有分享"],
+      ["冷暖有相知，喜樂有分享", "珍藏冷暖，願同量天地寬，共度日月長"],
+      ["同量天地寬，共度日月長", "珍藏天地，願兩心相悅，白首不離"]
+    ],
+    daily: [
+      ["家人閒坐，燈火可親", "平淡日常，願人間值得，未來可期"],
+      ["生活明朗，萬物可愛", "日常祈願，願三餐四季，溫柔有趣"],
+      ["時光清淺，許你安然", "日常相伴，願歲月靜好，現世安穩"],
+      ["歲月靜好，現世安穩", "日常祈願，願時光溫柔，平安喜樂"],
+      ["現世安穩，歲月靜好", "日常相伴，願琴瑟在御，歲月靜好"],
+      ["琴瑟在御，歲月靜好", "日常祈願，願冷暖有相知，喜樂有分享"],
+      ["冷暖有相知，喜樂有分享", "日常相伴，願同量天地寬，共度日月長"],
+      ["同量天地寬，共度日月長", "日常祈願，願兩心相悅，白首不離"],
+      ["兩心相悅，白首不離", "日常相伴，願情深不及久伴，厚愛無需多言"],
+      ["情深不及久伴，厚愛無需多言", "日常情深，願時光清淺，許你安然"]
+    ]
+  }
+};;
+
+const greetingsDataEN = {
+  "spring": {
+    "gift": [
+      [
+        "A year of joy, a year of ease",
+        "Spring gift: may all you wish come true"
+      ],
+      [
+        "New days added, old hills in bloom",
+        "New Year blessing: warmth for all four seasons"
+      ],
+      [
+        "Firecrackers fade, spring winds return",
+        "A gift of renewal: peace in every season"
+      ]
+    ],
+    "love": [
+      [
+        "Hand in hand through every spring",
+        "This New Year, may we grow old together, gently"
+      ],
+      [
+        "One glance worth a thousand reunions",
+        "A dreamlike season: one wide sky, one long life"
+      ],
+      [
+        "Two hearts, one promise",
+        "Through three meals and four seasons, may love stay tender"
+      ]
+    ],
+    "collection": [
+      [
+        "Keep this moment, keep this spring",
+        "A New Year keepsake: may time stay new and bright"
+      ],
+      [
+        "Peach blossoms in full glory",
+        "A spring treasure: a hundred years of harmony"
+      ],
+      [
+        "A branch of spring from Jiangnan",
+        "A year-end keepsake: peace and ease, year after year"
+      ]
+    ],
+    "daily": [
+      [
+        "Spring light, gentle days",
+        "Everyday blessing: may days be soft and bright"
+      ],
+      [
+        "Lights at home, hearts together",
+        "Ordinary days: three meals, four seasons, and you"
+      ],
+      [
+        "Clear days, calm nights",
+        "Day by day, may time be kind and life be still"
+      ]
+    ]
+  },
+  "wedding": {
+    "gift": [
+      [
+        "Two lives, one knot",
+        "For the newlyweds: warmth in every season"
+      ],
+      [
+        "Peach blossoms in full glory",
+        "A wedding gift: a hundred years of harmony"
+      ],
+      [
+        "Hand in hand, to the end of days",
+        "For the wedding day: may you grow old together"
+      ]
+    ],
+    "love": [
+      [
+        "One glance worth a thousand reunions",
+        "A perfect match: one wide sky, one long life"
+      ],
+      [
+        "Two hearts, one promise",
+        "A wedding wish: may love stay tender through the years"
+      ],
+      [
+        "Hand in hand, to the end of days",
+        "For the newly married: warmth shared, joy shared"
+      ]
+    ],
+    "collection": [
+      [
+        "Keep this knot, keep this day",
+        "A keepsake of the wedding: a hundred years of harmony"
+      ],
+      [
+        "Two lives, one promise",
+        "A treasure of two hearts: growing old, never apart"
+      ],
+      [
+        "Peach blossoms in full glory",
+        "A keepsake of spring: love that lasts a lifetime"
+      ]
+    ],
+    "daily": [
+      [
+        "Hand in hand, to the end of days",
+        "Everyday love: three meals, four seasons, gently"
+      ],
+      [
+        "Two hearts, one promise",
+        "Day after day: may we grow old, never apart"
+      ],
+      [
+        "One glance worth a thousand reunions",
+        "Ordinary days: one wide sky, one long life"
+      ]
+    ]
+  },
+  "midautumn": {
+    "gift": [
+      [
+        "Moonrise over the sea, one sky for all",
+        "Mid-Autumn gift: may the moon and hearts be full"
+      ],
+      [
+        "May we live long, sharing the moon",
+        "A festival gift: clear light and peaceful years"
+      ],
+      [
+        "Tonight all gaze at the moon",
+        "Autumn thoughts: may old friends be well"
+      ]
+    ],
+    "love": [
+      [
+        "Moonrise over the sea, one sky for all",
+        "Moonlit night: two hearts, one promise"
+      ],
+      [
+        "May we live long, sharing the moon",
+        "A thousand miles apart, one moon above"
+      ],
+      [
+        "Tonight all gaze at the moon",
+        "Autumn longing: warmth shared, joy shared"
+      ]
+    ],
+    "collection": [
+      [
+        "Keep the moon, keep the night",
+        "A Mid-Autumn keepsake: clear light and calm years"
+      ],
+      [
+        "Moonrise over the sea, one sky for all",
+        "A treasure of the full moon: all things complete"
+      ],
+      [
+        "May we live long, sharing the moon",
+        "A keepsake of moonlight: time kept, hearts kept"
+      ]
+    ],
+    "daily": [
+      [
+        "Where moonlight falls, home is there",
+        "Everyday longing: clear wind, bright moon"
+      ],
+      [
+        "Moonrise over the sea, one sky for all",
+        "Day by day: the moon full, hearts full"
+      ],
+      [
+        "May we live long, sharing the moon",
+        "Ordinary nights: clear light, peaceful years"
+      ]
+    ]
+  },
+  "birthday": {
+    "gift": [
+      [
+        "Steady as the moon, bright as the sun",
+        "A birthday gift: blessings as deep as the sea"
+      ],
+      [
+        "Pine and crane, long life and peace",
+        "For a birthday: seasons of warmth and health"
+      ],
+      [
+        "May your years be long, your blessings wide",
+        "A birthday wish: may every wish come true"
+      ]
+    ],
+    "love": [
+      [
+        "Hand in hand, growing old together",
+        "Side by side: calm years, never apart"
+      ],
+      [
+        "Two hearts, one promise",
+        "A birthday vow: three meals, four seasons, tenderness"
+      ],
+      [
+        "Steady as the moon, bright as the sun",
+        "A shared birthday: may your days be soft and bright"
+      ]
+    ],
+    "collection": [
+      [
+        "Keep the pine, keep the years",
+        "A keepsake: spring and autumn never old"
+      ],
+      [
+        "Steady as the moon, bright as the sun",
+        "A treasure of days: blessings as deep as the sea"
+      ],
+      [
+        "Pine and crane, long life and peace",
+        "A keepsake of health: warmth in every season"
+      ]
+    ],
+    "daily": [
+      [
+        "Soft days, kind time",
+        "Everyday blessing: peace and joy"
+      ],
+      [
+        "Steady as the moon, bright as the sun",
+        "Day by day: blessings as deep as the sea"
+      ],
+      [
+        "Pine and crane, long life and peace",
+        "Ordinary days: warmth in every season"
+      ]
+    ]
+  },
+  "daily": {
+    "gift": [
+      [
+        "All I have is a branch of spring",
+        "A small gift: peace and ease, year after year"
+      ],
+      [
+        "Bright life, lovely world",
+        "An everyday gift: a world worth living"
+      ],
+      [
+        "Lights at home, hearts together",
+        "Everyday company: three meals and four seasons"
+      ]
+    ],
+    "love": [
+      [
+        "Clear days, calm nights",
+        "Everyday company: may time be kind"
+      ],
+      [
+        "Hand in hand through the years",
+        "Looking back: a life shared, gently"
+      ],
+      [
+        "One glance worth a thousand reunions",
+        "A dreamlike season: one wide sky, one long life"
+      ]
+    ],
+    "collection": [
+      [
+        "Keep the new tea, keep the years",
+        "A keepsake of the good life: bright and lovely"
+      ],
+      [
+        "All I have is a branch of spring",
+        "A treasure of spring: peace year after year"
+      ],
+      [
+        "Lights at home, hearts together",
+        "A keepsake of home: three meals and four seasons"
+      ]
+    ],
+    "daily": [
+      [
+        "Lights at home, hearts together",
+        "Ordinary days: a world worth living"
+      ],
+      [
+        "Clear days, calm nights",
+        "Day by day: calm years, steady life"
+      ],
+      [
+        "Soft days, kind time",
+        "Everyday blessing: peace and joy"
+      ]
+    ]
+  }
+};
+function getGreetingData() {
+  if (currentLang === 'en') return greetingsDataEN;
+  if (currentLang === 'zh-TW') return greetingsDataTW;
+  return greetingsData;
+}
+function getSceneGreetings(festival, scene) {
+  const data = getGreetingData();
+  const fest = data[festival] || data.daily;
+  return fest[scene] || fest.daily;
+}
+
+
 // 切换自定义输入框显示/隐藏
 function toggleGreetingInput() {
   const mode = document.getElementById('greetingMode').value;
@@ -1112,10 +2544,18 @@ function toggleGreetingInput() {
 
 function previewPosterImage(input) {
   if (input.files && input.files[0]) {
+    const file = input.files[0];
+    if (!file) return;
+    if (file.size > 20 * 1024 * 1024) { posterFileSeq++; showToast(t('tooBig')); input.value = ''; return; }
+    const seq = ++posterFileSeq;
+    const btn = document.getElementById('posterBtn');
+    if (btn) btn.disabled = true;   // 新图读取完成前不允许对上一张图生成
     const reader = new FileReader();
     reader.onload = function(e) {
+      if (seq !== posterFileSeq) return;
       const img = new Image();
       img.onload = function() {
+        if (seq !== posterFileSeq) return;
         posterOriginalImg = img;
         document.getElementById('posterBtn').disabled = false;
         document.getElementById('posterPlaceholder').style.display = 'none';
@@ -1124,11 +2564,19 @@ function previewPosterImage(input) {
         document.getElementById('posterDownloadBar').style.display = 'none';
       };
       img.onerror = function() {
-        alert('图片格式不支持或已损坏，请尝试其他图片。');
+        if (seq !== posterFileSeq) return;
+        showToast(t('badImage'));
+        if (posterOriginalImg) document.getElementById('posterBtn').disabled = false;
       };
       img.src = e.target.result;
     };
-    reader.readAsDataURL(input.files[0]);
+    reader.onerror = function () {
+      if (seq !== posterFileSeq) return;
+      showToast(t('badImage'));
+      if (posterOriginalImg) document.getElementById('posterBtn').disabled = false;
+    };
+    reader.readAsDataURL(file);
+    input.value = '';   // 清空值，允许再次选择同一张图
   }
 }
 
@@ -1136,7 +2584,9 @@ function generatePoster() {
   if (!posterOriginalImg) return;
   const btn = document.getElementById('posterBtn');
   btn.disabled = true;
-  btn.innerText = '生成中...';
+  btn.dataset.busy = '1';
+  btn.setAttribute('aria-busy', 'true');
+  btn.innerText = t('generating');
   
   setTimeout(() => {
     try {
@@ -1144,7 +2594,7 @@ function generatePoster() {
       const canvas = document.createElement('canvas');
       
       // P0-3: 限制最大尺寸
-      const MAX_DIM = 2000;
+      const MAX_DIM = posterCanvasLimit();
       let w = img.naturalWidth;
       let h = img.naturalHeight;
       if (w > MAX_DIM || h > MAX_DIM) {
@@ -1157,6 +2607,9 @@ function generatePoster() {
       canvas.height = h;
       const ctx = canvas.getContext('2d');
       
+      // 透明 PNG 先垫白底：否则导出为透明底，智能取色也会采样到透明像素而选成金色
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
       ctx.drawImage(img, 0, 0, w, h);
       
       const festival = document.getElementById('posterFestival').value;
@@ -1173,8 +2626,11 @@ function generatePoster() {
         if (mainText) {
           greetings = [mainText, subText || ""];
         } else {
-           // 如果自定义模式下没填字，回退到自动模式第一条
-           greetings = getGreetings(festival, scene, 0);
+          // 自定义模式没填主标题：提示用户，不再静默换成自动文案
+          showToast(t('needMain'));
+          const inp = document.getElementById('customMainText');
+          if (inp) { try { inp.focus({ preventScroll: true }); } catch (e2) { inp.focus(); } }
+          return;
         }
       } else {
         // 自动模式逻辑
@@ -1184,7 +2640,7 @@ function generatePoster() {
           lastPosterConfig = currentConfig;
         }
         greetings = getGreetings(festival, scene, posterGreetingIndex);
-        posterGreetingIndex = (posterGreetingIndex + 1) % 10;
+        posterGreetingIndex = (posterGreetingIndex + 1) % getSceneGreetings(festival, scene).length;
       }
       
       drawPosterOverlay(ctx, w, h, greetings, position, textColorMode);
@@ -1194,18 +2650,53 @@ function generatePoster() {
       document.getElementById('posterDownloadBar').style.display = 'block';
     } catch (e) {
       console.error(e);
-      alert('处理图片时出错，请尝试使用较小的图片。');
+      showToast(t('procError'));
     } finally {
       btn.disabled = false;
-      btn.innerText = '智能生成海报';
+      delete btn.dataset.busy;
+      btn.removeAttribute('aria-busy');
+      btn.innerText = t('posterBtn');
     }
   }, 50);
 }
 
 function getGreetings(festival, scene, index) {
-  const festivalData = greetingsData[festival] || greetingsData.daily;
+  const festivalData = getGreetingData()[festival] || getGreetingData().daily;
   const sceneData = festivalData[scene] || festivalData.daily;
   return sceneData[index] || sceneData[0];
+}
+
+// 按可用宽度折行：西文按词、中文按字，超长单词按字符硬切
+function wrapTextLines(ctx, text, maxW) {
+  const tokens = text.match(/[A-Za-z0-9'’\-]+|\s+|[\s\S]/g) || [];
+  const lines = [];
+  let line = '';
+  tokens.forEach(function (tk) {
+    if (/^\s+$/.test(tk)) {
+      if (line && !line.endsWith(' ')) line += ' ';
+      return;
+    }
+    const cand = line + tk;
+    if (ctx.measureText(cand).width > maxW && line.trim()) {
+      lines.push(line.trim());
+      line = tk;
+    } else if (ctx.measureText(cand).width > maxW) {
+      let part = '';
+      Array.from(tk).forEach(function (ch) {
+        if (part && ctx.measureText(part + ch).width > maxW) {
+          lines.push(part);
+          part = ch;
+        } else {
+          part += ch;
+        }
+      });
+      line = part;
+    } else {
+      line = cand;
+    }
+  });
+  if (line.trim()) lines.push(line.trim());
+  return lines;
 }
 
 function drawPosterOverlay(ctx, w, h, greetings, position, textColorMode) {
@@ -1276,28 +2767,63 @@ function drawPosterOverlay(ctx, w, h, greetings, position, textColorMode) {
   ctx.shadowOffsetY = 1;
   
   // 统一使用楷体
-  const fontFamily = '"KaiTi", "STKaiti", "楷体", serif';
+  const fontFamily = currentLang === 'en' ? '"Georgia", "Times New Roman", serif' : '"KaiTi", "STKaiti", "楷体", serif';
 
-  // 主标题
-  ctx.fillStyle = textColor; 
-  ctx.font = `bold ${mainFontSize}px ${fontFamily}`;
-  ctx.fillText(greetings[0], x, y);
+  // 主标题（自动缩放，避免长句溢出；缩到最小仍超宽则省略号收尾）
+  const maxW = w - padding * 2;
+  let mainText = greetings[0] || '';
+  let mfs = mainFontSize;
+  ctx.font = `bold ${mfs}px ${fontFamily}`;
+  while (mfs > 12 && ctx.measureText(mainText).width > maxW) {
+    mfs -= 1;
+    ctx.font = `bold ${mfs}px ${fontFamily}`;
+  }
+  if (ctx.measureText(mainText).width > maxW) {
+    while (mainText.length > 1 && ctx.measureText(mainText + '…').width > maxW) {
+      mainText = mainText.slice(0, -1);
+    }
+    mainText += '…';
+  }
+  ctx.fillStyle = textColor;
+  ctx.fillText(mainText, x, y);
   
-  // 副标题
+  // 副标题：按词/字折行，最多 3 行，超出加省略号
   if (greetings[1]) {
       ctx.fillStyle = textColor;
-      ctx.font = `${subFontSize}px ${fontFamily}`;
-      
-      let subY = y;
-      if (textBaseline === 'top') {
-        subY = y + mainFontSize * 1.3;
-      } else if (textBaseline === 'bottom') {
-        subY = y - mainFontSize * 1.3;
-      } else {
-        subY = y + mainFontSize * 0.9;
+      const maxLines = 3;
+      let sfs = subFontSize, lines = [];
+      for (; sfs >= 11; sfs--) {
+        ctx.font = `${sfs}px ${fontFamily}`;
+        lines = wrapTextLines(ctx, greetings[1], maxW);
+        if (lines.length <= maxLines) break;
       }
-      
-      ctx.fillText(greetings[1], x, subY);
+      if (sfs < 11) sfs = 11;
+      ctx.font = `${sfs}px ${fontFamily}`;
+      if (lines.length > maxLines) {
+        lines = lines.slice(0, maxLines);
+        let lastLine = lines[maxLines - 1];
+        while (lastLine.length > 1 && ctx.measureText(lastLine + '…').width > maxW) {
+          lastLine = lastLine.slice(0, -1).trim();
+        }
+        lines[maxLines - 1] = lastLine + '…';
+      }
+
+      // 按基线方向把整段放在主标题下方，留出安全间距
+      const lineH = sfs * 1.45;
+      const gap = mfs * 0.95;
+      const n = lines.length;
+      const lineY = [];
+      for (let i = 0; i < n; i++) {
+        if (textBaseline === 'top') {
+          lineY.push(y + mfs + gap + i * lineH);
+        } else if (textBaseline === 'bottom') {
+          lineY.push(y - mfs - gap - (n - 1 - i) * lineH);
+        } else {
+          const blockCenter = y + mfs / 2 + gap + (n - 1) * lineH / 2;
+          lineY.push(blockCenter + (i - (n - 1) / 2) * lineH);
+        }
+      }
+      lines.forEach(function (ln, i) { ctx.fillText(ln, x, lineY[i]); });
   }
   
   ctx.shadowBlur = 0;
@@ -1330,18 +2856,27 @@ async function downloadResult(imgId, filename) {
     // 延迟释放 URL，确保下载已开始
     setTimeout(() => {
       URL.revokeObjectURL(blobUrl);
-    }, 100);
+    }, 1500);
     
   } catch (e) {
     console.error('下载失败，尝试备用方案', e);
-    // 备用方案：如果 fetch 失败（例如跨域问题），则在新窗口打开图片让用户长按保存
-    window.open(img.src, '_blank');
-    alert('若未自动下载，请在新打开的图片上长按选择“保存图片”');
+    // 备用方案：直接用链接触发（fetch 失败多为跨域，a 标签仍能打开/下载）
+    try {
+      const l2 = document.createElement('a');
+      l2.href = img.src;
+      l2.download = filename;
+      l2.rel = 'noopener';
+      document.body.appendChild(l2);
+      l2.click();
+      l2.remove();
+    } catch (err) {}
+    showToast(t('saveHint'));
   }
 }
+
 </script>
 
-<!-- [优化] 百度统计移至 body 底部，不阻塞渲染 -->
+<!-- 百度统计移至 body 底部，不阻塞渲染 -->
     <script>
         var _hmt = _hmt || [];
         (function() {

@@ -1111,35 +1111,32 @@ function isCJK(text) { return /[\u2E80-\u9FFF\uF900-\uFAFF]/.test(text || ''); }
 // 量文字净宽：优先用 canvas。手机自带浏览器（华为/小米等）会给页面文字做「自动放大」，
 // 用 DOM 量尺量出来的宽度会被一起放大，算出来的字号就跟着来回漂；
 // canvas 量宽不受这层放大影响，量出来的比例才是确定的。
-let inkCtx = null;
+// （原先的 canvas 量尺已移除，统一走下面的 DOM 量尺）
+// 文字宽度量尺：用一个真实的 DOM 文本节点量，而不是 canvas。
+// canvas 只认原始字号，手机浏览器做了字体放大 / 字体替换时（华为自带浏览器常见），
+// canvas 量出来的偏窄，字号就被算大了，真实渲染会溢出被裁掉——这就是「文字显示不全」。
+const inkCache = Object.create(null);
+let inkSpan = null;
 function inkWidth(text, family, weight, fontSize, lsEm) {
   text = (text || '').trim();
   if (!text) return 0;
-  const chars = Array.from(text).length;
-  const ls = (lsEm || 0) * fontSize;
-  try {
-    if (!inkCtx) {
-      const cv = document.createElement('canvas');
-      cv.width = 1; cv.height = 1;
-      inkCtx = cv.getContext('2d');
-    }
-    if (inkCtx) {
-      inkCtx.font = weight + ' ' + fontSize + 'px ' + family;
-      const w = inkCtx.measureText(text).width;
-      if (w > 0) return w + chars * ls;
-    }
-  } catch (e) {}
-  // canvas 不可用时退回 DOM 量尺
-  const m = document.createElement('span');
-  m.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;';
-  m.style.fontFamily = family;
-  m.style.fontWeight = weight;
-  m.style.fontSize = fontSize + 'px';
-  m.style.letterSpacing = (lsEm || 0) + 'em';
-  m.textContent = text;
-  document.body.appendChild(m);
-  const w = m.getBoundingClientRect().width;
-  document.body.removeChild(m);
+  const key = weight + '|' + fontSize + '|' + (lsEm || 0) + '|' + family + '|' + text;
+  if (inkCache[key] !== undefined) return inkCache[key];
+  if (!inkSpan) {
+    inkSpan = document.createElement('span');
+    inkSpan.setAttribute('aria-hidden', 'true');
+    inkSpan.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;' +
+      'white-space:nowrap;pointer-events:none;';
+    document.body.appendChild(inkSpan);
+  }
+  inkSpan.style.fontFamily = family;
+  inkSpan.style.fontWeight = weight;
+  inkSpan.style.fontSize = fontSize + 'px';
+  inkSpan.style.letterSpacing = (lsEm || 0) + 'em';
+  inkSpan.textContent = text;
+  const w = inkSpan.getBoundingClientRect().width;
+  if (Object.keys(inkCache).length > 800) { for (const k in inkCache) delete inkCache[k]; }
+  inkCache[key] = w;
   return w;
 }
 
@@ -1183,7 +1180,71 @@ function measureBase() {
   setPxVar('--name-h', H - gap - langH);
   setPxVar('--slogan-w', WS);
   setPxVar('--name-w', WN);
+  brandBase = { nameW: WN, sloganW: WS };
+  computeBrandFs();              // 用中文文案定死品牌名 / 标语的字号
+  fitBrandWidths();              // 当前语言需要多宽，就在基准宽度上往外扩
   applyFit();
+}
+
+// ===== 品牌名 / 标语：字号不随语言变，改成按语言分配宽度 =====
+let brandBase = { nameW: 116, sloganW: 104 };   // 中文基准宽度
+const brandFs = { name: 24, slogan: 14 };       // 三种语言共用的字号
+
+// 中文基准字号：只由视口宽度 / 高度决定，切换语言不会重算
+function computeBrandFs() {
+  const nameEl = document.getElementById('companyName');
+  const nH = numVar('--name-h', 35);
+  const nW = brandBase.nameW;
+  const fam = nameEl ? getComputedStyle(nameEl).fontFamily : 'serif';
+  let fsN = nH / 1.1;
+  const zhName = (typeof ZH !== 'undefined' && ZH.company) || '';
+  const nat = inkWidth(zhName, fam, 'bold', fsN, 0);
+  if (nat > nW - 2) fsN = fsN * (nW - 2) / nat;
+  brandFs.name = Math.max(9, fsN);
+
+  const sEl = document.getElementById('slogan');
+  const sH = numVar('--info-h', 64);
+  const sW = brandBase.sloganW;
+  const sFam = sEl ? getComputedStyle(sEl).fontFamily : 'serif';
+  let fsS = Math.min(18, sH / 2.68);
+  const zhLines = [ZH.slogan1 || '', ZH.slogan2 || ''].filter(Boolean);
+  const widest = Math.max.apply(null, zhLines.map(function (ln) {
+    return inkWidth(ln, sFam, '400', fsS, 0.06);
+  }));
+  if (widest > sW - 2) fsS = fsS * (sW - 2) / widest;
+  brandFs.slogan = Math.max(8, fsS);
+}
+
+// 英文 / 繁体字多，框就跟着变宽；放不下时才反过来缩字号（在 fitName / fitSlogan 里兜底）
+function fitBrandWidths() {
+  const bar = document.querySelector('.top-bar');
+  const nameEl = document.getElementById('companyName');
+  const sEl = document.getElementById('slogan');
+  if (!bar || !nameEl || !sEl) return;
+  const cs = getComputedStyle(bar);
+  const avail = bar.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0) - 12;
+  const fam = getComputedStyle(nameEl).fontFamily;
+  const nameText = ((nameEl.querySelector('.name-ink') || nameEl).textContent || '').trim();
+  const needN = inkWidth(nameText, fam, 'bold', brandFs.name, 0) + 2;
+  const sFam = getComputedStyle(sEl).fontFamily;
+  const lines = Array.prototype.map.call(sEl.children, function (sp) { return (sp.textContent || '').trim(); });
+  const lsEm = isCJK(lines[0] || '') ? 0.06 : 0.01;   // 与 fitSlogan 用的字距一致
+  const needS = Math.max.apply(null, lines.map(function (ln) {
+    return inkWidth(ln, sFam, '400', brandFs.slogan, lsEm);
+  })) + 2;
+
+  let wN = Math.max(brandBase.nameW, Math.ceil(needN));
+  let wS = Math.max(brandBase.sloganW, Math.ceil(needS));
+  // 两栏加起来超过可用宽度：把多出来的部分按比例收回，字号交给收字逻辑兜底
+  if (wN + wS > avail) {
+    const extra = (wN - brandBase.nameW) + (wS - brandBase.sloganW);
+    const room = avail - brandBase.nameW - brandBase.sloganW;
+    const k = (extra > 0 && room > 0) ? Math.min(1, room / extra) : 0;
+    wN = brandBase.nameW + Math.round((wN - brandBase.nameW) * k);
+    wS = brandBase.sloganW + Math.round((wS - brandBase.sloganW) * k);
+  }
+  setPxVar('--name-w', wN);
+  setPxVar('--slogan-w', wS);
 }
 
 // 自适应结果缓存：同一语言 + 同一外框尺寸只量一次。
@@ -1210,12 +1271,16 @@ function fitName() {
     span.style.fontSize = hit.fs;
     span.style.letterSpacing = hit.ls;
     span.style.marginRight = hit.mr;
-    return;
+    // 缓存值也要用真实宽度复核一次（浏览器放大字体后旧值可能已经放不下）
+    const clipW = Math.max(span.getBoundingClientRect().width, span.scrollWidth) - Math.abs(parseFloat(span.style.letterSpacing) || 0);
+    if (clipW <= boxW - 0.5) return;
+    delete fitCache[key];
   }
 
   const chars = Array.from(text).length;
   const target = boxW - 2;                    // 文字净宽目标：与胶囊内沿对齐
-  let fs = boxH / 1.1;                        // 固定高度内允许的最大字号
+  // 字号取中文基准值，三种语言一致；只有框宽实在不够时才单独缩
+  let fs = Math.min(brandFs.name, boxH / 1.1);
   const natural0 = inkWidth(text, family, 'bold', fs, 0);
   if (natural0 > target) fs = fs * target / natural0;   // 先保证不超宽
 
@@ -1235,6 +1300,21 @@ function fitName() {
   ls = Math.max(0, Math.min(ls, fs * 0.6));   // 字距上限 0.6em，避免过散
   span.style.letterSpacing = ls.toFixed(2) + 'px';
   span.style.marginRight = (-ls).toFixed(2) + 'px';
+
+  // 复核真实渲染宽度：浏览器把字放大 / 换了字体时，量尺和实际可能差几个像素，
+  // 差出边框就会被裁掉，这里按实际宽度再收一次
+  const realW = Math.max(span.getBoundingClientRect().width, span.scrollWidth) - Math.abs(ls);
+  if (realW > boxW - 0.5 && fs > minFs) {
+    fs = Math.max(minFs, fs * (boxW - 2) / realW);
+    const nat2 = inkWidth(text, family, 'bold', fs, 0);
+    let ls2 = chars > 1 ? (target - nat2) / (chars - 1) : 0;
+    ls2 = Math.max(0, Math.min(ls2, fs * 0.6));
+    span.style.fontSize = fs.toFixed(2) + 'px';
+    span.style.letterSpacing = ls2.toFixed(2) + 'px';
+    span.style.marginRight = (-ls2).toFixed(2) + 'px';
+    fitCache[key] = { fs: fs.toFixed(2) + 'px', ls: ls2.toFixed(2) + 'px', mr: (-ls2).toFixed(2) + 'px', justify: '' };
+    return;
+  }
   fitCache[key] = { fs: fs.toFixed(2) + 'px', ls: ls.toFixed(2) + 'px', mr: (-ls).toFixed(2) + 'px', justify: '' };
 }
 
@@ -1260,8 +1340,8 @@ function fitSlogan() {
     return;
   }
 
-  // 两行 + 行距（1.25×2 + 0.18）在固定高度内的字号上限
-  let fs = Math.min(18, boxH / 2.68);
+  // 两行 + 行距（1.25×2 + 0.18）在固定高度内的字号上限，取中文基准字号
+  let fs = Math.min(brandFs.slogan, boxH / 2.68);
   const widths = spans.map(function (sp) {
     return inkWidth((sp.textContent || '').trim(), family, '400', fs, lsEm);
   });
@@ -1385,6 +1465,7 @@ function setLang(lang) {
   if (!I18N[lang]) lang = 'zh-CN';
   try { localStorage.setItem('siteLang', lang); } catch (e) {}
   applyText(lang);
+  fitBrandWidths();   // 换语言后品牌区文字长度变了，先重新分配两栏宽度
   applyFit();
   // 配色预览框文案只在拖动滑块时刷新，切换语言后要补一次
   if (typeof updateMix === 'function') updateMix();
@@ -1448,21 +1529,64 @@ function lockLayoutOnce() {
   fitBlocks();
 }
 
-function overflows(box) {
-  if (box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1) return true;
-  // flex 居中时文字可能越出内边距却不计入 scrollHeight，再用文字包围盒复核一次
+function overflows(box, refH, refW) {
+  // 以调用方给的参考尺寸为准（通常是锁定的外框，或量尺开始前的自然尺寸）：
+  // flex 容器里内容变长时盒子会被撑大，拿当下的 clientHeight 比就永远看不出溢出
+  // 关键：一次量尺里必须始终用同一个口径（外框 rect），不能一会儿 style.height、一会儿 clientHeight，
+  // 否则同一段文字在首屏和重排时会卡在「行数放得下 / 放不下」的 1px 边界上，算出两档字号
   const cs = getComputedStyle(box);
-  const innerH = box.clientHeight - parseFloat(cs.paddingTop || 0) - parseFloat(cs.paddingBottom || 0);
+  const rect = box.getBoundingClientRect();
+  refH = refH || parseFloat(box.style.height) || rect.height || box.clientHeight;
+  refW = refW || parseFloat(box.style.width) || rect.width || box.clientWidth;
+  const padH = parseFloat(cs.paddingTop || 0) + parseFloat(cs.paddingBottom || 0);
+  const padW = parseFloat(cs.paddingLeft || 0) + parseFloat(cs.paddingRight || 0);
+  const borH = parseFloat(cs.borderTopWidth || 0) + parseFloat(cs.borderBottomWidth || 0);
+  const borW = parseFloat(cs.borderLeftWidth || 0) + parseFloat(cs.borderRightWidth || 0);
+  // scrollHeight / scrollWidth 是「含内边距、不含边框」的尺寸，只能和同一口径（client 区）比
+  const boxH = refH - borH;
+  const boxW = refW - borW;
+  if (box.scrollHeight > boxH + 1 || box.scrollWidth > boxW + 1) return true;
+  // 文字包围盒只占内容区，扣掉内边距再比，才能看出「文字真的放不进内边距里」
+  const innerH = boxH - padH;
+  const innerW = boxW - padW;
+  // flex 居中时文字可能越出内边距却不计入 scrollHeight，再用文字包围盒复核一次
   const r = document.createRange();
   r.selectNodeContents(box);
   const t = r.getBoundingClientRect();
   if (!t.height) return false;
-  return t.height > innerH + 0.5 || t.width > box.clientWidth + 0.5;
+  return t.height > innerH + 0.5 || t.width > innerW + 1;
 }
 
 // 二分收字号：文本在固定外框内放不下时等比缩小，直到不溢出（下限 45%）
 // 同一语言 + 同一外框尺寸的缩放比例缓存下来，重复切语言直接复用，不再反复二分
 const blockFit = new WeakMap();
+// 该元素在三种语言下的文案（与 applyText 同源），量出最宽的一条
+function widestVariantHtml(el) {
+  const key = el.getAttribute && el.getAttribute('data-i18n');
+  let list = [];
+  if (key) {
+    [ZH, TW, EN].forEach(function (d) {
+      const v = d && d[key];
+      if (typeof v === 'string' && v) list.push(v);
+    });
+  }
+  if (!list.length) return el.innerHTML;
+  const cs = getComputedStyle(el);
+  const fs0 = parseFloat(cs.fontSize) || 12;
+  let best = list[0], bestW = -1;
+  list.forEach(function (html) {
+    // <br> 是换行，按最长的一行量，不要把两行宽度相加
+    const lines = html.split(/<br\s*\/?>/i).map(function (seg) {
+      return seg.replace(/<[^>]*>/g, '');
+    });
+    const w = Math.max.apply(null, lines.map(function (ln) {
+      return inkWidth(ln, cs.fontFamily, cs.fontWeight, fs0, 0);
+    }));
+    if (w > bestW) { bestW = w; best = html; }
+  });
+  return best;
+}
+
 function shrinkGroup(box, textEls) {
   if (!box || !textEls.length) return;
   textEls.forEach(function (el) { el.style.fontSize = ''; });
@@ -1470,18 +1594,42 @@ function shrinkGroup(box, textEls) {
   const apply = function (s) {
     textEls.forEach(function (el, i) { el.style.fontSize = (bases[i] * s).toFixed(2) + 'px'; });
   };
-  const key = currentLang + '|' + box.clientWidth + 'x' + box.clientHeight + '|' + bases.join(',');
+  // key 不带语言：同一个宽度下，三种语言共用同一档字号
+  // 尺寸也统一取外框 rect：锁定前 style.height 为空、锁定后有值，用两套口径会算出两个 key，
+  // 让首屏和重排（含旋转）互相清缓存、字号抖一档
+  const r0 = box.getBoundingClientRect();
+  const key = Math.round(r0.width) + 'x' + Math.round(r0.height) + '|' + bases.join(',');
+  // 量尺期间盒子的高度会随文案变长而变（flex 撑大），固定住开始前的参考尺寸
+  const refH = parseFloat(box.style.height) || r0.height;
+  const refW = parseFloat(box.style.width) || r0.width;
+
+  const origHtml = textEls.map(function (el) { return el.innerHTML; });
+  const worst = textEls.map(widestVariantHtml);
+  // 拿三种语言里最宽的文案去试：能放下，切到任何语言都不会溢出，字号也就不会跳
+  const fits = function (s) {
+    apply(s);
+    textEls.forEach(function (el, i) { el.innerHTML = worst[i]; });
+    const over = overflows(box, refH, refW);
+    textEls.forEach(function (el, i) { el.innerHTML = origHtml[i]; });
+    return !over;
+  };
+
   const hit = blockFit.get(box);
-  if (hit && hit.key === key) { apply(hit.scale); return; }
-  apply(1);
-  if (!overflows(box)) { blockFit.set(box, { key: key, scale: 1 }); return; }
-  let lo = 0.45, hi = 1;
+  if (hit && hit.key === key) {
+    apply(hit.scale);
+    if (!overflows(box, refH, refW)) return;          // 缓存仍成立
+  }
+
+  if (fits(1)) { apply(1); blockFit.set(box, { key: key, scale: 1 }); return; }
+  let lo = 0.38, hi = 1;
   for (let i = 0; i < 7; i++) {
     const mid = (lo + hi) / 2;
-    apply(mid);
-    if (overflows(box)) hi = mid; else lo = mid;
+    if (fits(mid)) lo = mid; else hi = mid;
   }
   apply(lo);
+  // 兜底：按真实渲染再验一次。浏览器放大字体 / 字体替换让实测偏小时，这里继续收
+  let guard = 0;
+  while (overflows(box, refH, refW) && guard < 5) { lo *= 0.94; apply(lo); guard++; }
   blockFit.set(box, { key: key, scale: lo });
 }
 

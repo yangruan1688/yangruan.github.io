@@ -42,6 +42,17 @@
     --slogan-font: 17px;
     --name-font: 31px;
     --lang-font: 11px;
+
+    /* 视口高度单位：脚本按首次视口写成 px，地址栏收起 / 软键盘顶起都不再改字号 */
+    --vhu: 1vh;
+  }
+
+  /* 关掉手机自带浏览器的「字体自动放大」：它开着时会按页面内容自己乘一个倍数，
+     一切语言、倍数就跟着变，看着就是字号忽大忽小（华为自带浏览器最典型） */
+  html {
+    -webkit-text-size-adjust: 100% !important;
+    -moz-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -217,10 +228,10 @@
     margin-bottom: 8px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
   }
-  .card-icon { font-size: clamp(20px, 3vh, 32px); filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1)); }
+  .card-icon { font-size: clamp(20px, calc(3 * var(--vhu)), 32px); filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1)); }
   
   .card-label { 
-    font-size: clamp(14px, 1.5vh, 18px); 
+    font-size: clamp(14px, calc(1.5 * var(--vhu)), 18px); 
     font-weight: 900; 
     letter-spacing: 2px; 
     color: #2a1505; 
@@ -229,7 +240,7 @@
   }
   
   .card-desc { 
-    font-size: clamp(10px, 1.1vh, 12px); 
+    font-size: clamp(10px, calc(1.1 * var(--vhu)), 12px); 
     color: #4a2510; 
     line-height: 1.4; 
     opacity: 1; 
@@ -257,7 +268,7 @@
     padding: 1.2vh 2vw; background: linear-gradient(90deg, rgba(120,60,30,0.08), rgba(200,168,112,0.1));
     border-bottom: 1px solid rgba(200,168,112,0.3); flex-shrink: 0;
   }
-  .popup-header h3 { font-size: clamp(15px, 1.8vh, 20px); color: var(--primary-brown); letter-spacing: 2px; }
+  .popup-header h3 { font-size: clamp(15px, calc(1.8 * var(--vhu)), 20px); color: var(--primary-brown); letter-spacing: 2px; }
   .popup-close {
     width: 32px; height: 32px; border: 1px solid rgba(120,60,30,0.2); background: rgba(255,255,255,0.5);
     border-radius: 50%; cursor: pointer; font-size: 16px; color: #6b3a1f;
@@ -1060,14 +1071,34 @@ function numVar(name, fallback) {
 function setPxVar(name, val) { rootEl.style.setProperty(name, val.toFixed(1) + 'px'); }
 function isCJK(text) { return /[\u2E80-\u9FFF\uF900-\uFAFF]/.test(text || ''); }
 
-// 隐藏量尺量文字净宽；字距按 em 计，宽度与字号严格等比，缩放不会失真
+// 量文字净宽：优先用 canvas。手机自带浏览器（华为/小米等）会给页面文字做「自动放大」，
+// 用 DOM 量尺量出来的宽度会被一起放大，算出来的字号就跟着来回漂；
+// canvas 量宽不受这层放大影响，量出来的比例才是确定的。
+let inkCtx = null;
 function inkWidth(text, family, weight, fontSize, lsEm) {
+  text = (text || '').trim();
+  if (!text) return 0;
+  const chars = Array.from(text).length;
+  const ls = (lsEm || 0) * fontSize;
+  try {
+    if (!inkCtx) {
+      const cv = document.createElement('canvas');
+      cv.width = 1; cv.height = 1;
+      inkCtx = cv.getContext('2d');
+    }
+    if (inkCtx) {
+      inkCtx.font = weight + ' ' + fontSize + 'px ' + family;
+      const w = inkCtx.measureText(text).width;
+      if (w > 0) return w + chars * ls;
+    }
+  } catch (e) {}
+  // canvas 不可用时退回 DOM 量尺
   const m = document.createElement('span');
   m.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;';
   m.style.fontFamily = family;
   m.style.fontWeight = weight;
   m.style.fontSize = fontSize + 'px';
-  m.style.letterSpacing = lsEm + 'em';
+  m.style.letterSpacing = (lsEm || 0) + 'em';
   m.textContent = text;
   document.body.appendChild(m);
   const w = m.getBoundingClientRect().width;
@@ -1075,10 +1106,24 @@ function inkWidth(text, family, weight, fontSize, lsEm) {
   return w;
 }
 
+// 视口基准只跟宽度走。手机浏览器收起地址栏、弹出软键盘只会改高度，
+// 若跟着重算，就会「重排 → 高度变 → 再重排」来回抖，字号自然忽大忽小。
+let vpW = 0, vpH = 0;
+function syncViewport() {
+  const w = window.innerWidth || document.documentElement.clientWidth || 0;
+  const h = window.innerHeight || document.documentElement.clientHeight || 0;
+  if (w !== vpW) { vpW = w; vpH = h; }      // 横竖屏 / 改窗口宽度：重新取基准
+  else if (!vpH) { vpH = h; }
+  return vpW;
+}
+
 // 只分配几何尺寸，与语言无关：切换语言时这些值保持不变
 function measureBase() {
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
+  syncViewport();
+  const vw = vpW;
+  const vh = vpH;
+  // 写 3 位小数，避免四舍五入把 1.5vh 之类的字号带偏 0.06px
+  rootEl.style.setProperty('--vhu', (vh / 100).toFixed(3) + 'px');   // vh 字号全部改用它，地址栏伸缩不再带动字号
   // 顶部信息区高度只与视口高度相关，跨越断点时不跳变
   let H = Math.round(Math.max(54, Math.min(76, vh * 0.068)));
   let WS, WN;
@@ -1100,6 +1145,10 @@ function measureBase() {
   applyFit();
 }
 
+// 自适应结果缓存：同一语言 + 同一外框尺寸只量一次。
+// 之前每切一次语言都重新量一遍，浏览器只要有一点度量差，就会越切越偏、忽大忽小。
+const fitCache = {};
+
 // 公司名：文字刚好占满整条宽（与语言选项等长）；字距优先，超出才缩字号
 function fitName() {
   const el = document.getElementById('companyName');
@@ -1110,17 +1159,28 @@ function fitName() {
   const text = (span.textContent || '').trim();
   if (!text) return;
   const family = getComputedStyle(el).fontFamily;
-  const chars = Array.from(text).length;
-  const target = boxW - 2;                    // 文字净宽目标：与胶囊内沿对齐
-
   span.style.letterSpacing = '0px';
   span.style.marginRight = '0px';
+
+  const key = 'name|' + currentLang + '|' + boxW + 'x' + boxH + '|' + family + '|' + text;
+  const hit = fitCache[key];
+  if (hit) {
+    el.style.justifyContent = hit.justify;
+    span.style.fontSize = hit.fs;
+    span.style.letterSpacing = hit.ls;
+    span.style.marginRight = hit.mr;
+    return;
+  }
+
+  const chars = Array.from(text).length;
+  const target = boxW - 2;                    // 文字净宽目标：与胶囊内沿对齐
   let fs = boxH / 1.1;                        // 固定高度内允许的最大字号
   const natural0 = inkWidth(text, family, 'bold', fs, 0);
   if (natural0 > target) fs = fs * target / natural0;   // 先保证不超宽
 
   const minFs = 9;                            // 再小不可读，改为从头裁切
   if (fs < minFs) {
+    fitCache[key] = { fs: minFs.toFixed(2) + 'px', ls: '0px', mr: '0px', justify: 'flex-start' };
     span.style.fontSize = minFs.toFixed(2) + 'px';
     el.style.justifyContent = 'flex-start';   // 放不下时保住品牌名前半段
     return;
@@ -1134,6 +1194,7 @@ function fitName() {
   ls = Math.max(0, Math.min(ls, fs * 0.6));   // 字距上限 0.6em，避免过散
   span.style.letterSpacing = ls.toFixed(2) + 'px';
   span.style.marginRight = (-ls).toFixed(2) + 'px';
+  fitCache[key] = { fs: fs.toFixed(2) + 'px', ls: ls.toFixed(2) + 'px', mr: (-ls).toFixed(2) + 'px', justify: '' };
 }
 
 // Slogan：宽度固定、高度固定，字号按最宽一行自适应；两行右端尽量齐平
@@ -1149,6 +1210,15 @@ function fitSlogan() {
   el.style.letterSpacing = lsEm + 'em';
   spans.forEach(function (sp) { sp.style.letterSpacing = '0'; });
 
+  const key = 'slogan|' + currentLang + '|' + boxW + 'x' + boxH + '|' + family + '|' +
+    spans.map(function (sp) { return (sp.textContent || '').trim(); }).join('|');
+  const hit = fitCache[key];
+  if (hit) {
+    el.style.fontSize = hit.fs;
+    spans.forEach(function (sp, i) { sp.style.letterSpacing = (+hit.ls[i] || 0).toFixed(2) + 'px'; });
+    return;
+  }
+
   // 两行 + 行距（1.25×2 + 0.18）在固定高度内的字号上限
   let fs = Math.min(18, boxH / 2.68);
   const widths = spans.map(function (sp) {
@@ -1156,7 +1226,8 @@ function fitSlogan() {
   });
   const widest = Math.max.apply(null, widths);
   if (widest > boxW - 2) fs = fs * (boxW - 2) / widest;     // 超宽按比例缩字号
-  el.style.fontSize = Math.max(8, fs).toFixed(2) + 'px';
+  fs = Math.max(8, fs);
+  el.style.fontSize = fs.toFixed(2) + 'px';
 
   // 精确复核后，用字距把两行补到同一宽度（上限 0.16em，避免字间距过散）
   const finW = spans.map(function (sp) {
@@ -1164,12 +1235,15 @@ function fitSlogan() {
   });
   const target = Math.min(boxW - 2, Math.max.apply(null, finW));
   const baseLs = fs * lsEm;
+  const lsOut = [];
   spans.forEach(function (sp, i) {
     const chars = Array.from((sp.textContent || '').trim()).length;
     const extra = chars > 1 ? (target - finW[i]) / (chars - 1) : 0;
     const ls = Math.max(0, Math.min(baseLs + extra, fs * 0.16));
+    lsOut.push(ls);
     sp.style.letterSpacing = ls.toFixed(2) + 'px';
   });
+  fitCache[key] = { fs: fs.toFixed(2) + 'px', ls: lsOut };
 }
 
 // 语言选项：按固定宽度与三个按钮复核，字号自适应，任何语言下都不溢出
@@ -1178,9 +1252,14 @@ function fitLangFont() {
   if (!sw) return;
   const boxW = numVar('--name-w', 170);
   const boxH = numVar('--lang-h', 24);
-  const cell = (boxW - 2 - 8) / 3;           // 去掉边框与左右内边距后的单格宽度
-  const family = getComputedStyle(sw).fontFamily;
   const btns = Array.from(sw.querySelectorAll('button'));
+  const family = getComputedStyle(sw).fontFamily;
+  const key = 'lang|' + currentLang + '|' + boxW + 'x' + boxH + '|' + family + '|' +
+    btns.map(function (b) { return (b.textContent || '').trim(); }).join('|');
+  const hit = fitCache[key];
+  if (hit) { setPxVar('--lang-font', hit.fs); return; }
+
+  const cell = (boxW - 2 - 8) / 3;           // 去掉边框与左右内边距后的单格宽度
   let fs = Math.min(12, boxH * 0.46);
   let ratio = 1;
   btns.forEach(function (b) {
@@ -1188,13 +1267,22 @@ function fitLangFont() {
     if (w > 0) ratio = Math.min(ratio, cell / w);
   });
   fs = Math.max(8, fs * Math.min(1, ratio));
+  fitCache[key] = { fs: fs };
   setPxVar('--lang-font', fs);
 }
 
+// 测量本身会触发布局，重入时直接返回，避免「算一次缩一点」的累积漂移
+let fitting = false;
 function applyFit() {
-  fitName();
-  fitSlogan();
-  fitLangFont();
+  if (fitting) return;
+  fitting = true;
+  try {
+    fitName();
+    fitSlogan();
+    fitLangFont();
+  } finally {
+    fitting = false;
+  }
 }
 
 // 只换文案，不碰版面：供切换语言与「量基准尺寸」复用
@@ -1281,7 +1369,25 @@ function resetFitFonts() {
     .forEach(function (el) { el.style.fontSize = ''; });
 }
 
+let locking = false;
+let lockedW = -1;
 function lockLayout() {
+  // 测量过程中的布局变化会再次触发 resize → 重排，层层嵌套就会越锁越小，这里单次执行
+  if (locking) return;
+  // 外框尺寸只跟视口宽度走：同一宽度下（init / fonts.ready / load）只锁一次，
+  // 免得手机浏览器在字体加载完成时又跳一次字号
+  const w = window.innerWidth || document.documentElement.clientWidth || 0;
+  if (w === lockedW) return;
+  locking = true;
+  try {
+    lockLayoutOnce();
+    lockedW = w;
+  } finally {
+    locking = false;
+  }
+}
+
+function lockLayoutOnce() {
   const prev = currentLang;
   clearLocks();                 // 先回到自然尺寸
   resetFitFonts();
@@ -1314,6 +1420,8 @@ function overflows(box) {
 }
 
 // 二分收字号：文本在固定外框内放不下时等比缩小，直到不溢出（下限 45%）
+// 同一语言 + 同一外框尺寸的缩放比例缓存下来，重复切语言直接复用，不再反复二分
+const blockFit = new WeakMap();
 function shrinkGroup(box, textEls) {
   if (!box || !textEls.length) return;
   textEls.forEach(function (el) { el.style.fontSize = ''; });
@@ -1321,8 +1429,11 @@ function shrinkGroup(box, textEls) {
   const apply = function (s) {
     textEls.forEach(function (el, i) { el.style.fontSize = (bases[i] * s).toFixed(2) + 'px'; });
   };
+  const key = currentLang + '|' + box.clientWidth + 'x' + box.clientHeight + '|' + bases.join(',');
+  const hit = blockFit.get(box);
+  if (hit && hit.key === key) { apply(hit.scale); return; }
   apply(1);
-  if (!overflows(box)) return;
+  if (!overflows(box)) { blockFit.set(box, { key: key, scale: 1 }); return; }
   let lo = 0.45, hi = 1;
   for (let i = 0; i < 7; i++) {
     const mid = (lo + hi) / 2;
@@ -1330,6 +1441,7 @@ function shrinkGroup(box, textEls) {
     if (overflows(box)) hi = mid; else lo = mid;
   }
   apply(lo);
+  blockFit.set(box, { key: key, scale: lo });
 }
 
 function fitBlocks() {
@@ -1413,10 +1525,22 @@ lockLayout();           // 以中文为基准锁死各区块外框，其余语�
 enhanceCards();
 document.fonts && document.fonts.ready ? document.fonts.ready.then(lockLayout) : null;
 window.addEventListener('load', function () { measureBase(); lockLayout(); });
+
+// 只在宽度真正变化时重排。手机浏览器收起地址栏、软键盘顶起页面都只改高度，
+// 跟着重排会形成「排版 → 高度变 → 再排版」的循环，字体大小就一直跳。
 let resizeTimer = null;
 window.addEventListener('resize', function () {
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(function () { measureBase(); lockLayout(); }, 120);
+  resizeTimer = setTimeout(function () {
+    const w = window.innerWidth || document.documentElement.clientWidth || 0;
+    if (w === vpW) return;
+    measureBase();
+    lockLayout();
+  }, 160);
+});
+window.addEventListener('orientationchange', function () {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(function () { measureBase(); lockLayout(); }, 300);
 });
 
 function colorNameAt(i) {

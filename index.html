@@ -1284,6 +1284,7 @@
   function renderLineArt(){
     if(!lineImage || lineBusy) return;
     lineBusy = true;
+    try{
 
     var maxDim = 2400;
     var iw = lineImage.naturalWidth || lineImage.width;
@@ -1362,7 +1363,11 @@
     ctx.putImageData(out, 0, 0);
 
     saveLineBtn.disabled = false;
-    lineBusy = false;
+    }catch(err){
+      alert('图片处理失败，请换一张图片试试');
+    }finally{
+      lineBusy = false;
+    }
   }
 
   function loadLineFile(file){
@@ -1419,7 +1424,7 @@
 
   saveLineBtn.addEventListener('click', function(){
     if(!lineImage) return;
-    exportCanvas(lineCanvas, '扬软线稿-' + Date.now() + '.png', '扬软线稿');
+    exportCanvas(lineCanvas, '扬软线稿-' + Date.now() + '.png');
   });
 
   /* =========================================================
@@ -2199,7 +2204,7 @@
 
   dlPosterBtn.addEventListener('click', function(){
     if(!poster.ready) return;
-    exportCanvas(posterCanvas, '文创海报-' + poster.style + '-' + posterCanvas.width + 'x' + posterCanvas.height + '.png', '文创海报 · ' + poster.style);
+    exportCanvas(posterCanvas, '文创海报-' + poster.style + '-' + posterCanvas.width + 'x' + posterCanvas.height + '.png');
   });
 
   /* =========================================================
@@ -2261,7 +2266,7 @@
      图片导出：统一用 Blob URL 导出（data: URL 在夸克 / 微信 / UC
      等内置浏览器里既不能下载也不能长按保存）。桌面直接下载，
      移动端弹出预览，由「保存图片」按钮在用户手势内触发下载，
-     并保留「打开图片」+ 长按保存作为兜底。
+     同时支持长按预览图直接保存到相册。
   ========================================================= */
   var saveModal = document.getElementById('saveModal');
   var saveImg = document.getElementById('saveImg');
@@ -2269,7 +2274,6 @@
   var saveAlbumBtn = document.getElementById('saveAlbum');
   var saveToast = document.getElementById('saveToast');
   var toastTimer = null;
-  var saveName = '';
   var saveBlobUrl = '';
   var saveFileName = '';
 
@@ -2279,10 +2283,14 @@
     return ('ontouchstart' in window) && Math.min(window.innerWidth, window.innerHeight) <= 820;
   }
 
+  // 延迟释放：下载/预览可能还在异步读取，立即 revoke 会中断保存
+  function releaseSaveUrl(url){
+    if(!url || !/^blob:/.test(url)) return;
+    setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 60000);
+  }
+
   function freeSaveUrl(){
-    if(saveBlobUrl && /^blob:/.test(saveBlobUrl)){
-      try{ URL.revokeObjectURL(saveBlobUrl); }catch(e){}
-    }
+    releaseSaveUrl(saveBlobUrl);
     saveBlobUrl = '';
   }
 
@@ -2296,6 +2304,19 @@
     setTimeout(function(){ if(a.parentNode) a.parentNode.removeChild(a); }, 0);
   }
 
+  // toBlob 失败时，用 base64 自建 Blob，保证仍是可用 blob: 地址
+  function dataUrlToBlobUrl(dataUrl){
+    try{
+      var parts = dataUrl.split(',');
+      var mime = (parts[0].match(/data:([^;]+)/) || [0, 'image/png'])[1];
+      var bin = atob(parts[1]);
+      var len = bin.length;
+      var buf = new Uint8Array(len);
+      for(var i=0;i<len;i++) buf[i] = bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([buf], {type:mime}));
+    }catch(e){ return ''; }
+  }
+
   function canvasToBlobUrl(canvas, cb){
     if(!canvas.toBlob){ cb(''); return; }
     try{
@@ -2306,11 +2327,14 @@
     }catch(e){ cb(''); }
   }
 
-  function exportCanvas(canvas, fileName, label){
+  function exportCanvas(canvas, fileName){
     if(!canvas) return;
     canvasToBlobUrl(canvas, function(url){
       if(!url){
-        try{ url = canvas.toDataURL('image/png'); }
+        try{
+          var dataUrl = canvas.toDataURL('image/png');
+          url = dataUrlToBlobUrl(dataUrl) || dataUrl;
+        }
         catch(err){ alert('图片生成失败，请重试'); return; }
       }
       if(!isTouchMobile()){
@@ -2321,7 +2345,6 @@
       freeSaveUrl();
       saveBlobUrl = url;
       saveFileName = fileName;
-      saveName = label || fileName;
       saveImg.classList.remove('loaded');
       saveImg.removeAttribute('src');
       saveCap.innerHTML = '<small>长按上方图片，选择“保存图片”也可存入相册</small>';

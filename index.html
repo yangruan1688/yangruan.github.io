@@ -32,11 +32,16 @@
     --brand-bg: #f0e6d2;
     --card-bg: rgba(255,252,245,0.95);
 
-    /* 中文基准尺寸，由脚本实测后覆盖 */
-    --name-w: 168px;
-    --name-h: 42px;
-    --slogan-w: 90px;
-    --slogan-h: 40px;
+    /* 顶部信息区：三种语言共用同一套宽高，由脚本按视口计算 */
+    --info-h: 64px;      /* 信息区总高：slogan 与「语言选项 + 公司名」都等于它 */
+    --info-gap: 5px;
+    --lang-h: 24px;
+    --name-h: 35px;
+    --name-w: 170px;
+    --slogan-w: 150px;
+    --slogan-font: 17px;
+    --name-font: 31px;
+    --lang-font: 11px;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -57,7 +62,7 @@
 
   /* ===== 顶部信息区 ===== */
   .top-bar {
-    height: 10vh; min-height: 76px;
+    height: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -70,24 +75,27 @@
     flex-shrink: 0;
   }
 
-  /* 语言切换：宽度与公司名完全一致 */
+  /* 语言选项 + 公司名：宽度固定，两者总高严格等于 slogan 高度 */
   .company-block {
     display: flex; flex-direction: column; align-items: stretch;
-    width: var(--name-w); flex-shrink: 0;
+    justify-content: space-between;
+    width: var(--name-w); height: var(--info-h);
+    gap: var(--info-gap);
+    flex-shrink: 0;
   }
   .lang-switch {
-    display: flex; width: 100%; height: 30px;
+    display: flex; width: 100%; height: var(--lang-h);
     border: 1px solid rgba(200,168,112,0.55);
-    border-radius: 15px; overflow: hidden;
+    border-radius: calc(var(--lang-h) / 2); overflow: hidden;
     background: rgba(255,255,255,0.04);
-    margin-bottom: 7px; flex-shrink: 0;
+    margin: 0; flex-shrink: 0;
   }
   .lang-switch button {
     flex: 1 1 0; min-width: 0; height: 100%;
     border: none; background: transparent; padding: 0;
     color: #bfae8e; font-family: inherit;
-    font-size: clamp(9px, 0.85vw, 11px);
-    letter-spacing: 0.5px; line-height: 1;
+    font-size: var(--lang-font);
+    letter-spacing: 0.02em; line-height: 1;
     cursor: pointer; white-space: nowrap;
     transition: background 0.2s, color 0.2s;
   }
@@ -100,50 +108,37 @@
   .company-name {
     width: var(--name-w);
     height: var(--name-h);
-    display: flex; align-items: center; justify-content: flex-end;
-    font-size: clamp(20px, 3.2vw, 36px);
+    display: flex; align-items: center; justify-content: center;
+    font-size: var(--name-font);
     font-weight: bold;
-    letter-spacing: 4px;
-    line-height: 1.15;
+    letter-spacing: 0;
+    line-height: 1.1;
     text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
     white-space: nowrap;
-    text-align: right;
+    text-align: center;
     overflow: hidden;
   }
+  /* 文字单独一层：字距由脚本算到刚好占满整条宽，视觉长度与语言选项一致 */
+  .company-name .name-ink {
+    display: block; white-space: nowrap; letter-spacing: 0;
+  }
 
+  /* slogan：宽度固定，高度与右侧整块一致，字号按内容自适应 */
   .slogan {
     width: var(--slogan-w);
-    height: var(--slogan-h);
-    display: flex; flex-direction: column; justify-content: space-between;
-    font-size: clamp(11px, 1.4vw, 16px);
-    letter-spacing: 1px;
+    height: var(--info-h);
+    display: flex; flex-direction: column; justify-content: center;
+    gap: 0.18em;
+    font-size: var(--slogan-font);
     opacity: 0.95;
     text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
-    line-height: 1.2;
+    line-height: 1.25;
     text-align: left;
     white-space: nowrap;
     overflow: hidden;
     flex-shrink: 0;
   }
   .slogan span { display: block; }
-
-  /* 隐藏的中文基准量尺 */
-  .probe {
-    position: absolute; left: 0; top: 0;
-    visibility: hidden; pointer-events: none;
-    white-space: nowrap;
-  }
-  .probe-name {
-    display: inline-block;
-    font-size: clamp(20px, 3.2vw, 36px);
-    font-weight: bold; letter-spacing: 4px; line-height: 1.15;
-  }
-  .probe-slogan {
-    display: block;
-    font-size: clamp(11px, 1.4vw, 16px);
-    letter-spacing: 1px; line-height: 1.2;
-  }
-  .probe-slogan span { display: block; }
 
   /* ===== 中部内容区 ===== */
   .main-content { flex: 1; display: flex; gap: 0; padding: 1vh 1.5vw; overflow: hidden; position: relative; }
@@ -369,8 +364,14 @@
     border-top: 1px solid #c9a96e;
     flex-shrink: 0;
   }
-  .info-left, .info-right { font-size: 12px; line-height: 1.6; color: #f5ecd7; letter-spacing: 1px; }
+  /* 两块文案的宽度由布局决定，与语言无关；文字超长只会缩字号，不会把区块撑大 */
+  .info-left, .info-right {
+    font-size: 12px; line-height: 1.6; color: #f5ecd7; letter-spacing: 1px;
+    flex: 0 1 46%; min-width: 0;
+    display: flex; flex-direction: column; justify-content: center;
+  }
   .info-title { font-weight: bold; font-size: 14px; color: #ffd700; margin-bottom: 2px; }
+  .info-right { text-align: right; align-items: flex-end; }   /* 右块靠右对齐，宽度变化不影响右边界 */
   
   .footer {
     height: auto; min-height: 30px; padding: 6px 2vw; display: flex; align-items: center; justify-content: center;
@@ -424,9 +425,6 @@
     .smart-area, .brand-area { width: 100% !important; height: auto; min-height: 0; overflow: visible; margin-bottom: 1.5vh; }
     .popup-overlay, .brand-popup { position: fixed; width: 100%; height: 100%; border-radius: 0; top: 0; left: 0; background: #fffdf7; }
     .info-bar { height: auto; }
-    /* 横屏手机同样加大语言切换的点击区域 */
-    .lang-switch { height: 28px; margin-bottom: 4px; border-radius: 14px; }
-    .lang-switch button { font-size: 10px; letter-spacing: 0; }
   }
 
   /* 移动端适配 */
@@ -438,21 +436,18 @@
     .smart-area .card { width: calc(50% - 0.6vw); min-height: 130px; }
     .brand-area .card { width: calc(33.333% - 0.5vw); min-height: 110px; }
     .info-bar { flex-direction: column; justify-content: center; text-align: center; gap: 0.5vh; height: auto; min-height: 8vh; padding: 1.5vh 4vw; }
+    .info-left, .info-right { width: 100%; flex: 0 0 auto; text-align: center; align-items: center; }
+    .footer { height: 40px; min-height: 0; }
     .popup-overlay, .brand-popup { position: fixed; width: 100%; height: 100%; border-radius: 0; top: 0; left: 0; background: #fffdf7; }
     /* 手机上原生文件控件「Choose File + No file chosen」放不下，独占一行，按钮通栏 */
     .file-group { flex: 1 1 100% !important; }
     .form-row > .btn-primary { flex: 1 1 100%; width: 100%; }
     
-    /* 移动端顶部调整 */
-    .top-bar { padding: 8px 3vw; height: auto; min-height: 78px; }
-    .company-name, .probe-name { font-size: 22px; letter-spacing: 3px; }
-    .slogan, .probe-slogan { font-size: 11px; letter-spacing: 1px; }
-    .lang-switch { height: 30px; margin-bottom: 4px; border-radius: 15px; }
-    .lang-switch button { font-size: 10px; letter-spacing: 0; }
+    /* 移动端顶部调整（宽度/高度/字号由脚本统一计算，这里只收窄左右留白） */
+    .top-bar { padding: 8px 3vw; }
   }
   @media (max-width: 480px) { 
     .brand-area .card { width: calc(50% - 0.5vw); } 
-    .slogan, .probe-slogan { font-size: 10px; }
   }
 </style>
 </head>
@@ -471,12 +466,8 @@
       <button type="button" data-lang="zh-TW" aria-pressed="false">繁體</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
-    <h1 class="company-name" id="companyName" data-i18n="company">智慧文创</h1>
+    <h1 class="company-name" id="companyName"><span class="name-ink" data-i18n="company">智慧文创</span></h1>
   </div>
-
-  <!-- 中文基准量尺（不可见，仅用于量取中文基准尺寸，文本由脚本注入） -->
-  <span class="probe probe-name" id="probeName" aria-hidden="true"></span>
-  <div class="probe probe-slogan" id="probeSlogan" aria-hidden="true"><span></span><span></span></div>
 </div>
 
 <!-- 中部内容区 -->
@@ -1028,52 +1019,6 @@ function t(key) {
   return v !== undefined ? v : key;
 }
 
-// ===== 中文字号量尺 / 多语言尺寸对齐 =====
-const rootEl = document.documentElement;
-const base = { nameW: 0, nameH: 0, sloganW: 0, sloganH: 0 };
-
-// 中文基准宽度 × 语言系数：英文按 1.6 / 1.45 放宽，避免字号被压到 10px
-// 注意：--name-w 是「公司名允许的最大宽度」，最终实际宽度由 fitName 按字墨宽度收口，
-// 保证语言选项与公司名两端严格对齐
-let nameMaxW = 0;
-function applyWidths() {
-  const kName = currentLang === 'en' ? 1.6 : 1;
-  const kSlogan = currentLang === 'en' ? 1.6 : 1;
-  if (base.nameW) {
-    nameMaxW = base.nameW * kName;
-    rootEl.style.setProperty('--name-w', nameMaxW.toFixed(1) + 'px');
-  }
-  if (base.sloganW) rootEl.style.setProperty('--slogan-w', (base.sloganW * kSlogan).toFixed(1) + 'px');
-}
-
-function measureBase() {
-  const pn = document.getElementById('probeName');
-  const ps = document.getElementById('probeSlogan');
-  if (!pn || !ps) return;
-  // 量尺文本不在源码里写死中文，改由中文包注入，避免页面上出现隐藏中文文本
-  if (!pn.textContent && ZH.company) pn.textContent = ZH.company;
-  if (ps.children.length === 2 && !ps.children[0].textContent) {
-    ps.children[0].textContent = ZH.slogan1 || '';
-    ps.children[1].textContent = ZH.slogan2 || '';
-  }
-  const rn = pn.getBoundingClientRect();
-  base.nameW = rn.width;
-  base.nameH = rn.height;
-  let w = 0;
-  for (const sp of ps.children) {
-    w = Math.max(w, sp.getBoundingClientRect().width);
-  }
-  base.sloganW = w;
-  base.sloganH = ps.getBoundingClientRect().height;
-  rootEl.style.setProperty('--name-h', base.nameH.toFixed(1) + 'px');
-  rootEl.style.setProperty('--slogan-h', base.sloganH.toFixed(1) + 'px');
-  applyWidths();
-}
-
-function readTarget(name) {
-  return parseFloat(getComputedStyle(rootEl).getPropertyValue(name)) || 0;
-}
-
 // ===== 页内提示条（不阻塞、不打断操作，替代 alert）=====
 let toastTimer = null;
 function showToast(msg) {
@@ -1103,134 +1048,161 @@ function isMobileDevice() {
 function sketchCanvasLimit() { return isMobileDevice() ? 1100 : 1600; }
 function posterCanvasLimit() { return isMobileDevice() ? 1400 : 2000; }
 
-// 语言切换条自身需要的最小宽度（三个按钮文字 + 内边距），取整
-function switchNeedWidth() {
-  const sw = document.querySelector('.lang-switch');
-  if (!sw) return 0;
-  const cs = getComputedStyle(sw);
-  let need = (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0) + 8;
-  sw.querySelectorAll('button').forEach(function (b) {
-    const bs = getComputedStyle(b);
-    const m = document.createElement('span');
-    m.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;';
-    m.style.fontFamily = bs.fontFamily;
-    m.style.fontWeight = bs.fontWeight;
-    m.style.fontSize = bs.fontSize;
-    m.style.letterSpacing = bs.letterSpacing;
-    m.textContent = b.textContent;
-    document.body.appendChild(m);
-    need += m.getBoundingClientRect().width + 14;  // 每个按钮左右各留 7px
-    document.body.removeChild(m);
-  });
-  return Math.ceil(need);
+// ===== 顶部信息区：三种语言共用同一套宽高，字号按内容自适应 =====
+// Slogan 宽度、公司名宽度（=语言选项宽度）、信息区总高都与语言无关，
+// 切换语言只重算字号，保证三种语言下三块的长宽完全一致。
+const rootEl = document.documentElement;
+
+function numVar(name, fallback) {
+  const v = parseFloat(getComputedStyle(rootEl).getPropertyValue(name));
+  return isNaN(v) || !v ? fallback : v;
+}
+function setPxVar(name, val) { rootEl.style.setProperty(name, val.toFixed(1) + 'px'); }
+function isCJK(text) { return /[\u2E80-\u9FFF\uF900-\uFAFF]/.test(text || ''); }
+
+// 隐藏量尺量文字净宽；字距按 em 计，宽度与字号严格等比，缩放不会失真
+function inkWidth(text, family, weight, fontSize, lsEm) {
+  const m = document.createElement('span');
+  m.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;';
+  m.style.fontFamily = family;
+  m.style.fontWeight = weight;
+  m.style.fontSize = fontSize + 'px';
+  m.style.letterSpacing = lsEm + 'em';
+  m.textContent = text;
+  document.body.appendChild(m);
+  const w = m.getBoundingClientRect().width;
+  document.body.removeChild(m);
+  return w;
 }
 
-// 公司名：最大宽度锁死为中文版 × 语言系数，英文按比例缩放字号，保证占位完全一致
-// 最终再把语言选项宽度收到公司名的实际字墨宽度，避免英文短名时胶囊比名字长出一截
+// 只分配几何尺寸，与语言无关：切换语言时这些值保持不变
+function measureBase() {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  // 顶部信息区高度只与视口高度相关，跨越断点时不跳变
+  let H = Math.round(Math.max(54, Math.min(76, vh * 0.068)));
+  let WS, WN;
+  if (vw <= 480) { WS = 104; WN = 116; }
+  else if (vw <= 768) { WS = 120; WN = 132; }
+  else {
+    WS = Math.round(Math.max(120, Math.min(158, vw * 0.106)));
+    WN = Math.round(Math.max(132, Math.min(182, vw * 0.122)));
+  }
+  // 语言选项 + 间距 + 公司名 = H，与 slogan 高度严格相等
+  const gap = Math.max(3, Math.round(H * 0.075));
+  const langH = Math.round((H - gap) * 0.40);
+  setPxVar('--info-h', H);
+  setPxVar('--info-gap', gap);
+  setPxVar('--lang-h', langH);
+  setPxVar('--name-h', H - gap - langH);
+  setPxVar('--slogan-w', WS);
+  setPxVar('--name-w', WN);
+  applyFit();
+}
+
+// 公司名：文字刚好占满整条宽（与语言选项等长）；字距优先，超出才缩字号
 function fitName() {
   const el = document.getElementById('companyName');
   if (!el) return;
-  const targetW = nameMaxW || readTarget('--name-w');
-  if (!targetW) return;
-  const baseLS = currentLang === 'en' ? 0.8 : 4;
-  el.style.fontSize = '';
-  el.style.letterSpacing = baseLS + 'px';
-  const cs = getComputedStyle(el);
-  const fs = parseFloat(cs.fontSize);
-  const ls = parseFloat(cs.letterSpacing) || 0;
+  const span = el.querySelector('.name-ink') || el;
+  const boxH = numVar('--name-h', 35);
+  const boxW = numVar('--name-w', 170);
+  const text = (span.textContent || '').trim();
+  if (!text) return;
+  const family = getComputedStyle(el).fontFamily;
+  const chars = Array.from(text).length;
+  const target = boxW - 2;                    // 文字净宽目标：与胶囊内沿对齐
 
-  // 用隐藏量尺测文字自然宽度，避免 flex 拉伸干扰
-  const probe = document.createElement('span');
-  probe.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;';
-  probe.style.fontFamily = cs.fontFamily;
-  probe.style.fontWeight = cs.fontWeight;
-  probe.style.fontSize = fs + 'px';
-  probe.style.letterSpacing = ls + 'px';
-  probe.textContent = el.textContent;
-  document.body.appendChild(probe);
-  const natural = probe.getBoundingClientRect().width;
-  document.body.removeChild(probe);
-  if (!natural) return;
-  if (natural > targetW + 0.5) {
-    const s = targetW / natural;
-    el.style.fontSize = (fs * s).toFixed(2) + 'px';
-    el.style.letterSpacing = (ls * s).toFixed(2) + 'px';
-  } else {
-    const chars = Array.from(el.textContent.trim()).length;
-    const extra = (targetW - natural) / Math.max(1, chars - 1);
-    el.style.letterSpacing = (ls + Math.max(0, Math.min(extra, 5))).toFixed(2) + 'px';
+  span.style.letterSpacing = '0px';
+  span.style.marginRight = '0px';
+  let fs = boxH / 1.1;                        // 固定高度内允许的最大字号
+  const natural0 = inkWidth(text, family, 'bold', fs, 0);
+  if (natural0 > target) fs = fs * target / natural0;   // 先保证不超宽
+
+  const minFs = 9;                            // 再小不可读，改为从头裁切
+  if (fs < minFs) {
+    span.style.fontSize = minFs.toFixed(2) + 'px';
+    el.style.justifyContent = 'flex-start';   // 放不下时保住品牌名前半段
+    return;
   }
-  el.style.width = targetW + 'px';
+  el.style.justifyContent = '';
+  span.style.fontSize = fs.toFixed(2) + 'px';
 
-  // 收口：按公司名实际字墨宽度回写 --name-w，语言选项（100% 宽）随之等长
-  // 下限取语言切换条的最小可读宽度，避免名字很短时把三个按钮挤在一起
-  const range = document.createRange();
-  range.selectNodeContents(el);
-  const inkW = range.getBoundingClientRect().width;
-  const needW = switchNeedWidth();
-  const finalW = Math.round(Math.max(Math.min(inkW > 0 ? inkW : targetW, targetW), needW) * 10) / 10;
-  el.style.width = finalW.toFixed(1) + 'px';
-  rootEl.style.setProperty('--name-w', finalW.toFixed(1) + 'px');
+  // 用字距把文字净宽补到目标值；行尾多出的一格字距用负边距抵消，保证真正居中
+  const nat = inkWidth(text, family, 'bold', fs, 0);
+  let ls = chars > 1 ? (target - nat) / (chars - 1) : 0;
+  ls = Math.max(0, Math.min(ls, fs * 0.6));   // 字距上限 0.6em，避免过散
+  span.style.letterSpacing = ls.toFixed(2) + 'px';
+  span.style.marginRight = (-ls).toFixed(2) + 'px';
 }
 
-// Slogan：宽高锁死为中文版，字号按最宽一行缩放
+// Slogan：宽度固定、高度固定，字号按最宽一行自适应；两行右端尽量齐平
 function fitSlogan() {
   const el = document.getElementById('slogan');
   if (!el) return;
-  const targetW = readTarget('--slogan-w');
-  if (!targetW) return;
+  const boxH = numVar('--info-h', 64);
+  const boxW = numVar('--slogan-w', 150);
   const spans = Array.from(el.children);
-  const baseLS = currentLang === 'en' ? 0.4 : 1;
+  if (!spans.length) return;
+  const family = getComputedStyle(el).fontFamily;
+  const lsEm = isCJK(spans[0].textContent) ? 0.06 : 0.01;
+  el.style.letterSpacing = lsEm + 'em';
+  spans.forEach(function (sp) { sp.style.letterSpacing = '0'; });
 
-  // 每轮先清掉行内字距，避免反复切换时累积放大
-  spans.forEach(function (sp) { sp.style.letterSpacing = ''; });
-  el.style.width = 'auto';
-  el.style.fontSize = '';
-  el.style.letterSpacing = baseLS + 'px';
-
-  const fs = parseFloat(getComputedStyle(el).fontSize);
-  const ls = parseFloat(getComputedStyle(el).letterSpacing) || 0;
-  const inkWidth = function (sp) {
-    const r = document.createRange();
-    r.selectNodeContents(sp);
-    return r.getBoundingClientRect().width;
-  };
-  const natural = Math.max.apply(null, spans.map(inkWidth));
-  if (!natural) return;
-  if (natural > targetW) {
-    const s = targetW / natural;
-    el.style.fontSize = (fs * s).toFixed(2) + 'px';
-    el.style.letterSpacing = (Math.max(ls * s, 0.2)).toFixed(2) + 'px';
-  }
-  el.style.width = targetW + 'px';
-
-  // 逐行按文字净宽补齐到同一长度，留 1px 安全余量
-  const curLS = parseFloat(getComputedStyle(el).letterSpacing) || 0;
-  spans.forEach(function (sp) {
-    const w = inkWidth(sp);
-    const chars = Array.from(sp.textContent.trim()).length;
-    if (!chars) return;
-    const extra = (targetW - 1 - w) / Math.max(1, chars - 1);
-    if (extra > 0.05) {
-      sp.style.letterSpacing = (curLS + Math.min(extra, 4)).toFixed(2) + 'px';
-    }
+  // 两行 + 行距（1.25×2 + 0.18）在固定高度内的字号上限
+  let fs = Math.min(18, boxH / 2.68);
+  const widths = spans.map(function (sp) {
+    return inkWidth((sp.textContent || '').trim(), family, '400', fs, lsEm);
   });
+  const widest = Math.max.apply(null, widths);
+  if (widest > boxW - 2) fs = fs * (boxW - 2) / widest;     // 超宽按比例缩字号
+  el.style.fontSize = Math.max(8, fs).toFixed(2) + 'px';
+
+  // 精确复核后，用字距把两行补到同一宽度（上限 0.16em，避免字间距过散）
+  const finW = spans.map(function (sp) {
+    return inkWidth((sp.textContent || '').trim(), family, '400', fs, lsEm);
+  });
+  const target = Math.min(boxW - 2, Math.max.apply(null, finW));
+  const baseLs = fs * lsEm;
+  spans.forEach(function (sp, i) {
+    const chars = Array.from((sp.textContent || '').trim()).length;
+    const extra = chars > 1 ? (target - finW[i]) / (chars - 1) : 0;
+    const ls = Math.max(0, Math.min(baseLs + extra, fs * 0.16));
+    sp.style.letterSpacing = ls.toFixed(2) + 'px';
+  });
+}
+
+// 语言选项：按固定宽度与三个按钮复核，字号自适应，任何语言下都不溢出
+function fitLangFont() {
+  const sw = document.querySelector('.lang-switch');
+  if (!sw) return;
+  const boxW = numVar('--name-w', 170);
+  const boxH = numVar('--lang-h', 24);
+  const cell = (boxW - 2 - 8) / 3;           // 去掉边框与左右内边距后的单格宽度
+  const family = getComputedStyle(sw).fontFamily;
+  const btns = Array.from(sw.querySelectorAll('button'));
+  let fs = Math.min(12, boxH * 0.46);
+  let ratio = 1;
+  btns.forEach(function (b) {
+    const w = inkWidth((b.textContent || '').trim(), family, 'bold', fs, 0.02);
+    if (w > 0) ratio = Math.min(ratio, cell / w);
+  });
+  fs = Math.max(8, fs * Math.min(1, ratio));
+  setPxVar('--lang-font', fs);
 }
 
 function applyFit() {
   fitName();
   fitSlogan();
+  fitLangFont();
 }
 
-function setLang(lang) {
+// 只换文案，不碰版面：供切换语言与「量基准尺寸」复用
+function applyText(lang) {
   if (!I18N[lang]) lang = 'zh-CN';
   currentLang = lang;
   document.documentElement.lang = (lang === 'en') ? 'en' : lang;
   document.title = t('pageTitle');
-  try { localStorage.setItem('siteLang', lang); } catch (e) {}
-
-  // 先按语言更新基准宽度，再按新宽度适配字号
-  applyWidths();
 
   document.querySelectorAll('[data-i18n]').forEach(function (el) {
     if (el.dataset.busy === '1') { el.innerHTML = t('generating'); return; }   // 生成中按钮保持「生成中…」并跟随语言
@@ -1278,13 +1250,109 @@ function setLang(lang) {
       ? '"Georgia", "Times New Roman", serif'
       : '"KaiTi", "STKaiti", "楷体", serif';
   }
+}
 
+function setLang(lang) {
+  if (!I18N[lang]) lang = 'zh-CN';
+  try { localStorage.setItem('siteLang', lang); } catch (e) {}
+  applyText(lang);
   applyFit();
   // 配色预览框文案只在拖动滑块时刷新，切换语言后要补一次
   if (typeof updateMix === 'function') updateMix();
   labelCards();
   refreshOpenDialogLabel();
   refreshImageErrors();
+  fitBlocks();   // 文案变了，按已锁定的区块尺寸重新收字号
+}
+
+// ===== 版面锁定：所有区块的外框尺寸以中文为基准固定，换语言只缩字号 =====
+const LOCK_TARGETS = ['.smart-area', '.brand-area', '.area-title', '.card', '.info-bar', '.footer'];
+
+function clearLocks() {
+  document.querySelectorAll('[data-lockh]').forEach(function (el) {
+    el.style.height = '';
+    el.removeAttribute('data-lockh');
+  });
+}
+
+// 量基准尺寸前先清掉上次收字号留下的内联字号，否则会越量越小
+function resetFitFonts() {
+  document.querySelectorAll('.card-label, .card-desc, .area-title, .footer, .info-title, .info-left > div, .info-right > div')
+    .forEach(function (el) { el.style.fontSize = ''; });
+}
+
+function lockLayout() {
+  const prev = currentLang;
+  clearLocks();                 // 先回到自然尺寸
+  resetFitFonts();
+  applyText('zh-CN');           // 以中文为基准量一遍
+  const items = [];
+  LOCK_TARGETS.forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      items.push([el, el.getBoundingClientRect().height]);
+    });
+  });
+  items.forEach(function (it) {
+    it[0].setAttribute('data-lockh', '1');
+    it[0].style.height = Math.round(it[1]) + 'px';   // 取整，避免亚像素累加让页面总高差 1px
+  });
+  applyText(prev);
+  applyFit();
+  fitBlocks();
+}
+
+function overflows(box) {
+  if (box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1) return true;
+  // flex 居中时文字可能越出内边距却不计入 scrollHeight，再用文字包围盒复核一次
+  const cs = getComputedStyle(box);
+  const innerH = box.clientHeight - parseFloat(cs.paddingTop || 0) - parseFloat(cs.paddingBottom || 0);
+  const r = document.createRange();
+  r.selectNodeContents(box);
+  const t = r.getBoundingClientRect();
+  if (!t.height) return false;
+  return t.height > innerH + 0.5 || t.width > box.clientWidth + 0.5;
+}
+
+// 二分收字号：文本在固定外框内放不下时等比缩小，直到不溢出（下限 45%）
+function shrinkGroup(box, textEls) {
+  if (!box || !textEls.length) return;
+  textEls.forEach(function (el) { el.style.fontSize = ''; });
+  const bases = textEls.map(function (el) { return parseFloat(getComputedStyle(el).fontSize) || 12; });
+  const apply = function (s) {
+    textEls.forEach(function (el, i) { el.style.fontSize = (bases[i] * s).toFixed(2) + 'px'; });
+  };
+  apply(1);
+  if (!overflows(box)) return;
+  let lo = 0.45, hi = 1;
+  for (let i = 0; i < 7; i++) {
+    const mid = (lo + hi) / 2;
+    apply(mid);
+    if (overflows(box)) hi = mid; else lo = mid;
+  }
+  apply(lo);
+}
+
+function fitBlocks() {
+  // 卡片：标题 + 描述
+  document.querySelectorAll('.card').forEach(function (c) {
+    const texts = [c.querySelector('.card-label'), c.querySelector('.card-desc')].filter(Boolean);
+    shrinkGroup(c, texts);
+  });
+  // 区块标题
+  document.querySelectorAll('.area-title').forEach(function (t) { shrinkGroup(t, [t]); });
+  // 信息栏：两条一起缩，保持两块字号一致
+  const bar = document.querySelector('.info-bar');
+  if (bar) {
+    const texts = [];
+    ['.info-left', '.info-right'].forEach(function (sel) {
+      const blk = bar.querySelector(sel);
+      if (blk) Array.from(blk.children).forEach(function (el) { texts.push(el); });
+    });
+    shrinkGroup(bar, texts);
+  }
+  // 页脚
+  const foot = document.querySelector('.footer');
+  if (foot) shrinkGroup(foot, [foot]);
 }
 
 // ===== 卡片可访问性：div 绑 onclick，补 role / tabindex / 键盘触发 / 读屏名称 =====
@@ -1341,13 +1409,14 @@ document.querySelectorAll('.lang-switch button').forEach(function (btn) {
 
 measureBase();
 setLang(currentLang);   // 脚本执行即切到默认语言，避免先闪出中文再切换
+lockLayout();           // 以中文为基准锁死各区块外框，其余语言只缩字号
 enhanceCards();
-document.fonts && document.fonts.ready ? document.fonts.ready.then(applyFit) : null;
-window.addEventListener('load', function () { measureBase(); setLang(currentLang); });
+document.fonts && document.fonts.ready ? document.fonts.ready.then(lockLayout) : null;
+window.addEventListener('load', function () { measureBase(); lockLayout(); });
 let resizeTimer = null;
 window.addEventListener('resize', function () {
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(function () { measureBase(); applyFit(); }, 120);
+  resizeTimer = setTimeout(function () { measureBase(); lockLayout(); }, 120);
 });
 
 function colorNameAt(i) {

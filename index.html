@@ -1639,7 +1639,7 @@
 
   saveLineBtn.addEventListener('click', function(){
     if(!lineImage) return;
-    exportCanvas(lineCanvas, '扬软线稿-' + Date.now() + '.png');
+    (isEn() ? exportCanvas(lineCanvas, 'YangRuan-line-art-' + Date.now() + '.png') : exportCanvas(lineCanvas, '扬软线稿-' + Date.now() + '.png'));
   });
 
   /* =========================================================
@@ -1660,6 +1660,14 @@
     pos:'居中', color:'智能识别', img:null, ready:false, idx:0,
     text:null, baseW:1800, baseH:2400
   };
+  var customPrefilled = false;
+  function fillCustomDefaults(){
+    mainInput.value = T('愿你三冬暖，愿你春不寒','May you be warm in winter, cool in summer');
+    subInput.value = T('所有期待，都如约而至','May all you wish arrive as promised');
+    customPrefilled = true;
+  }
+  mainInput.addEventListener('input', function(){ customPrefilled = false; });
+  subInput.addEventListener('input', function(){ customPrefilled = false; });
 
   var STYLES = {
     '春节': { bg:['#7d1719','#3a0a0c'], frame:'#e8c684', soft:'rgba(232,198,132,.22)', dark:true, deco:'lantern' },
@@ -2046,8 +2054,7 @@
       if(g === 'source'){
         customFields.hidden = (poster.source !== '自定义输入');
         if(poster.source === '自定义输入' && !mainInput.value){
-          mainInput.value = '愿你三冬暖，愿你春不寒';
-          subInput.value = '所有期待，都如约而至';
+          fillCustomDefaults();
         }
       }
       if(poster.ready) renderPoster();
@@ -2522,7 +2529,8 @@
 
   dlPosterBtn.addEventListener('click', function(){
     if(!poster.ready) return;
-    exportCanvas(posterCanvas, '文创海报-' + poster.style + '-' + posterCanvas.width + 'x' + posterCanvas.height + '.png');
+    var fnameStyle = isEn() ? (EN_VALUES[poster.style] || poster.style) : poster.style;
+  exportCanvas(posterCanvas, (isEn() ? 'YangRuan-poster-' : '文创海报-') + fnameStyle + '-' + posterCanvas.width + 'x' + posterCanvas.height + '.png');
   });
 
   /* =========================================================
@@ -2670,6 +2678,7 @@
       saveFileName = fileName;
       saveImg.classList.remove('loaded');
       saveImg.removeAttribute('src');
+      saveImg.alt = T('导出图片','Exported image');
       saveCap.innerHTML = '<small>' + T('长按上方图片，选择“保存图片”也可存入相册','Long-press the image above and choose “Save image”.') + '</small>';
       saveToast.hidden = true;
       saveModal.classList.add('open');
@@ -2818,11 +2827,11 @@
     '图片加载中…':'Loading image…',
     '微信 · 扫码添加':'WeChat · Scan to add',
     '长按或扫描二维码':'Long-press or scan the code',
-    '扬软智能 · 引领文化新风尚':'Yangruan Smart · A new cultural style',
+    '扬软智能 · 引领文化新风尚':'YangRuan Smart · A new cultural style',
     '融合传统非遗技艺与现代数字科技':'Heritage craft meets digital design',
     '品牌认证 · 匠心独运铸精品':'Certified brand · Crafted with heart',
     '已获得相关商标注册与文化产权保护':'Registered trademarks and cultural rights protected',
-    '© 2026 扬软 | 扬古韵今风，琢时光入软 | 版权所有':'© 2026 Yangruan · Crafted in time · All rights reserved',
+    '© 2026 扬软 | 扬古韵今风，琢时光入软 | 版权所有':'© 2026 YangRuan · Crafted in time · All rights reserved',
     '保存图片':'Save image',
     '已开始下载，若没反应请长按图片保存':'Download started. If nothing happens, long-press the image.',
     '长按上方图片，选择“保存图片”也可存入相册':'Long-press the image above and choose “Save image”.'
@@ -2906,10 +2915,11 @@
     applyTextIndex(en);
     refreshMixNames();
     computePalette();
+    if(customPrefilled) fillCustomDefaults();
     if(poster.ready) renderPoster();
     updatePlaceholders();
     refreshOverlayTexts();
-    document.title = en ? 'Yangruan · Smart Culture' : '扬州扬软 · 智慧文创';
+    document.title = en ? 'YangRuan · Smart Culture' : '扬州扬软 · 智慧文创';
     updateLangUI(en ? 'en' : 'zh');
   }
 

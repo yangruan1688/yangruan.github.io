@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>扬州扬软 · 智慧文创</title>
 <link rel="canonical" href="https://www.yangruan.com/" />
-<link rel="icon" href="logo.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="logo.png" sizes="180x180">
+<!-- 图标改为内联 SVG，避免 logo.png 缺失时出现 404 与空白页签图标 -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235a3015'/%3E%3Crect x='4' y='4' width='24' height='24' rx='4' fill='none' stroke='%23e3c98f' stroke-width='1.1'/%3E%3Ccircle cx='16' cy='16' r='6.2' fill='none' stroke='%23e3c98f' stroke-width='1.1'/%3E%3Cpath d='M16 9.4v13.2M9.4 16h13.2' stroke='%23e3c98f' stroke-width='.8' opacity='.55'/%3E%3C/svg%3E">
 <meta name="baidu-site-verification" content="codeva-DotF2W9orI" />
 <meta name="description" content="扬州扬软 · 扬州绒花、缠花、刺绣与印花，传统文化融合现代数字设计，东方美学融入日常穿搭。">
 <meta name="keywords" content="扬州扬软, 智慧文创, 绒颜, 扬州绒花, 扬州缠花, 刺绣, 印花, 传统文化, 东方美学">
@@ -51,6 +51,9 @@
     flex-direction:column;
     overflow:hidden;
     background:var(--ink);
+    /* 刘海屏 / 底部手势条避让，桌面端 env() 为 0，不影响原比例 */
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
   }
 
   /* ---------- 顶部信息区 10% ---------- */
@@ -103,6 +106,7 @@
     background:linear-gradient(180deg,transparent,var(--gold-soft),transparent);
   }
   .brandname .txt{
+    margin:0;                 /* h1 默认外边距会撑高顶栏 */
     font-size:clamp(19px,2.35vw,36px);
     font-weight:600;
     letter-spacing:.26em;
@@ -490,6 +494,7 @@
   .hint{font-size:10.5px;color:#a08a70;line-height:1.6;letter-spacing:.04em;}
 
   .canvas-box{
+    position:relative;
     display:flex;align-items:center;justify-content:center;
     min-height:0;min-width:0;
     background:
@@ -564,12 +569,14 @@
     letter-spacing:.04em;
     border-top:1px dashed rgba(200,164,92,.4);
     padding-top:6px;
-    max-height:3.6em;overflow:hidden;
+    /* 最多 3 行，整行截断，避免出现“半行被切”的破碎观感 */
+    max-height:53.55px;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;
+    overflow:hidden;
   }
   .scheme b{color:#5a3015;font-weight:600;}
 
   /* ---------- 品牌弹窗（嵌入品牌区） ---------- */
-  .asset-pre{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;}
   .brand-modal{
     position:absolute;inset:0;z-index:26;
     display:none;align-items:center;justify-content:center;
@@ -838,6 +845,64 @@
   .lang-dock[data-open="false"][data-side="left"] .hub-lang{transform:translateX(10px);}
   .lang-dock[data-open="false"][data-side="right"] .hub-lang.en{transform:translateX(-13px);}
   .lang-dock[data-open="false"][data-side="left"] .hub-lang.en{transform:translateX(13px);}
+  /* 提示期间悬浮球完全露出，文字回到正中 */
+  .lang-dock[data-hint="true"][data-side="right"] .hub-lang,
+  .lang-dock[data-hint="true"][data-side="left"] .hub-lang,
+  .lang-dock[data-hint="true"][data-side="right"] .hub-lang.en,
+  .lang-dock[data-hint="true"][data-side="left"] .hub-lang.en{transform:translateX(0);}
+
+  /* ---------- 首次进入的操作提示（跟随悬浮球移动） ---------- */
+  .lang-hint{
+    position:absolute;
+    top:50%;
+    padding:7px 11px;
+    border-radius:9px;
+    border:1px solid rgba(227,201,143,.55);
+    background:linear-gradient(160deg,rgba(62,35,18,.97),rgba(30,17,9,.97));
+    box-shadow:0 10px 24px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,236,200,.14);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    color:#f5e2bb;
+    font-size:12px;
+    line-height:1.35;
+    letter-spacing:.04em;
+    width:-webkit-max-content;width:max-content;
+    max-width:calc(100vw - 40px);
+    white-space:nowrap;
+    pointer-events:none;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .28s ease, transform .28s cubic-bezier(.22,.9,.28,1), visibility .28s;
+  }
+  .lang-dock[data-side="right"] .lang-hint{
+    right:calc(100% + 10px);
+    transform:translateY(-50%) translateX(8px);
+  }
+  .lang-dock[data-side="left"] .lang-hint{
+    left:calc(100% + 10px);
+    transform:translateY(-50%) translateX(-8px);
+  }
+  .lang-dock[data-hint="true"] .lang-hint{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(-50%) translateX(0);
+  }
+  .lang-hint::before{
+    content:"";
+    position:absolute;top:50%;
+    width:8px;height:8px;
+    background:#2a1710;
+    transform:translateY(-50%) rotate(45deg);
+  }
+  .lang-dock[data-side="right"] .lang-hint::before{
+    right:-4px;
+    border-top:1px solid rgba(227,201,143,.55);
+    border-right:1px solid rgba(227,201,143,.55);
+  }
+  .lang-dock[data-side="left"] .lang-hint::before{
+    left:-4px;
+    border-left:1px solid rgba(227,201,143,.55);
+    border-bottom:1px solid rgba(227,201,143,.55);
+  }
 
   .lang-panel{
     position:absolute;
@@ -924,6 +989,7 @@
     .lang-panel{width:142px;}
     .lang-title{font-size:9.5px;}
     .lang-opt{font-size:11.5px;}
+    .lang-hint{font-size:11px;padding:6px 10px;max-width:calc(100vw - 92px);white-space:normal;}
 
     .card{height:132px;min-height:132px;overflow:hidden;}
     .bcard{height:62px;min-height:62px;overflow:hidden;}
@@ -944,7 +1010,8 @@
     .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
     .chip{justify-content:center;padding:5px 6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;}
     .chip .cdot{width:7px;height:7px;}
-    .custom-fields input{font-size:11px;}
+    /* iOS 聚焦时字号小于 16px 会自动放大页面，这里统一放大到 16px */
+    .custom-fields input{font-size:16px;padding:5px 9px;}
 
     .promo-half h4,.promo-half p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
     .topbar{padding-left:16px;padding-right:16px;}
@@ -956,6 +1023,46 @@
   @media (max-width: 340px){
     .card-art{display:none;}
   }
+
+  /* ---------- 通用兜底：hidden 必须真正隐藏 ---------- */
+  [hidden]{display:none !important;}
+
+  /* ---------- 键盘可达性：统一焦点环 ---------- */
+  :where(button,input,[tabindex]):focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:2px;
+    border-radius:6px;
+  }
+
+  /* ---------- 画稿处理中的提示（不覆盖空状态文案，便于中英切换） ---------- */
+  .line-tip{
+    position:absolute;inset:0;z-index:2;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    background:rgba(255,253,248,.78);
+    -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+    border-radius:8px;
+    pointer-events:none;
+  }
+  .line-tip .spin{width:20px;height:20px;border-radius:50%;border:2px solid rgba(200,164,92,.3);border-top-color:#c8a45c;animation:spin .9s linear infinite;}
+  .line-tip .lt{font-size:11.5px;letter-spacing:.12em;color:#8a715a;}
+
+  /* ---------- 二维码缺图占位 ---------- */
+  .qr-empty{
+    position:absolute;inset:0;z-index:2;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    background:linear-gradient(160deg,#fffdf8,#faf1e0);
+    border-radius:6px;
+    text-align:center;padding:16px;
+  }
+  .qr-frame{
+    width:118px;height:118px;border-radius:8px;
+    border:1px dashed rgba(200,164,92,.75);
+    display:flex;align-items:center;justify-content:center;
+    color:#b9a179;
+  }
+  .qr-frame svg{width:58px;height:58px;opacity:.7;}
+  .qr-empty .qe-t{margin:0;font-size:13px;letter-spacing:.14em;color:#5a4030;}
+  .qr-empty .qe-s{margin:0;font-size:10.5px;letter-spacing:.06em;color:#a08a70;line-height:1.7;}
 </style>
 </head>
 <body>
@@ -966,7 +1073,7 @@
     <p class="slogan"><span>扬古韵今风</span><span>琢时光入软</span></p>
     <div class="brandname">
       <span class="bar" aria-hidden="true"></span>
-      <span class="txt">智慧文创</span>
+      <h1 class="txt">智慧文创</h1>
       <span class="bar" aria-hidden="true"></span>
     </div>
   </header>
@@ -980,16 +1087,16 @@
       <div class="cards">
         <button class="card" data-panel="color" type="button">
           <span class="card-index">01</span>
-          <h3 class="card-name">智能配色</h3>
+          <span class="card-name">智能配色</span>
           <div class="card-art art-color" aria-hidden="true">
             <span></span><span></span><span></span>
           </div>
-          <p class="card-desc">十色调节 · 比例调和</p>
+          <span class="card-desc">十色调节 · 比例调和</span>
         </button>
 
         <button class="card" data-panel="line" type="button">
           <span class="card-index">02</span>
-          <h3 class="card-name">智能画稿</h3>
+          <span class="card-name">智能画稿</span>
           <div class="card-art art-line" aria-hidden="true">
             <svg viewBox="0 0 120 120" fill="none">
               <circle cx="60" cy="60" r="42" stroke="#c8a45c" stroke-width="1" opacity=".55"/>
@@ -999,12 +1106,12 @@
               <path d="M78 22l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" stroke="#c8a45c" stroke-width="1.2"/>
             </svg>
           </div>
-          <p class="card-desc">上传图片 · 一键线稿</p>
+          <span class="card-desc">上传图片 · 一键线稿</span>
         </button>
 
         <button class="card" data-panel="poster" type="button">
           <span class="card-index">03</span>
-          <h3 class="card-name">智能海报</h3>
+          <span class="card-name">智能海报</span>
           <div class="card-art art-poster" aria-hidden="true">
             <svg viewBox="0 0 120 120" fill="none">
               <rect x="26" y="16" width="68" height="88" rx="2" stroke="#8a6a4a" stroke-width="1.5"/>
@@ -1014,7 +1121,7 @@
               <rect x="40" y="86" width="14" height="8" fill="#bf3a2b" opacity=".55"/>
             </svg>
           </div>
-          <p class="card-desc">五种风格 · 专属方案</p>
+          <span class="card-desc">五种风格 · 专属方案</span>
         </button>
       </div>
 
@@ -1059,8 +1166,8 @@
         <div class="panel-body">
           <div class="line-body">
             <div class="line-left">
-              <div class="drop" id="lineDrop">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#8a6a4a" stroke-width="1.4">
+              <div class="drop" id="lineDrop" role="button" tabindex="0" aria-label="上传图片，或拖入图片">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#8a6a4a" stroke-width="1.4" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="16" rx="2"/>
                   <circle cx="9" cy="10" r="2.2"/>
                   <path d="M4 18l5.5-6 4 4 3-3 3.5 5"/>
@@ -1073,13 +1180,16 @@
               </div>
               <div class="slider-group">
                 <div class="slider-top"><span>线条细节</span><b id="detailVal">50</b></div>
-                <input type="range" id="detailRange" min="0" max="100" value="50" style="--c:#5a3015">
+                <input type="range" id="detailRange" min="0" max="100" value="50" style="--c:#5a3015" aria-label="线条细节">
               </div>
               <button class="btn" id="saveLine" type="button" disabled>保存线稿</button>
               <p class="hint">算法先平滑去噪再提取轮廓，照片、纹样、手绘均可识别；线条过多可调低“线条细节”；导出 PNG 按原图比例、最长边 2400 像素。</p>
             </div>
             <div class="canvas-box" id="lineBox">
               <div class="blank-tip" id="lineBlank">上传一张图片<br>这里会生成黑白线稿</div>
+              <div class="line-tip" id="lineTip" hidden>
+                <span class="spin"></span><span class="lt">正在提取线稿…</span>
+              </div>
               <canvas id="lineCanvas" style="display:none"></canvas>
             </div>
           </div>
@@ -1129,8 +1239,8 @@
                   <button class="chip" data-value="自定义输入" type="button">自定义输入</button>
                 </div>
                 <div class="custom-fields" id="customFields" hidden>
-                  <input id="mainInput" type="text" maxlength="40" placeholder="主祝福语（诗词，如：但愿人长久）">
-                  <input id="subInput" type="text" maxlength="60" placeholder="副祝福语（现代语句，如：愿所想皆如愿）">
+                  <input id="mainInput" type="text" maxlength="40" autocomplete="off" aria-label="主祝福语" placeholder="主祝福语（诗词，如：但愿人长久）">
+                  <input id="subInput" type="text" maxlength="60" autocomplete="off" aria-label="副祝福语" placeholder="副祝福语（现代语句，如：愿所想皆如愿）">
                 </div>
               </div>
               <div class="opt">
@@ -1162,7 +1272,7 @@
             </div>
             <div class="poster-view">
               <div class="poster-canvas-box"><canvas id="posterCanvas" width="1800" height="2400"></canvas></div>
-              <div class="scheme" id="schemeText">选择风格与场景后点击“生成搭配方案”，<b>按预设的 10 组祝福语顺序取用</b>，自动落位于所选位置。</div>
+              <div class="scheme" id="schemeText" aria-live="polite">选择风格与场景后点击“生成搭配方案”，<b>按预设的 10 组祝福语顺序取用</b>，自动落位于所选位置。</div>
             </div>
           </div>
         </div>
@@ -1189,22 +1299,31 @@
           <span class="bname">公众号</span>
           <span class="bsub">扫码订阅</span>
         </button>
-        <button class="bcard" data-link="rongyan/index.html" type="button">
+        <button class="bcard" data-link="https://www.yangruan.com/rongyan/index.html" type="button">
           <span class="bname">更多</span>
           <span class="bsub">探索产品</span>
         </button>
       </div>
 
-      <!-- 预载二维码：保留 src 引用，便于发布打包 -->
-      <img class="asset-pre" src="img/wx.webp" alt="">
-      <img class="asset-pre" src="img/gzh.webp" alt="">
-
-      <div class="brand-modal" id="brandModal">
+      <!-- 二维码图片约定放在 img/wx.webp、img/gzh.webp；未放置时弹窗显示占位提示 -->
+      <div class="brand-modal" id="brandModal" role="dialog" aria-modal="true" aria-label="二维码">
         <div class="modal-card">
           <button class="modal-back" id="modalClose" type="button">‹ 返回</button>
           <div class="modal-img">
             <div class="img-loading" id="imgLoading"><span class="spin"></span><span class="ltxt">图片加载中…</span></div>
-            <img id="modalImg" alt="二维码">
+            <img id="modalImg" alt="二维码" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==">
+            <div class="qr-empty" id="qrEmpty" hidden>
+              <div class="qr-frame" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#c8a45c" stroke-width="1.4">
+                  <rect x="3" y="3" width="7" height="7" rx="1"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1"/>
+                  <path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 19h2v2h-2z"/>
+                </svg>
+              </div>
+              <p class="qe-t">二维码暂不可用</p>
+              <p class="qe-s">图片未加载成功，请稍后再试<br>或通过其他方式联系我们</p>
+            </div>
           </div>
           <p class="modal-cap" id="modalCap">微信 · 扫码添加<small>长按或扫描二维码</small></p>
         </div>
@@ -1231,10 +1350,10 @@
 </div>
 
 <!-- ===== 保存图片弹窗（移动端长按保存到相册） ===== -->
-<div class="save-modal" id="saveModal">
+<div class="save-modal" id="saveModal" role="dialog" aria-modal="true" aria-label="保存图片">
   <div class="save-card">
     <button class="modal-back" id="saveClose" type="button">‹ 返回</button>
-    <div class="save-img"><img id="saveImg" alt="导出图片"></div>
+    <div class="save-img"><img id="saveImg" alt="导出图片" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="></div>
     <div class="save-actions">
       <button class="btn" id="saveAlbum" type="button">保存图片</button>
     </div>
@@ -1243,11 +1362,12 @@
   </div>
 </div>
 
-<!-- ===== 语言悬浮球（可拖动 · 自动靠边半隐藏） ===== -->
-<div class="lang-dock" id="langDock" data-open="false" data-side="right">
+<!-- ===== 语言悬浮球（可拖动 · 自动靠边半隐藏 · 首次进入显示操作提示） ===== -->
+<div class="lang-dock" id="langDock" data-open="false" data-side="right" data-hint="false">
   <button class="lang-hub" id="langHub" type="button" aria-label="切换语言 / Change language" aria-expanded="false" aria-controls="langPanel">
     <span class="hub-lang" id="hubLang">中</span>
   </button>
+  <span class="lang-hint" id="langHint" aria-hidden="true">点击这里切换中英文</span>
   <div class="lang-panel" id="langPanel" role="menu" aria-label="语言切换 / Language">
     <span class="lang-title">语言 / Language</span>
     <button class="lang-opt on" data-lang="zh" type="button" role="menuitem" aria-checked="true">
@@ -1262,6 +1382,9 @@
 <script>
 (function(){
   "use strict";
+
+  /* 1×1 透明占位图：避免图片未赋值时出现空 src 的裂图请求 */
+  var BLANK_IMG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
 
   /* =========================================================
      面板切换
@@ -1286,8 +1409,11 @@
   });
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape'){
+      /* 必须同时撤掉 stage 上的 panel-open，否则移动端会留下空白区 */
       panels.forEach(function(p){ p.classList.remove('open'); });
+      document.querySelector('.stage').classList.remove('panel-open');
       closeModal();
+      closeSaveModal();
     }
   });
 
@@ -1376,7 +1502,8 @@
 
   function computePalette(){
     var sum = weights.reduce(function(a,b){ return a + b; }, 0);
-    if(sum <= 0){ sum = 1; weights = weights.map(function(){ return 1; }); }
+    var empty = sum <= 0;          /* 十色全部为 0：不再偷偷换成均值，改走中性灰 */
+    if(empty) sum = 1;
 
     var R=0,G=0,B=0;
     BASES.forEach(function(base, i){
@@ -1385,6 +1512,8 @@
       R += c.r * w; G += c.g * w; B += c.b * w;
     });
     R/=sum; G/=sum; B/=sum;
+    /* 十色全为 0 时用中性灰兜底：既不是黑块，也不至于让主色卡片失去参考价值 */
+    if(empty){ R = G = B = 128; }
 
     var hsl = rgbToHsl(R,G,B);
     var key = rgbToHex(R,G,B);
@@ -1402,9 +1531,11 @@
       seg.title = (isEn() ? base.en : base.name) + ' ' + Math.round(weights[i]/sum*100) + '%';
       ratioBar.appendChild(seg);
     });
-    ratioText.textContent = isEn()
-      ? active + ' colors · ' + Math.round(sum) + ' shares'
-      : active + ' 色参与 · 共 ' + Math.round(sum) + ' 份';
+    ratioText.textContent = empty
+      ? (isEn() ? 'No color · 0%' : '未参与混色 · 0%')
+      : (isEn()
+        ? active + ' colors · ' + Math.round(sum) + ' shares'
+        : active + ' 色参与 · 共 ' + Math.round(sum) + ' 份');
 
     // 调和色板：以占比最高的颜色为色相锚点（避免十色直接混合后整体发灰），
     // 再向其与混色主色的中间偏移，形成同一家族的十级明度阶梯
@@ -1414,7 +1545,7 @@
     var dhsl = rgbToHsl(dom.r, dom.g, dom.b);
     var delta = ((hsl.h - dhsl.h + 540) % 360) - 180;
     var anchorH = dhsl.h + delta * 0.3;
-    var anchorS = clamp(dhsl.s * 0.94 + 8, 26, 74);
+    var anchorS = empty ? 0 : clamp(dhsl.s * 0.94 + 8, 26, 74);
 
     var LADDER = [92, 85, 78, 70, 62, 54, 46, 39, 33, 27];
     var palette = [];
@@ -1435,11 +1566,12 @@
       swatchesEl.appendChild(sw);
     });
 
-    keyChip.style.background = palette[5].hex;
-    keyHex.textContent = palette[5].hex.toUpperCase();
+    /* 主色即十色按比例混合的结果，色块与色值必须同源 */
+    keyChip.style.background = key;
+    keyHex.textContent = key.toUpperCase();
     keyMeta.textContent = isEn()
-      ? 'Blended key · ten-color base ' + blendMeta
-      : '调和主色 · 十色混合底色 ' + blendMeta;
+      ? 'Key color · ' + blendMeta
+      : '调和主色 · ' + blendMeta;
 
     // 应用示例卡片
     var bg = palette[0].hex;
@@ -1467,20 +1599,32 @@
   var saveLineBtn = document.getElementById('saveLine');
   var lineImage = null;
   var lineBusy = false;
+  var linePending = false;
+  var lineTip = document.getElementById('lineTip');
+
+  function setLineTip(text){
+    if(!lineTip) return;
+    if(text === null){ lineTip.hidden = true; return; }
+    var t = lineTip.querySelector('.lt');
+    if(t) t.textContent = text;
+    lineTip.hidden = false;
+  }
 
   function gaussBlur(src, w, h){
-    var tmp = new Float32Array(w*h);
-    var out = new Float32Array(w*h);
+    /* 用 Uint8 代替 Float32：2400×2400 时三块缓冲由约 69MB 降到约 17MB */
+    var tmp = new Uint8ClampedArray(w*h);
+    var out = new Uint8ClampedArray(w*h);
     var k = [1,4,6,4,1];
-    var x,y,i,sum;
+    var x,y,i,sum,row;
     for(y=0;y<h;y++){
+      row = y*w;
       for(x=0;x<w;x++){
         sum = 0;
         for(i=-2;i<=2;i++){
           var xx = x+i < 0 ? 0 : (x+i >= w ? w-1 : x+i);
-          sum += src[y*w+xx] * k[i+2];
+          sum += src[row+xx] * k[i+2];
         }
-        tmp[y*w+x] = sum/16;
+        tmp[row+x] = sum/16;
       }
     }
     for(x=0;x<w;x++){
@@ -1497,14 +1641,21 @@
   }
 
   function renderLineArt(){
-    if(!lineImage || lineBusy) return;
+    if(!lineImage) return;
+    if(lineBusy){ linePending = true; return; }
     lineBusy = true;
+    setLineTip(T('正在提取线稿…','Extracting line art…'));
+    /* 先让「处理中」这一帧绘制出来，再进入同步像素计算，避免界面像卡死 */
+    setTimeout(runLineArt, 24);
+  }
+
+  function runLineArt(){
     try{
 
     var maxDim = 2400;
     var iw = lineImage.naturalWidth || lineImage.width;
     var ih = lineImage.naturalHeight || lineImage.height;
-    if(!iw || !ih){ lineBusy = false; return; }
+    if(!iw || !ih){ return; }
 
     var scale = Math.min(1, maxDim / Math.max(iw, ih));
     var w = Math.max(2, Math.round(iw * scale));
@@ -1521,17 +1672,17 @@
 
     var img = wctx.getImageData(0, 0, w, h);
     var data = img.data;
-    var gray = new Float32Array(w*h);
+    var gray = new Uint8ClampedArray(w*h);
     for(var p=0; p<w*h; p++){
       var idx = p*4;
       gray[p] = 0.299*data[idx] + 0.587*data[idx+1] + 0.114*data[idx+2];
     }
 
     var blur = gaussBlur(gray, w, h);
-    var mag = new Float32Array(w*h);
+    var mag = new Uint8ClampedArray(w*h);
 
     // Sobel 梯度幅值
-    var maxMag = 0, sumMag = 0, sumSq = 0, n = 0;
+    var sumMag = 0, sumSq = 0, n = 0;
     for(var y=1; y<h-1; y++){
       for(var x=1; x<w-1; x++){
         var p0 = (y-1)*w, p1 = y*w, p2 = (y+1)*w;
@@ -1540,8 +1691,8 @@
         var gy = -blur[p0+x-1] - 2*blur[p0+x] - blur[p0+x+1]
                  + blur[p2+x-1] + 2*blur[p2+x] + blur[p2+x+1];
         var m = Math.sqrt(gx*gx + gy*gy) / 4;
+        if(m > 255) m = 255;            // 与 Uint8 存储保持一致，阈值统计才有效
         mag[y*w+x] = m;
-        if(m > maxMag) maxMag = m;
         sumMag += m; sumSq += m*m; n++;
       }
     }
@@ -1581,7 +1732,9 @@
     }catch(err){
       alert(T('图片处理失败，请换一张图片试试','Could not process this image. Try another.'));
     }finally{
+      setLineTip(null);
       lineBusy = false;
+      if(linePending){ linePending = false; renderLineArt(); }
     }
   }
 
@@ -1618,6 +1771,12 @@
 
   document.getElementById('pickImage').addEventListener('click', function(){ lineInput.click(); });
   lineDrop.addEventListener('click', function(){ lineInput.click(); });
+  lineDrop.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){
+      e.preventDefault();
+      lineInput.click();
+    }
+  });
 
   ['dragenter','dragover'].forEach(function(ev){
     lineDrop.addEventListener(ev, function(e){ e.preventDefault(); lineDrop.classList.add('over'); });
@@ -1629,6 +1788,10 @@
     var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
     if(f) loadLineFile(f);
   });
+
+  /* 拖到页面其他位置松手时，阻止浏览器直接打开图片、离开当前页 */
+  window.addEventListener('dragover', function(e){ e.preventDefault(); });
+  window.addEventListener('drop', function(e){ e.preventDefault(); });
 
   var detailTimer = null;
   detailRange.addEventListener('input', function(){
@@ -2005,7 +2168,7 @@
   };
   var EN_SCENE_OFFSET = {'送礼':0, '爱情':2, '收藏':4, '其他':6};
 
-  var blessTurn = {};
+  var lastCombo = '春节|送礼';   // 初始预览展示的就是该组合第 1 组
 
   function poolOf(style, scene){
     var src = isEn() ? BLESSINGS_EN : BLESSINGS;
@@ -2030,13 +2193,14 @@
   function firstBlessing(style, scene){
     return blessingAt(style, scene, 0);
   }
-  // 点击「生成搭配方案」时按顺序取：1→10 后回到 1
+  // 点击「生成搭配方案」在序号上前进一步，1→10 后回到 1
   function nextBlessing(style, scene){
     var pool = poolOf(style, scene);
     if(!pool.length) return null;
-    var key = style + '|' + scene;
-    var i = blessTurn[key] || 0;
-    blessTurn[key] = (i + 1) % pool.length;
+    var combo = style + '|' + scene;
+    var cur = (combo === lastCombo) ? (poster.idx || 0) : -1;
+    var i = ((cur + 1) % pool.length + pool.length) % pool.length;
+    lastCombo = combo;
     poster.idx = i;
     return makeBless(pool[i], i);
   }
@@ -2051,6 +2215,11 @@
       chip.classList.add('on');
       var g = group.dataset.group;
       poster[g] = chip.dataset.value;
+      /* 换风格或场景时回到新组合的第 1 组，之后点「生成」再依次前进 */
+      if(g === 'style' || g === 'scene'){
+        poster.idx = 0;
+        lastCombo = poster.style + '|' + poster.scene;
+      }
       if(g === 'source'){
         customFields.hidden = (poster.source !== '自定义输入');
         if(poster.source === '自定义输入' && !mainInput.value){
@@ -2076,6 +2245,10 @@
     if(posterCanvas.width !== W || posterCanvas.height !== H){
       posterCanvas.width = W;
       posterCanvas.height = H;
+      /* 改变 canvas 尺寸会重置 2D 上下文状态，必须重新开启高质量缩放，
+         否则大图缩到 2400 以内时会退回低质量插值、边缘出现锯齿 */
+      posterCtx.imageSmoothingEnabled = true;
+      posterCtx.imageSmoothingQuality = 'high';
     }
     poster.baseW = W; poster.baseH = H;
   }
@@ -2105,11 +2278,7 @@
   }
 
   function ensurePoster(){
-    if(poster.ready){
-      // 面板重新可见，尺寸可能变化，重绘一次保持清晰
-      renderPoster();
-      return;
-    }
+    /* 面板重新可见时重绘一次：画布尺寸可能已随窗口变化，保持清晰 */
     renderPoster();
   }
 
@@ -2374,16 +2543,55 @@
       return { size: size, spacing: sp };
     }
 
-    // 主、副祝福语均控制为单行：字号按字数自动收缩
+    function splitTwoLines(text, weight, size, spacing, limit){
+      posterCtx.font = weight + ' ' + size + 'px ' + FAME;
+      if('letterSpacing' in posterCtx) posterCtx.letterSpacing = spacing;
+      var useSpaces = /\s/.test(text);
+      var best = null, i, a, b, wa, wb, diff;
+      for(i=1;i<text.length;i++){
+        if(useSpaces && text.charAt(i) !== ' ') continue;   // 英文只在空格处断，避免拆开单词
+        a = text.slice(0, i);
+        b = text.slice(i).replace(/^\s+/, '');
+        if(!a || !b) continue;
+        wa = posterCtx.measureText(a).width;
+        wb = posterCtx.measureText(b).width;
+        if(wa <= limit && wb <= limit){
+          diff = Math.abs(wa - wb);
+          if(!best || diff < best.diff) best = { lines:[a, b], diff:diff };
+        }
+      }
+      if(best) return best.lines;
+      i = Math.ceil(text.length / 2);
+      return [text.slice(0, i), text.slice(i)];
+    }
+
+    function fitBlock(text, base, limit, weight, minSize, spacing, maxLines){
+      var one = fitFontSize(text, base, limit, weight, minSize, spacing);
+      /* 单行只需略缩就保持单行；缩到基准一半以下说明已被压得不可读，改排两行 */
+      if(maxLines < 2 || one.size >= base * 0.52){
+        return { lines:[text], size:one.size, spacing:one.spacing };
+      }
+      var size = Math.round(base * 0.62);
+      var lines = splitTwoLines(text, weight, size, spacing, limit);
+      posterCtx.font = weight + ' ' + size + 'px ' + FAME;
+      if('letterSpacing' in posterCtx) posterCtx.letterSpacing = spacing;
+      var longest = lines[0], lw = 0, i, tw;
+      for(i=0;i<lines.length;i++){
+        tw = posterCtx.measureText(lines[i]).width;
+        if(tw > lw){ lw = tw; longest = lines[i]; }
+      }
+      var fit = fitFontSize(longest, size, limit, weight, Math.max(12, Math.round(minSize * 0.7)), spacing);
+      return { lines:lines, size:fit.size, spacing:fit.spacing };
+    }
+
+    // 主、副祝福语优先单行；过长时折两行再缩字号
     var mainBase = Math.round((isCenter ? 80 : 68) * k);
-    var mainFit = fitFontSize(mainTxt, mainBase, maxW, '600', 26, '4px');
-    var mainSize = mainFit.size, mainSp = mainFit.spacing;
-    var mainLines = [mainTxt];
+    var mainLayout = fitBlock(mainTxt, mainBase, maxW, '600', 26, '4px', 2);
+    var mainSize = mainLayout.size, mainSp = mainLayout.spacing, mainLines = mainLayout.lines;
 
     var subBase = Math.round((isCenter ? 30 : 28) * k);
-    var subFit = fitFontSize(subTxt, subBase, maxW, '500', 18, '3px');
-    var subSize = subFit.size, subSp = subFit.spacing;
-    var subLines = [subTxt];
+    var subLayout = fitBlock(subTxt, subBase, maxW, '500', 18, '3px', 2);
+    var subSize = subLayout.size, subSp = subLayout.spacing, subLines = subLayout.lines;
 
     posterCtx.font = '300 ' + srcSize + 'px ' + FAME;
     if('letterSpacing' in posterCtx) posterCtx.letterSpacing = '2px';
@@ -2397,15 +2605,15 @@
               + (srcLines.length ? (gap2 + srcLines.length*srcSize*1.5) : 0);
 
     var startY;
-    var mTop = Math.round((poster.img ? 120 : 120) * k);
+    var mTop = Math.round(120 * k);
     if(poster.pos.indexOf('上') >= 0) startY = mTop;
     else if(poster.pos.indexOf('下') >= 0) startY = H - Math.round(142*k) - textH;
     else startY = (H - textH)/2;
 
     // 5. 字色：智能识别按文字区域实际明度取对比度更高的颜色
     var color, bgLum = 0.5;
+    var blockX = isCenter ? (W - maxW)/2 : (alignLeft ? anchorX : anchorX - maxW);
     if(poster.color === '智能识别'){
-      var blockX = isCenter ? (W - maxW)/2 : (alignLeft ? anchorX : anchorX - maxW);
       bgLum = sampleRect(blockX - 24, startY - 18, maxW + 48, textH + 40);
       var cDark = contrastRatio(bgLum, 0.05);
       var cLight = contrastRatio(bgLum, 0.93);
@@ -2483,10 +2691,10 @@
         (poster.source === '自动生成' ? 'Auto blessing' : 'Custom blessing') + ' · ' +
         (EN_VALUES[poster.pos] || poster.pos) + ' · ' +
         (poster.color === '智能识别' ? 'Auto text color' : (EN_VALUES[poster.color] || poster.color));
-      idxTxt = poster.text && poster.text.idx ? ' (' + poster.text.idx + '/10)' : '';
+      idxTxt = poster.text && poster.text.idx ? ' ' + poster.text.idx + '/10' : '';
       detail = poster.source === '自动生成'
-        ? 'Preset blessings are taken in order for each style and scene' + idxTxt + '. This design uses “' + mainTxt + '”.'
-        : 'Set with your custom main and sub blessings.';
+        ? 'Preset blessing' + idxTxt + ' — “' + mainTxt + '”'
+        : 'Your custom main and sub blessings.';
     } else {
       scheme = poster.style + ' · ' + poster.scene + ' · ' +
         (poster.source === '自动生成' ? '自动祝福' : '自定义祝福') + ' · ' +
@@ -2497,12 +2705,7 @@
         ? '按风格与场景预设的 10 组祝福语顺序取用' + idxTxt + '，本次选用“' + mainTxt + '”。'
         : '按自定义主副祝福语落位排版。';
     }
-    schemeText.innerHTML = '<b>' + scheme + '</b>' + (isEn() ? ' — ' : '　') + detail;
-  }
-
-  function hexA(hex, a){
-    var c = hexToRgb(hex);
-    return 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + a + ')';
+    schemeText.innerHTML = '<b>' + escHtml(scheme) + '</b>' + (isEn() ? ' — ' : '　') + escHtml(detail);
   }
 
   function applyScheme(){
@@ -2547,21 +2750,30 @@
   var imgLoading = document.getElementById('imgLoading');
   var loadSeq = 0;
   var currentModalKey = '';
+  var qrEmpty = document.getElementById('qrEmpty');
+
+  function fillQrEmpty(){
+    if(!qrEmpty) return;
+    var t = qrEmpty.querySelector('.qe-t');
+    var s = qrEmpty.querySelector('.qe-s');
+    if(t) t.textContent = T('二维码暂不可用','QR code unavailable');
+    if(s) s.innerHTML = T('图片未加载成功，请稍后再试<br>或通过其他方式联系我们','The image could not load. Please try again later.');
+  }
 
   function openModal(key){
     var d = MODAL_DATA[key];
     if(!d) return;
     var seq = ++loadSeq;
     modalImg.classList.remove('loaded');
-    modalImg.removeAttribute('src');
+    modalImg.src = BLANK_IMG;
     currentModalKey = key;
     modalCap.innerHTML = (isEn() ? d.capEn : d.cap) + '<small>' + T('长按或扫描二维码','Long-press or scan the code') + '</small>';
     brandModal.classList.add('open');
 
     imgLoading.classList.remove('hide');
-    imgLoading.querySelector('.ltxt').dataset.error = '';
     imgLoading.querySelector('.ltxt').textContent = T('图片加载中…','Loading image…');
     imgLoading.querySelector('.spin').style.display = '';
+    if(qrEmpty) qrEmpty.hidden = true;
 
     var probe = new Image();
     probe.onload = function(){
@@ -2570,12 +2782,15 @@
       modalImg.alt = isEn() ? d.capEn : d.cap;
       imgLoading.classList.add('hide');
       modalImg.classList.add('loaded');
+      if(qrEmpty) qrEmpty.hidden = true;
     };
     probe.onerror = function(){
       if(seq !== loadSeq) return;
-      imgLoading.querySelector('.spin').style.display = 'none';
-      imgLoading.querySelector('.ltxt').dataset.error = '1';
-      imgLoading.querySelector('.ltxt').textContent = T('图片加载失败，请检查网络后重试','Failed to load. Check your network and retry.');
+      imgLoading.classList.add('hide');
+      modalImg.classList.remove('loaded');
+      modalImg.src = BLANK_IMG;
+      if(qrEmpty) qrEmpty.hidden = false;
+      fillQrEmpty();
     };
     probe.src = d.src;
   }
@@ -2632,7 +2847,8 @@
     a.rel = 'noopener';
     document.body.appendChild(a);
     a.click();
-    setTimeout(function(){ if(a.parentNode) a.parentNode.removeChild(a); }, 0);
+    /* 不在同一 tick 移除：部分浏览器会因此取消已发起的下载 */
+    setTimeout(function(){ if(a.parentNode) a.parentNode.removeChild(a); }, 1000);
   }
 
   // toBlob 失败时，用 base64 自建 Blob，保证仍是可用 blob: 地址
@@ -2677,7 +2893,7 @@
       saveBlobUrl = url;
       saveFileName = fileName;
       saveImg.classList.remove('loaded');
-      saveImg.removeAttribute('src');
+      saveImg.src = BLANK_IMG;
       saveImg.alt = T('导出图片','Exported image');
       saveCap.innerHTML = '<small>' + T('长按上方图片，选择“保存图片”也可存入相册','Long-press the image above and choose “Save image”.') + '</small>';
       saveToast.hidden = true;
@@ -2692,7 +2908,7 @@
     saveModal.classList.remove('open');
     document.body.style.overflow = '';
     saveImg.classList.remove('loaded');
-    saveImg.removeAttribute('src');
+    saveImg.src = BLANK_IMG;
     freeSaveUrl();
   }
 
@@ -2711,7 +2927,7 @@
     btn.addEventListener('click', function(){
       var url = btn.dataset.link;
       try { url = new URL(url, location.href).href; } catch(e){}
-      window.open(url, '_blank', 'noopener');
+      window.open(url, '_blank', 'noopener,noreferrer');
     });
   });
 
@@ -2727,7 +2943,7 @@
     '中秋':'Mid-Autumn',
     '婚庆':'Wedding',
     '生日':'Birthday',
-    '日常':'Everyday',
+    '日常':'Daily',
     '送礼':'Gift',
     '爱情':'Love',
     '收藏':'Collect',
@@ -2785,7 +3001,7 @@
     '中秋':'Mid-Autumn',
     '婚庆':'Wedding',
     '生日':'Birthday',
-    '日常':'Everyday',
+    '日常':'Daily',
     '场景':'Occasion',
     '送礼':'Gift',
     '爱情':'Love',
@@ -2815,7 +3031,7 @@
     '，自动落位于所选位置。':' and placed where you choose.',
     '探索品牌':'BRANDS',
     '绒颜':'RONGYAN',
-    '绒花 · 缠花':'Velvet · Silk flowers',
+    '绒花 · 缠花':'Rong · Chan flowers',
     '扬绣':'YANGXIU',
     '刺绣 · 印花':'Embroidery · Print',
     '微信':'WeChat',
@@ -2839,6 +3055,13 @@
 
   function isEn(){ return document.documentElement.lang === 'en'; }
   function T(zh, en){ return isEn() ? en : zh; }
+
+  /* 用户自定义文案会拼进 innerHTML，必须转义，避免把标签带进页面 */
+  function escHtml(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+    });
+  }
 
   var textIndex = [];
   (function buildTextIndex(){
@@ -2875,6 +3098,8 @@
   function updatePlaceholders(){
     mainInput.placeholder = T('主祝福语（诗词，如：但愿人长久）','Main wish (e.g. a classic line)');
     subInput.placeholder = T('副祝福语（现代语句，如：愿所想皆如愿）','Sub wish (e.g. all wishes come true)');
+    detailRange.setAttribute('aria-label', T('线条细节','Line detail'));
+    lineDrop.setAttribute('aria-label', T('上传图片，或拖入图片','Upload an image, or drop one'));
   }
 
   function refreshOverlayTexts(){
@@ -2885,7 +3110,13 @@
     }
     if(imgLoading){
       var lt = imgLoading.querySelector('.ltxt');
-      if(lt && !lt.dataset.error) lt.textContent = T('图片加载中…','Loading image…');
+      if(lt) lt.textContent = T('图片加载中…','Loading image…');
+    }
+    /* 隐藏状态下也一并刷新，保证弹窗/线稿提示再次出现时语言是同步的 */
+    if(qrEmpty) fillQrEmpty();
+    if(lineTip){
+      var lt2 = lineTip.querySelector('.lt');
+      if(lt2) lt2.textContent = T('正在提取线稿…','Extracting line art…');
     }
     if(saveCap){
       saveCap.innerHTML = '<small>' + T('长按上方图片，选择“保存图片”也可存入相册','Long-press the image above and choose “Save image”.') + '</small>';
@@ -2901,6 +3132,7 @@
     var en = lang === 'en';
     hubLang.textContent = en ? 'EN' : '中';
     hubLang.classList.toggle('en', en);
+    if(langHint) langHint.textContent = en ? 'Tap here to switch 中文 / English' : '点击这里切换中英文';
     Array.prototype.forEach.call(langPanel.querySelectorAll('.lang-opt'), function(b){
       var on = b.dataset.lang === lang;
       b.classList.toggle('on', on);
@@ -2930,6 +3162,7 @@
   var hub = document.getElementById('langHub');
   var langPanel = document.getElementById('langPanel');
   var hubLang = document.getElementById('hubLang');
+  var langHint = document.getElementById('langHint');
 
   var ball = {
     open:false,
@@ -2939,9 +3172,15 @@
     ratio:0.5,
     dragging:false,
     moved:false,
+    hint:false,
+    hintTimer:null,
+    collapseTimer:null,
+    pendingHintEnd:false,
     startX:0, startY:0, startLeft:0, startTop:0, pointerId:null,
     lastW:0
   };
+  var HINT_MS = 3000;   /* 提示停留时长（含完全露出状态） */
+  var HINT_FADE = 300;  /* 提示淡出后收起的时间 */
 
   function viewportSize(){
     return {
@@ -2955,9 +3194,10 @@
   function placeDock(){
     var s = ballSize();
     var v = viewportSize();
+    var full = ball.open || ball.hint;
     var left = ball.side === 'right'
-      ? (ball.open ? v.w - s - 12 : v.w - s / 2)
-      : (ball.open ? 12 : -s / 2);
+      ? (full ? v.w - s - 12 : v.w - s / 2)
+      : (full ? 12 : -s / 2);
     var ph = ball.open ? panelHeight() : 0;
     var minY = ball.open ? Math.max(8, ph / 2 - s / 2 + 8) : 8;
     var maxY = ball.open
@@ -2969,6 +3209,44 @@
     dockEl.style.top = Math.round(ball.y) + 'px';
   }
 
+  /* ---------- 首次进入的提示：3 秒后自动收起 ---------- */
+  function showHint(){
+    if(ball.open) return;
+    clearTimeout(ball.hintTimer);
+    clearTimeout(ball.collapseTimer);
+    ball.hint = true;
+    dockEl.setAttribute('data-hint', 'true');
+    placeDock();
+    ball.hintTimer = setTimeout(endHint, HINT_MS);
+  }
+
+  /* 提示结束：先淡出，再收起为半隐藏；拖动中则等松手后再收 */
+  function endHint(){
+    if(ball.dragging){
+      ball.pendingHintEnd = true;
+      return;
+    }
+    ball.pendingHintEnd = false;
+    dockEl.setAttribute('data-hint', 'false');
+    clearTimeout(ball.collapseTimer);
+    ball.collapseTimer = setTimeout(function(){
+      if(ball.open) return;
+      if(ball.dragging){ ball.pendingHintEnd = true; return; }
+      ball.hint = false;
+      placeDock();
+    }, HINT_FADE);
+  }
+
+  function clearHint(){
+    /* 展开面板或用户已操作时立即结束提示 */
+    clearTimeout(ball.hintTimer);
+    clearTimeout(ball.collapseTimer);
+    ball.pendingHintEnd = false;
+    if(!ball.hint) return;
+    ball.hint = false;
+    dockEl.setAttribute('data-hint', 'false');
+  }
+
   function applyDockState(){
     dockEl.setAttribute('data-open', ball.open ? 'true' : 'false');
     dockEl.setAttribute('data-side', ball.side);
@@ -2977,10 +3255,14 @@
 
   function toggleDock(force){
     var next = (typeof force === 'boolean') ? force : !ball.open;
-    if(next && !ball.open){
-      /* 展开时记住停靠位置，收回后原样还原（避免为避让面板而临时下移） */
-      ball.openY = ball.y;
-    }else if(!next && ball.open && ball.openY != null){
+    if(next){
+      /* 展开面板时提示必须让位 */
+      clearHint();
+      if(!ball.open){
+        /* 展开时记住停靠位置，收回后原样还原（避免为避让面板而临时下移） */
+        ball.openY = ball.y;
+      }
+    }else if(ball.open && ball.openY != null){
       ball.y = ball.openY;
       ball.openY = null;
     }
@@ -3005,10 +3287,13 @@
   initDock();
   if(window.requestAnimationFrame){
     requestAnimationFrame(function(){
-      requestAnimationFrame(function(){ dockEl.classList.remove('boot'); });
+      requestAnimationFrame(function(){
+        dockEl.classList.remove('boot');
+        setTimeout(showHint, 60);
+      });
     });
   }else{
-    setTimeout(function(){ dockEl.classList.remove('boot'); }, 0);
+    setTimeout(function(){ dockEl.classList.remove('boot'); showHint(); }, 0);
   }
 
   hub.addEventListener('pointerdown', function(e){
@@ -3034,8 +3319,17 @@
     var s = ballSize();
     var v = viewportSize();
     ball.y = Math.max(6, Math.min(v.h - s - 6, ball.startTop + dy));
+    var nextLeft = Math.max(-s/2, Math.min(v.w - s/2, ball.startLeft + dx));
     dockEl.style.top = Math.round(ball.y) + 'px';
-    dockEl.style.left = Math.round(Math.max(-s/2, Math.min(v.w - s/2, ball.startLeft + dx))) + 'px';
+    dockEl.style.left = Math.round(nextLeft) + 'px';
+    /* 提示显示期间，拖动过半屏时让提示换到另一侧，保证不超出屏幕 */
+    if(ball.hint){
+      var nextSide = (nextLeft + s / 2) < v.w / 2 ? 'left' : 'right';
+      if(nextSide !== ball.side){
+        ball.side = nextSide;
+        dockEl.setAttribute('data-side', nextSide);
+      }
+    }
   });
 
   function endDrag(e){
@@ -3057,6 +3351,7 @@
       ball.openY = null;
       applyDockState();
       placeDock();
+      if(ball.pendingHintEnd) endHint();
     } else {
       toggleDock();
     }
